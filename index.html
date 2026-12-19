@@ -1,5 +1,5 @@
 <!doctype html><html lang="en-GB"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Money">
 <meta name="theme-color" content="#e9eaec">
@@ -76,15 +76,14 @@ details summary{cursor:pointer;font-weight:500;min-height:32px}
 .bank .meta{color:var(--mute);font-size:14px;margin-top:6px}
 .bank .meta.stale{color:var(--acc);font-weight:500}
 [hidden]{display:none!important}
+html,body,button,input,select,label,a,summary{touch-action:manipulation}
 .ver{margin-top:24px;color:var(--mute);font-size:13px}
 .ver summary{font-weight:500;font-size:13px;min-height:32px}
 .ver ul{list-style:none;margin:8px 0 0;padding:0}
 .ver li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;padding:5px 0;border-top:1px solid var(--line)}
 .ver li b{color:var(--ink);font-variant-numeric:tabular-nums}
 
-.nudge{border:2px solid var(--acc);margin-bottom:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.nudge b{font-size:18px}
-.nudge form{display:flex;gap:8px;flex-wrap:wrap}
+.bank.due{border:2px solid var(--acc)}
 .bank .after{display:grid;grid-template-columns:repeat(2,max-content);gap:2px 16px;font-size:15px;margin-top:12px}
 .bank .after b{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
 .bank .up{list-style:none;margin:6px 0 0;padding:0;font-size:15px}
@@ -123,19 +122,11 @@ input[type=number]{-moz-appearance:textfield}
 
 <div class="band"><div class="wrap">
   <div class="top">
-    <div><h1>Weekly money plan</h1><div class="status"><span id="status">Loading your plan…</span> · v1.16</div></div>
+    <div><h1>Weekly money plan</h1><div class="status"><span id="status">Loading your plan…</span> · v1.17</div></div>
     <div class="pay"><span>Next payday</span><b id="nextPay">Wed</b><span id="payAmt"></span></div>
   </div>
 
-  <section class="panel nudge" id="nudge" hidden>
-    <div><b id="nudgeHead">Time to check your balance</b><div class="status">Open Revolut and type what's in your account.</div></div>
-    <form id="nudgeForm" autocomplete="off">
-      <input id="nudgeIn" type="number" inputmode="decimal" step="0.01" placeholder="£ balance" aria-label="Current bank balance">
-      <button>Update</button>
-    </form>
-  </section>
-
-  <section class="panel bank">
+  <section class="panel bank" id="bankPanel">
     <div>
       <div class="status">Bank balance</div>
       <div class="now" id="bankNow">£0.00</div>
@@ -237,7 +228,7 @@ input[type=number]{-moz-appearance:textfield}
       </details>
     </section>
   </div>
-  <details class="ver"><summary>Version 1.16</summary><ul><li><b>1.16</b><span>Icon: a £ coin above each bar, stepping up in strength</span></li><li><b>1.15</b><span>New Home Screen icon</span></li><li><b>1.14</b><span>Version number and change history</span></li><li><b>1.13</b><span>Layout adapts to phones, tablets and computers</span></li><li><b>1.12</b><span>Moved to GitHub with live updates; balance check reminder</span></li><li><b>1.11</b><span>Weekly savings come out of the balance on payday</span></li><li><b>1.10</b><span>Balance updates with paydays, bills and spending; bill days and statement dates</span></li><li><b>1.9</b><span>Bank balance section; number keypad on all amount fields</span></li><li><b>1.8</b><span>Standalone Home Screen app with backup export and import</span></li><li><b>1.7</b><span>Card-free date worked out payday by payday</span></li><li><b>1.6</b><span>Fix: hours and pay now update as you type</span></li><li><b>1.5</b><span>Pay dates: each work week is paid 11 days after it ends</span></li><li><b>1.4</b><span>Hours worked, work week history and “Pay these on Wednesday”</span></li><li><b>1.3</b><span>Argos Card added; add your own cards</span></li><li><b>1.2</b><span>Pay set from £14.24 an hour</span></li><li><b>1.1</b><span>First version: pockets, cards, bills and savings goal</span></li></ul></details>
+  <details class="ver"><summary>Version 1.17</summary><ul><li><b>1.17</b><span>One Update button: the balance reminder now shows in the bank balance box; double-tap zoom turned off</span></li><li><b>1.16</b><span>Icon: a £ coin above each bar, stepping up in strength</span></li><li><b>1.15</b><span>New Home Screen icon</span></li><li><b>1.14</b><span>Version number and change history</span></li><li><b>1.13</b><span>Layout adapts to phones, tablets and computers</span></li><li><b>1.12</b><span>Moved to GitHub with live updates; balance check reminder</span></li><li><b>1.11</b><span>Weekly savings come out of the balance on payday</span></li><li><b>1.10</b><span>Balance updates with paydays, bills and spending; bill days and statement dates</span></li><li><b>1.9</b><span>Bank balance section; number keypad on all amount fields</span></li><li><b>1.8</b><span>Standalone Home Screen app with backup export and import</span></li><li><b>1.7</b><span>Card-free date worked out payday by payday</span></li><li><b>1.6</b><span>Fix: hours and pay now update as you type</span></li><li><b>1.5</b><span>Pay dates: each work week is paid 11 days after it ends</span></li><li><b>1.4</b><span>Hours worked, work week history and “Pay these on Wednesday”</span></li><li><b>1.3</b><span>Argos Card added; add your own cards</span></li><li><b>1.2</b><span>Pay set from £14.24 an hour</span></li><li><b>1.1</b><span>First version: pockets, cards, bills and savings goal</span></li></ul></details>
 </div></div>
 
 <script>
@@ -364,11 +355,10 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
  if(d.set){const el=$("cp"+d.set);if(el.value!==""&&+el.value>=0){S.cards[+d.set].b=+el.value;save()}}});
 $("gAdd").onclick=()=>{const v=+$("gAmt").value;if(v>0){S.saved=r2(S.saved+v);addTx("To savings",-v);$("gAmt").value="";save()}};
 $("gSub").onclick=()=>{const v=+$("gAmt").value;if(v>0){addTx("From savings",Math.min(v,S.saved));S.saved=r2(Math.max(0,S.saved-v));$("gAmt").value="";save()}};
-function nudge(){const h=+S.remind||0,age=S.bankAt?(Date.now()-S.bankAt)/36e5:Infinity,due=h>=4&&(S.bank==null||age>=h);
- $("nudge").hidden=!due;$("bankMeta").classList.toggle("stale",due&&S.bank!=null);
- if(due)$("nudgeHead").textContent=S.bank==null?"Set your bank balance":age<24?`${Math.floor(age)} hours since you checked your balance`:`${Math.floor(age/24)} day${age>=48?"s":""} since you checked your balance`;
+function nudge(){const h=+S.remind||0,age=S.bankAt?(Date.now()-S.bankAt)/36e5:Infinity,due=h>=4&&(S.bank==null||age>=h),m=$("bankMeta");
+ $("bankPanel").classList.toggle("due",due);m.classList.toggle("stale",due);
+ if(due)m.textContent=S.bank==null?"Type what's in your account and tap Update":(age<24?`${Math.floor(age)} hours`:`${Math.floor(age/24)} day${age>=48?"s":""}`)+" since you checked. Open Revolut and tap Update.";
  if(document.activeElement!==$("sRemind"))$("sRemind").value=String([4,8,12,24,0].includes(+S.remind)?+S.remind:4)}
-$("nudgeForm").addEventListener("submit",e=>{e.preventDefault();const v=$("nudgeIn").value;if(v==="")return;S.bank=r2(+v);S.bankAt=Date.now();S.tx=[];$("nudgeIn").value="";$("nudgeIn").blur();save()});
 $("sRemind").addEventListener("change",e=>{S.remind=Math.max(0,+e.target.value);if(S.remind&&S.remind<4)S.remind=4;save()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){applySavings();render();renderDays()}});
 setInterval(()=>{if(!document.hidden)nudge()},60000);

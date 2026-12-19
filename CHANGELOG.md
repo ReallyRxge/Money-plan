@@ -1,5 +1,6 @@
 # Changelog
 
+- **1.17** One Update button: the balance reminder now shows in the bank balance box; double-tap zoom turned off
 - **1.16** Icon: a £ coin above each bar, stepping up in strength
 - **1.15** New Home Screen icon
 - **1.14** Version number and change history
