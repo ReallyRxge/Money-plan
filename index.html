@@ -71,6 +71,11 @@ details summary{cursor:pointer;font-weight:500;min-height:32px}
 .bank .now{font-size:clamp(36px,6vw,56px);font-weight:700;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bank .now.neg{color:var(--acc)}
 .bank .meta{color:var(--mute);font-size:14px;margin-top:6px}
+.bank .meta.stale{color:var(--acc);font-weight:500}
+[hidden]{display:none!important}
+.nudge{border:2px solid var(--acc);margin-bottom:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.nudge b{font-size:18px}
+.nudge form{display:flex;gap:8px;flex-wrap:wrap}
 .bank .after{display:grid;grid-template-columns:repeat(2,max-content);gap:2px 16px;font-size:15px;margin-top:12px}
 .bank .after b{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
 .bank .up{list-style:none;margin:12px 0 0;padding:0;font-size:15px}
@@ -109,6 +114,14 @@ input[type=number]{-moz-appearance:textfield}
     <div><h1>Weekly money plan</h1><div class="status" id="status">Loading your plan…</div></div>
     <div class="pay"><span>Next payday</span><b id="nextPay">Wed</b><span id="payAmt"></span></div>
   </div>
+
+  <section class="panel nudge" id="nudge" hidden>
+    <div><b id="nudgeHead">Time to check your balance</b><div class="status">Open Revolut and type what's in your account.</div></div>
+    <form id="nudgeForm" autocomplete="off">
+      <input id="nudgeIn" type="number" inputmode="decimal" step="0.01" placeholder="£ balance" aria-label="Current bank balance">
+      <button>Update</button>
+    </form>
+  </section>
 
   <section class="panel bank">
     <div>
@@ -203,6 +216,7 @@ input[type=number]{-moz-appearance:textfield}
           <label class="f">Savings / week £<input id="sSave" type="number" inputmode="decimal" step="0.01"></label>
           <label class="f">Goal name<input id="sGoal"></label>
           <label class="f">Goal target £<input id="sTarget" type="number" inputmode="decimal" step="1"></label>
+          <label class="f">Balance check reminder<select id="sRemind"><option value="4">Every 4 hours</option><option value="8">Every 8 hours</option><option value="12">Every 12 hours</option><option value="24">Once a day</option><option value="0">Off</option></select></label>
         </div>
         <div class="row" style="margin-top:10px"><button id="sApply" type="button">Save settings</button><button id="newWeek" type="button" class="ghost">Clear this week's spending</button></div>
         <div class="row" style="margin-top:10px"><button id="exp" type="button" class="ghost">Export backup</button><label class="ghost" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-weight:500;font-size:15px">Import backup<input id="imp" type="file" accept=".json,application/json" hidden></label></div>
@@ -215,8 +229,8 @@ input[type=number]{-moz-appearance:textfield}
 
 <script>
 {
-const DEF={"rate": 0, "usual": 40, "allow": 241.73, "pen": 5, "food": 50, "fun": 30, "save": 40, "goal": "Savings goal", "target": 1000, "saved": 0, "bills": [], "cards": [], "hours": {}, "paid": {}, "spends": [], "week": "", "bank": null, "bankAt": 0, "tx": []};
-const SEED={"rate": 0, "usual": 40, "allow": 241.73, "pen": 5, "food": 50, "fun": 30, "save": 40, "goal": "Savings goal", "target": 1000, "saved": 0, "bills": [], "cards": [], "hours": {}, "paid": {}, "spends": [], "week": "", "bank": null, "bankAt": 0, "tx": []};
+const DEF={"rate": 0, "usual": 40, "allow": 241.73, "pen": 5, "food": 50, "fun": 30, "save": 40, "goal": "Savings goal", "remind": 4, "target": 1000, "saved": 0, "bills": [], "cards": [], "hours": {}, "paid": {}, "spends": [], "week": "", "bank": null, "bankAt": 0, "tx": []};
+const SEED={"rate": 0, "usual": 40, "allow": 241.73, "pen": 5, "food": 50, "fun": 30, "save": 40, "goal": "Savings goal", "remind": 4, "target": 1000, "saved": 0, "bills": [], "cards": [], "hours": {}, "paid": {}, "spends": [], "week": "", "bank": null, "bankAt": 0, "tx": []};
 let S=JSON.parse(JSON.stringify(DEF)),dbRef=null,canSave=false,timer=null,vk=null,queue=Promise.resolve();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -303,7 +317,7 @@ function render(){
   $("bankMeta").textContent="Checked "+when.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+" at "+when.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})+(n?` · ${n} change${n>1?"s":""} since`:"");
   let run=now;const ev=autoEvents(today(),addD(today(),21),true);
   $("bankAfter").innerHTML=ev.map(e=>{run+=e.a;return `<li><span class="d">${esc(e.d.toLocaleDateString("en-GB",{day:"numeric",month:"short"}))}</span><span>${esc(e.n)}</span><span class="v ${e.a>0?"in":""}">${e.a?(e.a>0?"+":"")+gbp(e.a):""}</span><span class="r">${e.a?gbp(run):"reminder"}</span></li>`}).join("")}
- renderWeekSum();renderHist()}
+ renderWeekSum();renderHist();if(typeof nudge==="function")nudge()}
 function renderDays(){const sun=unkey(vk),h=S.hours[vk]||[],tk=key(today());
  $("wkLabel").textContent=fmtS(sun)+" to "+fmtS(addD(sun,6));
  $("days").innerHTML=DAYS.map((d,i)=>{const dk=key(addD(sun,i));return `<label class="${dk===tk?"today":""}">${d} ${addD(sun,i).getDate()}<input type="number" inputmode="decimal" min="0" max="24" step="0.25" data-day="${i}" value="${h[i]?esc(h[i]):""}" aria-label="Hours on ${d}"></label>`}).join("");
@@ -337,6 +351,14 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
  if(d.set){const el=$("cp"+d.set);if(el.value!==""&&+el.value>=0){S.cards[+d.set].b=+el.value;save()}}});
 $("gAdd").onclick=()=>{const v=+$("gAmt").value;if(v>0){S.saved=r2(S.saved+v);addTx("To savings",-v);$("gAmt").value="";save()}};
 $("gSub").onclick=()=>{const v=+$("gAmt").value;if(v>0){addTx("From savings",Math.min(v,S.saved));S.saved=r2(Math.max(0,S.saved-v));$("gAmt").value="";save()}};
+function nudge(){const h=+S.remind||0,age=S.bankAt?(Date.now()-S.bankAt)/36e5:Infinity,due=h>=4&&(S.bank==null||age>=h);
+ $("nudge").hidden=!due;$("bankMeta").classList.toggle("stale",due&&S.bank!=null);
+ if(due)$("nudgeHead").textContent=S.bank==null?"Set your bank balance":age<24?`${Math.floor(age)} hours since you checked your balance`:`${Math.floor(age/24)} day${age>=48?"s":""} since you checked your balance`;
+ if(document.activeElement!==$("sRemind"))$("sRemind").value=String([4,8,12,24,0].includes(+S.remind)?+S.remind:4)}
+$("nudgeForm").addEventListener("submit",e=>{e.preventDefault();const v=$("nudgeIn").value;if(v==="")return;S.bank=r2(+v);S.bankAt=Date.now();S.tx=[];$("nudgeIn").value="";$("nudgeIn").blur();save()});
+$("sRemind").addEventListener("change",e=>{S.remind=Math.max(0,+e.target.value);if(S.remind&&S.remind<4)S.remind=4;save()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){applySavings();render();renderDays()}});
+setInterval(()=>{if(!document.hidden)nudge()},60000);
 $("sApply").onclick=()=>{const n=id=>+$(id).value||0;S.rate=n("sRate");S.usual=n("sHours");S.allow=n("sAllow");S.pen=n("sPen");S.food=n("sFood");S.fun=n("sFun");S.save=n("sSave");S.goal=$("sGoal").value.trim()||"Savings goal";S.target=n("sTarget");save()};
 $("newWeek").onclick=()=>{S.spends=[];S.week=spendKey();save()};
 function load(o){if(o&&typeof o==="object"){S=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(JSON.stringify(o)));for(const k of["hours","paid"])if(!S[k]||typeof S[k]!=="object")S[k]={};delete S.pay;if(!Array.isArray(S.tx))S.tx=[];
