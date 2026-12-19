@@ -67,7 +67,8 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:10px}
 details summary{cursor:pointer;font-weight:500;min-height:32px}
 .status{font-size:13px;color:var(--mute)}
-.bank{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:16px;align-items:center;margin-bottom:16px}
+.bank{display:grid;grid-template-columns:minmax(0,1fr);gap:16px 32px;align-items:start;margin-bottom:16px}
+@media(min-width:900px){.bank{grid-template-columns:minmax(260px,1fr) minmax(0,2fr)}}
 .bank .now{font-size:clamp(36px,6vw,56px);font-weight:700;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bank .now.neg{color:var(--acc)}
 .bank .meta{color:var(--mute);font-size:14px;margin-top:6px}
@@ -78,14 +79,17 @@ details summary{cursor:pointer;font-weight:500;min-height:32px}
 .nudge form{display:flex;gap:8px;flex-wrap:wrap}
 .bank .after{display:grid;grid-template-columns:repeat(2,max-content);gap:2px 16px;font-size:15px;margin-top:12px}
 .bank .after b{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
-.bank .up{list-style:none;margin:12px 0 0;padding:0;font-size:15px}
-.bank .up li{display:grid;grid-template-columns:4.2em 1fr max-content max-content;gap:10px;padding:6px 0;border-top:1px solid var(--line);align-items:baseline}
+.bank .up{list-style:none;margin:6px 0 0;padding:0;font-size:15px}
+.bank .up li{display:grid;grid-template-columns:4.2em minmax(0,1fr) max-content max-content;gap:10px;padding:6px 0;border-top:1px solid var(--line);align-items:baseline}
 .bank .up .d{color:var(--mute);font-size:14px;white-space:nowrap}
 .bank .up .v,.bank .up .r{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
 .bank .up .r{color:var(--mute);font-size:14px}
 .bank .up .in{color:var(--ok)}
-.bank form{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-@media(max-width:600px){.bank{grid-template-columns:minmax(0,1fr)}.bank form{justify-content:flex-start}}
+.bank form{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.bank form input{flex:1 1 8em;max-width:12em}
+@media(max-width:480px){.bank .up li{grid-template-columns:3.6em minmax(0,1fr) max-content;gap:8px}.bank .up .r{grid-column:3;font-size:13px;margin-top:-4px}.bank .up .r:empty{display:none}
+.panel{padding:14px}.days{gap:4px}.days label{font-size:12px}.days input{padding:8px 2px}
+.card .act input{flex:1 1 5em;width:auto}.split{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .payit{border-color:var(--acc);border-width:2px}
 .payit .tot{font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .todo{display:grid;grid-template-columns:1fr max-content;gap:2px 12px;padding:10px 0;border-top:1px solid var(--line);align-items:baseline}
@@ -128,12 +132,12 @@ input[type=number]{-moz-appearance:textfield}
       <div class="status">Bank balance</div>
       <div class="now" id="bankNow">£0.00</div>
       <div class="meta" id="bankMeta">Not set yet</div>
-      <ul class="up" id="bankAfter"></ul>
+      <form id="bankForm" autocomplete="off">
+        <input id="bankIn" type="number" inputmode="decimal" step="0.01" placeholder="£ balance" aria-label="Current bank balance">
+        <button>Update</button>
+      </form>
     </div>
-    <form id="bankForm" autocomplete="off">
-      <input id="bankIn" type="number" inputmode="decimal" step="0.01" placeholder="£ balance" aria-label="Current bank balance">
-      <button>Update</button>
-    </form>
+    <div class="upw"><div class="status">Coming up</div><ul class="up" id="bankAfter"></ul></div>
   </section>
 
   <section class="panel hero">
