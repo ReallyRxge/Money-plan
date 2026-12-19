@@ -1,5 +1,6 @@
 # Changelog
 
+- **1.19** Fix: updates skip the old saved copy of the page
 - **1.18** Updates arrive on their own when you open the app; works offline
 - **1.17** One Update button: the balance reminder now shows in the bank balance box; double-tap zoom turned off
 - **1.16** Icon: a £ coin above each bar, stepping up in strength
