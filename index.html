@@ -1,0 +1,353 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Money">
+<meta name="theme-color" content="#e9eaec">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADRElEQVR4Xu3dwW0TURSF4RdECYgOQluwoSo20BaugChFsBgliiIP0jU+176a79tHGj8d/zjSw3n48/S84JwPjoU9xoFxUKccKAd1yoFyUKccKAd1yoFyUKccKAd1yoFyUKccKAd1yoFyUKccKAd1H+s/crkvP79e/sO8+P3tV89hPPT81wSzuLqGiXR85rCMhIZTjY+j4TUcVvpss+NIPz3RE86Og9GC44iOmle5cw6Og+mMg13GgXFQpxwoB3XKgXJQpxwoB3XBcjRcOGCt4DkHx8F02XGIR1r0hLPjiEaP6DLWyo/DPkLSy1ir64LxJnfz4FAaZrFpun3ORPHPHMxlHOwyDoyDOuVAOahTDpSDOuVAOahTDpSDOuVAOahr/TbBx8fH+hPy3ul06jmUpvscZnF1DRPp+MxhGQkNpxofR8NrOKz02WbHkX56oiecHQejBccRHTWvcuccHAfTGQe7jAPjoE45UA7qlAPloE45UA7qguVouHDAWsFzDo6D6bLjEI+06AlnxxGNHtFlNH2bYPo1HFPDqTZdMN7kbh4cSsMsNq3jYJb4Zw7mMg52GQfGQZ1yoBzUKQfKQZ1yoBzUKQfKQZ1yoBzUtX6b4Ofvn+pPONXTj+epj/6i6T7HoWbx1uiJdHzmOOwy1pr92uPjOPIyNnNPIDuOuedyXUPPITsORguOY+jbJWTiaQTHwXTGwS7jwDioUw6UgzrlQDmoUw6Ug7pgOUZfZbi6iacRHAfTZccx8e2SMPQcsuNYa+q5XNHQZTR9m+Dc0/l/o1970wXjzcQ7DRcbPYtN6ziYJf6Zg7mMg13GgXFQpxwoB3XKgXJQpxwoB3XKgXJQpxwoB3Wt3yZ4h38dsu0vLU7UdJ/jDmfxlomc1fGZ486X4Q/e7omP4/6XsZnynJ2y45h14rOetkF2HIwWHMfEN+LEZ84JjoPpjIPb/bbCXMqBclCnHCgHdcqBclCnHNyiHBMvSUx85hzl4BblWGvYG1E23omXY8qJT3nOTvFxjOiHZZzVdMF4c4e3JcziH1rHwSwd/6wwlHFwo19lGU05UA7qlAPloE45UA7qlAPloE45UA7qlAPloE45UA7qlAPloE452PUXfeGpF68loVMAAAAASUVORK5CYII=">
+<title>Money Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+html{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+/* VOICE work: personal money tool
+   IDEA a precision gauge: every payday measured out against a scale
+   PICTURE the debt runway: each card a track ending on the week it's cleared
+   COLOUR aluminium ground, black ink, orange pointer, green for cleared
+   TYPE Geist 700 display + Geist text
+   LAYOUT laptop: title row with next payday, runway, then 2 columns (pay these | hours; pockets | cards; goal | bills); phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#f7f7f8,#1d1e21);--ink:light-dark(#0e0f11,#eceef0);--mute:light-dark(#5d6168,#9a9ea6);--line:light-dark(#cfd1d5,#2e3035);--acc:#ff4f00;--ok:light-dark(#0f8a4b,#3ccf7e);--track:light-dark(#d9dbdf,#26282c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:700}
+h2{font-size:20px;margin:0 0 12px;font-weight:700;letter-spacing:-.01em}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}
+.pay{text-align:right}.pay b{display:block;font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.02em;white-space:nowrap}.pay span{color:var(--mute);font-size:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.hero .big{font-size:clamp(28px,4vw,44px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.hero .sub{color:var(--mute);margin:4px 0 16px}
+.run{display:grid;grid-template-columns:minmax(90px,max-content) 1fr max-content;gap:10px 12px;align-items:center}
+.trk{position:relative;height:22px;background:var(--track);border-radius:6px;overflow:hidden}
+.trk i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:6px}
+.trk i.done{background:var(--ok)}
+.trk i.next{background:var(--acc)}
+.run .v{font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute)}
+.run .n{font-weight:500}
+.axis{grid-column:2;display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.pay{text-align:left}}
+.pocket{display:grid;grid-template-columns:1fr max-content;gap:2px 12px;margin-bottom:12px}
+.pocket .bar{grid-column:1/-1;height:8px;background:var(--track);border-radius:4px;overflow:hidden}
+.pocket .bar i{display:block;height:100%;background:var(--ink)}
+.pocket .bar i.over{background:var(--acc)}
+.pocket .amt{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
+.pocket .amt small{color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input,select{font:16px Geist,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px}
+input[type=number]{width:7.5em}
+button{font:500 15px Geist,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button.x{background:transparent;color:var(--mute);border:0;padding:0 8px;min-height:32px}
+button:disabled{opacity:.5;cursor:default}
+button:hover{opacity:.88}button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.list{list-style:none;margin:8px 0 0;padding:0}
+.list li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.list .r{display:flex;gap:6px;align-items:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.card{display:grid;grid-template-columns:1fr max-content;gap:4px 10px;padding:10px 0;border-top:1px solid var(--line)}
+.card .b{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.card .m{color:var(--mute);font-size:14px}
+.card .act{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.cleared{color:var(--ok)}
+.goal .fill{height:14px;background:var(--track);border-radius:7px;overflow:hidden;margin:10px 0}
+.goal .fill i{display:block;height:100%;background:var(--acc)}
+.note{color:var(--mute);font-size:13px;margin-top:10px}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:10px}
+details summary{cursor:pointer;font-weight:500;min-height:32px}
+.status{font-size:13px;color:var(--mute)}
+.bank{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:16px;align-items:center;margin-bottom:16px}
+.bank .now{font-size:clamp(36px,6vw,56px);font-weight:700;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bank .now.neg{color:var(--acc)}
+.bank .meta{color:var(--mute);font-size:14px;margin-top:6px}
+.bank .after{display:grid;grid-template-columns:repeat(2,max-content);gap:2px 16px;font-size:15px;margin-top:12px}
+.bank .after b{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.bank .up{list-style:none;margin:12px 0 0;padding:0;font-size:15px}
+.bank .up li{display:grid;grid-template-columns:4.2em 1fr max-content max-content;gap:10px;padding:6px 0;border-top:1px solid var(--line);align-items:baseline}
+.bank .up .d{color:var(--mute);font-size:14px;white-space:nowrap}
+.bank .up .v,.bank .up .r{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.bank .up .r{color:var(--mute);font-size:14px}
+.bank .up .in{color:var(--ok)}
+.bank form{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:600px){.bank{grid-template-columns:minmax(0,1fr)}.bank form{justify-content:flex-start}}
+.payit{border-color:var(--acc);border-width:2px}
+.payit .tot{font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.todo{display:grid;grid-template-columns:1fr max-content;gap:2px 12px;padding:10px 0;border-top:1px solid var(--line);align-items:baseline}
+.todo b{font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.todo .why{grid-column:1/-1;color:var(--mute);font-size:14px}
+.todo.first b{color:var(--acc)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.days label{display:grid;gap:4px;font-size:13px;color:var(--mute);text-align:center}
+.days input{width:100%;padding:8px 4px;text-align:center;font-variant-numeric:tabular-nums}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield}
+.days .today{color:var(--acc);font-weight:700}
+.wkhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.wkhead b{font-size:16px;text-align:center}
+.wkhead button{min-width:44px;padding:0}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.sum div{background:var(--bg);border-radius:8px;padding:8px 10px}
+.sum span{display:block;font-size:13px;color:var(--mute)}
+.sum b{font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hist li{cursor:pointer}
+.hist li.on{font-weight:700}
+</style></head><body>
+
+<div class="band"><div class="wrap">
+  <div class="top">
+    <div><h1>Weekly money plan</h1><div class="status" id="status">Loading your plan…</div></div>
+    <div class="pay"><span>Next payday</span><b id="nextPay">Wed</b><span id="payAmt"></span></div>
+  </div>
+
+  <section class="panel bank">
+    <div>
+      <div class="status">Bank balance</div>
+      <div class="now" id="bankNow">£0.00</div>
+      <div class="meta" id="bankMeta">Not set yet</div>
+      <ul class="up" id="bankAfter"></ul>
+    </div>
+    <form id="bankForm" autocomplete="off">
+      <input id="bankIn" type="number" inputmode="decimal" step="0.01" placeholder="£ balance" aria-label="Current bank balance">
+      <button>Update</button>
+    </form>
+  </section>
+
+  <section class="panel hero">
+    <div class="big" id="dfHead">Card-free in — weeks</div>
+    <div class="sub" id="dfSub"></div>
+    <div class="run" id="runway"></div>
+  </section>
+
+  <div class="grid">
+    <section class="panel payit">
+      <h2 id="payTitle">Pay these on Wednesday</h2>
+      <div class="row" style="justify-content:space-between;align-items:baseline"><span class="status" id="payBasis"></span><span class="tot" id="payTot">£0</span></div>
+      <div id="todo"></div>
+      <div class="row" style="margin-top:12px"><button type="button" id="markPaid">Mark all as paid</button></div>
+      <div class="note">The smallest balance gets everything after minimums, so a card disappears as fast as possible. Pay each card's monthly minimum by its due date.</div>
+    </section>
+
+    <section class="panel">
+      <h2>Hours worked</h2>
+      <div class="wkhead"><button type="button" class="ghost" id="wkPrev" aria-label="Previous week">‹</button><b id="wkLabel"></b><button type="button" class="ghost" id="wkNext" aria-label="Next week">›</button></div>
+      <div class="days" id="days"></div>
+      <div class="sum"><div><span>Hours</span><b id="wkH">0</b></div><div><span>Gross</span><b id="wkG">£0</b></div><div><span>Take-home</span><b id="wkN">£0</b></div></div>
+      <div class="note" id="wkPaid"></div>
+      <details style="margin-top:12px" open><summary>Work week history</summary><ul class="list hist" id="hist"></ul></details>
+    </section>
+
+    <section class="panel">
+      <h2>This week's pockets</h2>
+      <div id="pockets"></div>
+      <form id="spendForm" class="row" autocomplete="off">
+        <input id="spAmt" type="number" inputmode="decimal" step="0.01" min="0" placeholder="£" required aria-label="Amount">
+        <select id="spPocket" aria-label="Pocket"><option value="food">Food</option><option value="fun">Fun</option><option value="other">Other</option></select>
+        <input id="spNote" placeholder="What for?" style="flex:1 1 8em" aria-label="Note">
+        <button>Add spend</button>
+      </form>
+      <ul class="list" id="spends"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>Credit cards</h2>
+      <div id="cards"></div>
+      <form id="cardForm" class="row" style="margin-top:10px" autocomplete="off">
+        <input id="cName" placeholder="Card name" style="flex:1 1 8em" required aria-label="Card name">
+        <input id="cBal" type="number" inputmode="decimal" step="0.01" placeholder="Balance £" required aria-label="Balance">
+        <input id="cMin" type="number" inputmode="decimal" step="0.01" placeholder="Min £/mo" aria-label="Monthly minimum">
+        <button class="ghost">Add card</button>
+      </form>
+      <div class="note">Interest isn't included, so real dates may run a little later.</div>
+    </section>
+
+    <section class="panel goal">
+      <h2 id="goalName">Savings goal</h2>
+      <div class="row" style="justify-content:space-between"><b id="goalSaved" style="font-size:28px">£0</b><span id="goalTarget" class="status"></span></div>
+      <div class="fill"><i id="goalFill" style="width:0"></i></div>
+      <div class="row">
+        <input id="gAmt" type="number" inputmode="decimal" step="0.01" placeholder="£" aria-label="Amount to add">
+        <button id="gAdd" type="button">Add to fund</button>
+        <button id="gSub" type="button" class="ghost">Take out</button>
+      </div>
+      <div class="note" id="goalNote"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Monthly bills</h2>
+      <ul class="list" id="bills"></ul>
+      <form id="billForm" class="row" style="margin-top:10px" autocomplete="off">
+        <input id="bName" placeholder="Bill" style="flex:1 1 8em" required aria-label="Bill name">
+        <input id="bAmt" type="number" inputmode="decimal" step="0.01" placeholder="£/month" required aria-label="Monthly amount">
+        <input id="bDay" type="number" inputmode="numeric" min="1" max="31" placeholder="Day" style="width:5em" aria-label="Day of month">
+        <button class="ghost">Add</button>
+      </form>
+      <details style="margin-top:14px" open><summary>Pay &amp; pocket settings</summary>
+        <div class="split" style="margin-top:10px">
+          <label class="f">Hourly rate £<input id="sRate" type="number" inputmode="decimal" step="0.01"></label>
+          <label class="f">Usual hours / week<input id="sHours" type="number" inputmode="decimal" step="0.5"></label>
+          <label class="f">Tax-free per week £<input id="sAllow" type="number" inputmode="decimal" step="0.01"></label>
+          <label class="f">Pension %<input id="sPen" type="number" inputmode="decimal" step="0.5"></label>
+          <label class="f">Food / week £<input id="sFood" type="number" inputmode="decimal" step="0.01"></label>
+          <label class="f">Fun / week £<input id="sFun" type="number" inputmode="decimal" step="0.01"></label>
+          <label class="f">Savings / week £<input id="sSave" type="number" inputmode="decimal" step="0.01"></label>
+          <label class="f">Goal name<input id="sGoal"></label>
+          <label class="f">Goal target £<input id="sTarget" type="number" inputmode="decimal" step="1"></label>
+        </div>
+        <div class="row" style="margin-top:10px"><button id="sApply" type="button">Save settings</button><button id="newWeek" type="button" class="ghost">Clear this week's spending</button></div>
+        <div class="row" style="margin-top:10px"><button id="exp" type="button" class="ghost">Export backup</button><label class="ghost" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-weight:500;font-size:15px">Import backup<input id="imp" type="file" accept=".json,application/json" hidden></label></div>
+        <div class="note">Your data lives on this phone only. Export a backup now and then and keep it in Files or iCloud.</div>
+        <div class="note">Take-home is an estimate: 20% tax above the tax-free amount (£241.73 a week on code 1257L), 8% National Insurance, and pension on pay above £120. Check it against your payslip.</div>
+      </details>
+    </section>
+  </div>
+</div></div>
+
+<script>
+{
+const DEF={"rate": 0, "usual": 40, "allow": 241.73, "pen": 5, "food": 50, "fun": 30, "save": 40, "goal": "Savings goal", "target": 1000, "saved": 0, "bills": [], "cards": [], "hours": {}, "paid": {}, "spends": [], "week": "", "bank": null, "bankAt": 0, "tx": []};
+const SEED={"rate": 0, "usual": 40, "allow": 241.73, "pen": 5, "food": 50, "fun": 30, "save": 40, "goal": "Savings goal", "target": 1000, "saved": 0, "bills": [], "cards": [], "hours": {}, "paid": {}, "spends": [], "week": "", "bank": null, "bankAt": 0, "tx": []};
+let S=JSON.parse(JSON.stringify(DEF)),dbRef=null,canSave=false,timer=null,vk=null,queue=Promise.resolve();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const gbp=n=>(n<0?"-£":"£")+Math.abs(Math.round(n*100)/100).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});
+const r2=n=>Math.round(n*100)/100;
+const WK=52/12,DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const unkey=k=>{const[y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)};
+const sunOf=d=>addD(d,-d.getDay());
+const fmtD=d=>d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
+const fmtS=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+function nextWed(){const d=today();return addD(d,(3-d.getDay()+7)%7)}
+const payFor=sun=>addD(sun,17);
+function spendKey(){const d=today();return key(addD(d,-((d.getDay()-3+7)%7)))}
+function wkHours(k){return (S.hours[k]||[]).reduce((t,h)=>t+(+h||0),0)}
+function net(h){const g=h*S.rate,pen=Math.max(0,g-120)*S.pen/100,tax=Math.max(0,g-pen-S.allow)*.2,ni=Math.max(0,g-S.allow)*.08;return{g,n:Math.max(0,g-pen-tax-ni)}}
+function billsWk(){return S.bills.reduce((t,b)=>t+ +b.a,0)/WK}
+const potFrom=pay=>Math.max(0,pay-billsWk()-S.food-S.fun-S.save);
+function plan(){
+ const P=nextWed(),sun=addD(P,-17),sk=key(sun),h=wkHours(sk),done=today()>addD(sun,6);
+ let hrs=h,basis;
+ if(done){if(h>0)basis=`${h} hours logged for ${fmtS(sun)} to ${fmtS(addD(sun,6))}`;else{hrs=S.usual;basis=`No hours logged for ${fmtS(sun)} to ${fmtS(addD(sun,6))}, using ${S.usual}`}}
+ else{hrs=Math.max(h,S.usual);basis=h>=S.usual?`${h} hours logged so far this week`:`${h} hours logged so far, planning on ${S.usual} until Saturday`}
+ return{P,sk,hrs,basis,pay:net(hrs).n}}
+function hrsFor(sun){const h=wkHours(key(sun)),done=today()>addD(sun,6);return done?(h>0?h:S.usual):Math.max(h,S.usual)}
+const dayOf=ts=>{const d=new Date(ts);d.setHours(0,0,0,0);return d};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const ord=n=>n+(n%100>10&&n%100<14?"th":["th","st","nd","rd"][n%10]||"th");
+function monthDates(day,from,to){if(!day)return[];const out=[];let m=new Date(from.getFullYear(),from.getMonth(),1);
+ while(m<=to){const last=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),x=new Date(m.getFullYear(),m.getMonth(),Math.min(day,last));if(x>from&&x<=to)out.push(x);m=new Date(m.getFullYear(),m.getMonth()+1,1)}return out}
+function autoEvents(from,to,withStatements){const ev=[];let p=addD(from,(3-from.getDay()+7)%7||7);
+ while(p<=to){const h=hrsFor(addD(p,-17)),pay=net(h).n;ev.push({d:p,n:"Pay",a:pay});if(S.save>0)ev.push({d:p,n:"To savings",a:-S.save});if(withStatements&&!S.paid[key(p)]&&S.cards.some(c=>+c.b>0))ev.push({d:p,n:"Card payments",a:-Math.min(potFrom(pay),S.cards.reduce((t,c)=>t+Math.max(0,+c.b),0))});p=addD(p,7)}
+ for(const b of S.bills)for(const d of monthDates(+b.d,from,to))ev.push({d,n:b.n,a:-(+b.a||0)});
+ if(withStatements){const st={};for(const c of S.cards)if(+c.b>0)for(const d of monthDates(+c.sd,from,to))(st[+d]=st[+d]||[]).push(c.n);for(const t in st)ev.push({d:new Date(+t),n:(st[t].length>1?"Statements: ":"Statement: ")+st[t].join(", "),a:0})}
+ return ev.sort((a,b)=>a.d-b.d||b.a-a.a)}
+function bankNow(){if(S.bank==null)return null;const a=dayOf(S.bankAt);
+ return r2(S.bank+autoEvents(a,today()).reduce((t,e)=>t+e.a,0)+S.tx.filter(t=>t.ts>S.bankAt).reduce((t,x)=>t+x.a,0))}
+function applySavings(){const t=today();if(!S.saveDay){S.saveDay=key(t);return true}const from=unkey(S.saveDay);let p=addD(from,(3-from.getDay()+7)%7||7),n=0;while(p<=t){n++;p=addD(p,7)}const ch=S.saveDay!==key(t);if(n&&S.save>0)S.saved=r2(S.saved+n*S.save);S.saveDay=key(t);return ch}
+function addTx(n,a,extra){S.tx.push(Object.assign({ts:Date.now(),n,a:r2(a)},extra||{}))}
+function allocate(bal,pot){
+ const c=bal.map((b,i)=>({i,b,mins:0,extra:0}));
+ for(const x of c)if(x.b>0){const m=Math.min(x.b,S.cards[x.i].m/WK,pot);x.mins=m;x.b-=m;pot-=m}
+ for(const x of [...c].filter(x=>x.b>0.005).sort((a,b)=>a.b-b.b)){if(pot<=0)break;const p=Math.min(x.b,pot);x.extra=p;x.b-=p;pot-=p}
+ return c}
+function sim(){const P=nextWed();let bal=S.cards.map(x=>+x.b),w=bal.map(b=>b<=0?0:null),wk=0;
+ while(w.some(x=>x===null)&&wk<520){const pot=potFrom(net(hrsFor(addD(P,7*wk-17))).n);wk++;if(pot<=0)break;const a=allocate(bal,pot);bal=a.map(x=>x.b);bal.forEach((b,i)=>{if(w[i]===null&&b<=0.005)w[i]=wk})}
+ return w}
+function render(){
+ const pl=plan(),pot=potFrom(pl.pay);
+ $("nextPay").textContent=fmtD(pl.P);$("payAmt").textContent="about "+gbp(pl.pay)+" for "+pl.hrs+" hrs";
+ const w=sim(),max=Math.max(1,...w.map(x=>x||0)),total=S.cards.reduce((t,x)=>t+ +x.b,0),end=addD(pl.P,7*(max-1));
+ const tgt=S.cards.map((x,i)=>[x,i]).filter(([x])=>x.b>0).sort((a,b)=>a[0].b-b[0].b)[0];
+ if(!S.cards.length){$("dfHead").textContent="Add your cards to see your card-free date";$("dfSub").textContent="Start with your hourly rate in Pay & pocket settings, then add bills and cards."}else if(total<=0){$("dfHead").textContent="Every card is cleared";$("dfSub").textContent="Send the debt pocket to savings now."}
+ else if(w.some(x=>x===null)){$("dfHead").textContent="No money left for debt";$("dfSub").textContent="Lower food, fun or savings in settings."}
+ else{$("dfHead").textContent="Card-free in "+max+" week"+(max>1?"s":"")+", around "+fmtS(end);$("dfSub").textContent=gbp(total)+" left across "+S.cards.filter(x=>x.b>0).length+" cards · "+gbp(pot)+" to debt this payday"}
+ $("runway").innerHTML=S.cards.map((x,i)=>{const done=x.b<=0,pct=done?100:w[i]?w[i]/max*100:100,cls=done?"done":tgt&&tgt[1]===i?"next":"";
+  return `<div class="n">${esc(x.n)}</div><div class="trk"><i class="${cls}" style="width:${pct}%"></i></div><div class="v">${done?"Cleared":w[i]?"Wk "+w[i]:"—"}</div>`}).join("")+
+  `<div></div><div class="axis"><span>This payday</span><span>Week ${max}</span></div><div></div>`;
+ const pk=key(pl.P),isPaid=!!S.paid[pk],a=allocate(S.cards.map(x=>+x.b),pot);
+ $("payTitle").textContent="Pay these on "+fmtD(pl.P);$("payBasis").textContent=pl.basis;$("payTot").textContent=gbp(pot);
+ const rows=a.filter(x=>x.mins+x.extra>0.004).sort((p,q)=>q.extra-p.extra||q.mins-p.mins);
+ $("todo").innerHTML=isPaid?`<div class="todo"><span>Done for this payday</span><b class="cleared">Paid</b></div>`:rows.map((x,j)=>{const c=S.cards[x.i],t=x.mins+x.extra,clears=x.b<=0.005;
+  const why=x.extra>0?(clears?"Clears this card":"Target card: smallest balance")+(x.mins>0?` · includes ${gbp(x.mins)} toward its minimum`:""):"Set aside toward this month's minimum";
+  return `<div class="todo ${x.extra>0&&j===0?"first":""}"><span>${esc(c.n)}</span><b>${gbp(t)}</b><span class="why">${why}</span></div>`}).join("")||`<div class="todo"><span class="status">Nothing to pay.</span></div>`;
+ $("markPaid").disabled=isPaid||!rows.length;$("markPaid").textContent=isPaid?"Marked as paid":"Mark all as paid";
+ const spent=k=>S.spends.filter(s=>s.p===k).reduce((t,s)=>t+ +s.a,0);
+ const P=[["Bills set-aside",billsWk(),null],["Debt",pot,null],["Savings",S.save,null],["Food",S.food,"food"],["Fun",S.fun,"fun"],["Other spending",0,"other"]];
+ $("pockets").innerHTML=P.map(([n,amt,k])=>{if(!k)return `<div class="pocket"><span>${n}</span><span class="amt">${gbp(amt)}</span><div class="bar"><i style="width:100%;opacity:.25"></i></div></div>`;
+  const s=spent(k);if(k==="other"&&!s)return"";const pct=amt?Math.min(100,s/amt*100):100;
+  return `<div class="pocket"><span>${n}</span><span class="amt">${gbp(s)} <small>of ${gbp(amt)}</small></span><div class="bar"><i class="${s>amt?"over":""}" style="width:${pct}%"></i></div></div>`}).join("");
+ $("spends").innerHTML=S.spends.slice().reverse().map((s,ri)=>{const i=S.spends.length-1-ri;return `<li><span>${esc(s.t||s.p)}</span><span class="r">${gbp(s.a)}<button class="x" data-rs="${i}" aria-label="Remove">✕</button></span></li>`}).join("")||`<li><span class="status">Nothing spent this week yet.</span></li>`;
+ $("cards").innerHTML=S.cards.map((x,i)=>`<div class="card"><div><b>${esc(x.n)}</b><div class="m">Monthly minimum ${gbp(x.m)}${x.sd?" · statement on the "+ord(+x.sd):""}</div></div><div class="b ${x.b<=0?"cleared":""}">${x.b<=0?"Cleared":gbp(x.b)}</div>
+  <div class="act"><input type="number" inputmode="decimal" step="0.01" placeholder="£" id="cp${i}" aria-label="Amount for ${esc(x.n)}"><button type="button" data-pay="${i}">Log payment</button><button type="button" class="ghost" data-set="${i}">Set balance</button><button type="button" class="x" data-rc="${i}" aria-label="Remove card">✕</button></div></div>`).join("");
+ $("bills").innerHTML=S.bills.map((b,i)=>`<li><span>${esc(b.n)}<br><span class="status">${b.d?"Comes out on the "+ord(+b.d):"Set the day it comes out"}</span></span><span class="r"><input type="number" inputmode="numeric" min="1" max="31" placeholder="Day" value="${b.d?esc(b.d):""}" data-bd="${i}" style="width:4.2em" aria-label="Day of month for ${esc(b.n)}">${gbp(b.a)}<button class="x" data-rb="${i}" aria-label="Remove">✕</button></span></li>`).join("")+`<li><b>Total</b><span class="r"><b>${gbp(S.bills.reduce((t,b)=>t+ +b.a,0))}</b></span></li>`;
+ $("goalName").textContent=S.goal;$("goalSaved").textContent=gbp(S.saved);$("goalTarget").textContent="of "+gbp(S.target);
+ $("goalFill").style.width=Math.min(100,S.target?S.saved/S.target*100:0)+"%";
+ const left=Math.max(0,S.target-S.saved);$("goalNote").textContent=left<=0?"Goal reached.":S.save>0?`At ${gbp(S.save)} a week, added automatically each payday, about ${Math.ceil(left/S.save)} weeks to go. Once the cards are clear, the debt pocket can go here too.`:"Set a weekly savings amount in settings.";
+ for(const[k,v]of[["sRate",S.rate],["sHours",S.usual],["sAllow",S.allow],["sPen",S.pen],["sFood",S.food],["sFun",S.fun],["sSave",S.save],["sGoal",S.goal],["sTarget",S.target]])if(document.activeElement!==$(k))$(k).value=v;
+ const bn=$("bankNow"),now=bankNow();bn.textContent=now==null?"Not set":gbp(now);bn.classList.toggle("neg",now<0);
+ if(now==null){$("bankMeta").textContent="Type what's in your account and tap Update";$("bankAfter").innerHTML=""}
+ else{const when=new Date(S.bankAt),a=dayOf(S.bankAt),n=autoEvents(a,today()).length+S.tx.filter(t=>t.ts>S.bankAt).length;
+  $("bankMeta").textContent="Checked "+when.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+" at "+when.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})+(n?` · ${n} change${n>1?"s":""} since`:"");
+  let run=now;const ev=autoEvents(today(),addD(today(),21),true);
+  $("bankAfter").innerHTML=ev.map(e=>{run+=e.a;return `<li><span class="d">${esc(e.d.toLocaleDateString("en-GB",{day:"numeric",month:"short"}))}</span><span>${esc(e.n)}</span><span class="v ${e.a>0?"in":""}">${e.a?(e.a>0?"+":"")+gbp(e.a):""}</span><span class="r">${e.a?gbp(run):"reminder"}</span></li>`}).join("")}
+ renderWeekSum();renderHist()}
+function renderDays(){const sun=unkey(vk),h=S.hours[vk]||[],tk=key(today());
+ $("wkLabel").textContent=fmtS(sun)+" to "+fmtS(addD(sun,6));
+ $("days").innerHTML=DAYS.map((d,i)=>{const dk=key(addD(sun,i));return `<label class="${dk===tk?"today":""}">${d} ${addD(sun,i).getDate()}<input type="number" inputmode="decimal" min="0" max="24" step="0.25" data-day="${i}" value="${h[i]?esc(h[i]):""}" aria-label="Hours on ${d}"></label>`}).join("");
+ renderWeekSum()}
+function renderWeekSum(){if(!vk)return;const h=wkHours(vk),r=net(h);$("wkH").textContent=h;$("wkG").textContent=gbp(r.g);$("wkN").textContent=gbp(r.n);
+ const p=payFor(unkey(vk));$("wkPaid").textContent=(p<today()?"Paid on ":"Paid on ")+fmtD(p)+(p<today()?"":" (estimate)")}
+function renderHist(){const ks=Object.keys(S.hours).filter(k=>wkHours(k)>0).sort().reverse();
+ $("hist").innerHTML=ks.map(k=>{const s=unkey(k),h=wkHours(k);return `<li data-wk="${esc(k)}" class="${k===vk?"on":""}"><span>${fmtS(s)} to ${fmtS(addD(s,6))}<br><span class="status">${h} hrs · paid ${fmtS(payFor(s))}</span></span><span class="r">${gbp(net(h).n)}</span></li>`}).join("")||`<li><span class="status">Log your hours and each week shows up here.</span></li>`;
+ if(ks.length>1){const tot=ks.reduce((t,k)=>t+net(wkHours(k)).n,0);$("hist").insertAdjacentHTML("beforeend",`<li><b>Average take-home</b><span class="r"><b>${gbp(tot/ks.length)}</b></span></li>`)}}
+function doSave(){try{localStorage.setItem("money-plan",JSON.stringify(S));$("status").textContent="Saved on this phone"}catch(e){$("status").textContent="Couldn't save on this phone"}return Promise.resolve()}
+function save(){render();queue=queue.then(doSave)}
+function rollWeek(){const k=spendKey();if(S.week!==k){S.week=k;S.spends=[]}}
+function setDay(e){const i=e.target.dataset.day;if(i===undefined)return false;const v=Math.max(0,Math.min(24,+e.target.value||0));
+ const hrs=Object.assign({},S.hours),arr=(hrs[vk]||[0,0,0,0,0,0,0]).slice();arr[+i]=v;if(arr.every(x=>!x))delete hrs[vk];else hrs[vk]=arr;S.hours=hrs;return true}
+$("days").addEventListener("input",e=>{if(setDay(e))render()});
+$("days").addEventListener("change",e=>{if(setDay(e))save()});
+$("wkPrev").onclick=()=>{vk=key(addD(unkey(vk),-7));renderDays();renderHist()};
+$("wkNext").onclick=()=>{vk=key(addD(unkey(vk),7));renderDays();renderHist()};
+$("hist").addEventListener("click",e=>{const li=e.target.closest("li[data-wk]");if(li){vk=li.dataset.wk;renderDays();renderHist()}});
+$("markPaid").onclick=()=>{const pl=plan(),a=allocate(S.cards.map(x=>+x.b),potFrom(pl.pay));a.forEach(x=>{const paid=x.mins+x.extra;if(paid>0.004)addTx(S.cards[x.i].n+" payment",-paid);S.cards[x.i].b=r2(Math.max(0,x.b))});S.paid[key(pl.P)]=true;save()};
+document.addEventListener("change",e=>{const i=e.target.dataset.bd;if(i===undefined)return;const v=Math.round(+e.target.value||0);S.bills[+i].d=v>=1&&v<=31?v:0;save()});
+$("bankForm").addEventListener("submit",e=>{e.preventDefault();const v=$("bankIn").value;if(v==="")return;S.bank=r2(+v);S.bankAt=Date.now();S.tx=[];$("bankIn").value="";$("bankIn").blur();save()});
+$("spendForm").addEventListener("submit",e=>{e.preventDefault();const a=+$("spAmt").value;if(!(a>0))return;rollWeek();const sid=uid(),t=$("spNote").value.trim();S.spends.push({a,p:$("spPocket").value,t,id:sid});addTx(t||$("spPocket").value,-a,{sid});if(S.spends.length>200)S.spends.shift();$("spAmt").value="";$("spNote").value="";save()});
+$("cardForm").addEventListener("submit",e=>{e.preventDefault();const b=+$("cBal").value;if(!(b>=0))return;S.cards.push({n:$("cName").value.trim()||"Card",b,m:+$("cMin").value||25,sd:25});$("cName").value="";$("cBal").value="";$("cMin").value="";save()});
+$("billForm").addEventListener("submit",e=>{e.preventDefault();const a=+$("bAmt").value;if(!(a>=0))return;S.bills.push({n:$("bName").value.trim()||"Bill",a,d:Math.min(31,Math.max(0,Math.round(+$("bDay").value||0)))||0});$("bName").value="";$("bDay").value="";$("bAmt").value="";save()});
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+ if(d.rs){const sp=S.spends.splice(+d.rs,1)[0];if(sp&&sp.id)S.tx=S.tx.filter(x=>x.sid!==sp.id);save()}
+ if(d.rb){S.bills.splice(+d.rb,1);save()}
+ if(d.rc){if(t.dataset.sure){S.cards.splice(+d.rc,1);save()}else{t.dataset.sure="1";t.textContent="Remove?"}}
+ if(d.pay){const v=+$("cp"+d.pay).value;if(v>0){const c=S.cards[+d.pay];addTx(c.n+" payment",-v);c.b=r2(Math.max(0,c.b-v));save()}}
+ if(d.set){const el=$("cp"+d.set);if(el.value!==""&&+el.value>=0){S.cards[+d.set].b=+el.value;save()}}});
+$("gAdd").onclick=()=>{const v=+$("gAmt").value;if(v>0){S.saved=r2(S.saved+v);addTx("To savings",-v);$("gAmt").value="";save()}};
+$("gSub").onclick=()=>{const v=+$("gAmt").value;if(v>0){addTx("From savings",Math.min(v,S.saved));S.saved=r2(Math.max(0,S.saved-v));$("gAmt").value="";save()}};
+$("sApply").onclick=()=>{const n=id=>+$(id).value||0;S.rate=n("sRate");S.usual=n("sHours");S.allow=n("sAllow");S.pen=n("sPen");S.food=n("sFood");S.fun=n("sFun");S.save=n("sSave");S.goal=$("sGoal").value.trim()||"Savings goal";S.target=n("sTarget");save()};
+$("newWeek").onclick=()=>{S.spends=[];S.week=spendKey();save()};
+function load(o){if(o&&typeof o==="object"){S=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(JSON.stringify(o)));for(const k of["hours","paid"])if(!S[k]||typeof S[k]!=="object")S[k]={};delete S.pay;if(!Array.isArray(S.tx))S.tx=[];
+ for(const b of S.bills)if(b.d==null)b.d=/sky/i.test(b.n)?15:0;
+ for(const c of S.cards)if(c.sd==null)c.sd=/paypal/i.test(c.n)?4:25}const svCh=applySavings();rollWeek();render();renderDays();if(svCh)doSave()}
+vk=key(sunOf(today()));
+let stored=null;try{stored=localStorage.getItem("money-plan")}catch(e){}
+try{load(stored?JSON.parse(stored):SEED)}catch(e){load(SEED)}
+if(!stored)doSave();else $("status").textContent="Saved on this phone";
+$("exp").onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="money-plan-backup-"+key(today())+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
+$("imp").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const o=JSON.parse(t);if(!o||!Array.isArray(o.cards))throw 0;load(o);save();$("status").textContent="Backup imported"}).catch(()=>{$("status").textContent="That file isn't a Money Plan backup"});e.target.value=""};
+}
+</script>
+</body></html>
