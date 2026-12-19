@@ -1,5 +1,6 @@
 # Changelog
 
+- **1.16** Icon: a £ coin above each bar, stepping up in strength
 - **1.15** New Home Screen icon
 - **1.14** Version number and change history
 - **1.13** Layout adapts to phones, tablets and computers
