@@ -1,5 +1,6 @@
 # Changelog
 
+- **1.15** New Home Screen icon
 - **1.14** Version number and change history
 - **1.13** Layout adapts to phones, tablets and computers
 - **1.12** Moved to GitHub with live updates; balance check reminder

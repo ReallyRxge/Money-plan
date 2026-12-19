@@ -3,7 +3,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Money">
 <meta name="theme-color" content="#e9eaec">
-<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADRElEQVR4Xu3dwW0TURSF4RdECYgOQluwoSo20BaugChFsBgliiIP0jU+176a79tHGj8d/zjSw3n48/S84JwPjoU9xoFxUKccKAd1yoFyUKccKAd1yoFyUKccKAd1yoFyUKccKAd1yoFyUKccKAd1H+s/crkvP79e/sO8+P3tV89hPPT81wSzuLqGiXR85rCMhIZTjY+j4TUcVvpss+NIPz3RE86Og9GC44iOmle5cw6Og+mMg13GgXFQpxwoB3XKgXJQpxwoB3XBcjRcOGCt4DkHx8F02XGIR1r0hLPjiEaP6DLWyo/DPkLSy1ir64LxJnfz4FAaZrFpun3ORPHPHMxlHOwyDoyDOuVAOahTDpSDOuVAOahTDpSDOuVAOahr/TbBx8fH+hPy3ul06jmUpvscZnF1DRPp+MxhGQkNpxofR8NrOKz02WbHkX56oiecHQejBccRHTWvcuccHAfTGQe7jAPjoE45UA7qlAPloE45UA7qguVouHDAWsFzDo6D6bLjEI+06AlnxxGNHtFlNH2bYPo1HFPDqTZdMN7kbh4cSsMsNq3jYJb4Zw7mMg52GQfGQZ1yoBzUKQfKQZ1yoBzUKQfKQZ1yoBzUtX6b4Ofvn+pPONXTj+epj/6i6T7HoWbx1uiJdHzmOOwy1pr92uPjOPIyNnNPIDuOuedyXUPPITsORguOY+jbJWTiaQTHwXTGwS7jwDioUw6UgzrlQDmoUw6Ug7pgOUZfZbi6iacRHAfTZccx8e2SMPQcsuNYa+q5XNHQZTR9m+Dc0/l/o1970wXjzcQ7DRcbPYtN6ziYJf6Zg7mMg13GgXFQpxwoB3XKgXJQpxwoB3XKgXJQpxwoB3Wt3yZ4h38dsu0vLU7UdJ/jDmfxlomc1fGZ486X4Q/e7omP4/6XsZnynJ2y45h14rOetkF2HIwWHMfEN+LEZ84JjoPpjIPb/bbCXMqBclCnHCgHdcqBclCnHNyiHBMvSUx85hzl4BblWGvYG1E23omXY8qJT3nOTvFxjOiHZZzVdMF4c4e3JcziH1rHwSwd/6wwlHFwo19lGU05UA7qlAPloE45UA7qlAPloE45UA7qlAPloE45UA7qlAPloE452PUXfeGpF68loVMAAAAASUVORK5CYII=">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.json">
 <title>Money Plan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
@@ -121,7 +123,7 @@ input[type=number]{-moz-appearance:textfield}
 
 <div class="band"><div class="wrap">
   <div class="top">
-    <div><h1>Weekly money plan</h1><div class="status"><span id="status">Loading your plan…</span> · v1.14</div></div>
+    <div><h1>Weekly money plan</h1><div class="status"><span id="status">Loading your plan…</span> · v1.15</div></div>
     <div class="pay"><span>Next payday</span><b id="nextPay">Wed</b><span id="payAmt"></span></div>
   </div>
 
@@ -235,7 +237,7 @@ input[type=number]{-moz-appearance:textfield}
       </details>
     </section>
   </div>
-  <details class="ver"><summary>Version 1.14</summary><ul><li><b>1.14</b><span>Version number and change history</span></li><li><b>1.13</b><span>Layout adapts to phones, tablets and computers</span></li><li><b>1.12</b><span>Moved to GitHub with live updates; balance check reminder</span></li><li><b>1.11</b><span>Weekly savings come out of the balance on payday</span></li><li><b>1.10</b><span>Balance updates with paydays, bills and spending; bill days and statement dates</span></li><li><b>1.9</b><span>Bank balance section; number keypad on all amount fields</span></li><li><b>1.8</b><span>Standalone Home Screen app with backup export and import</span></li><li><b>1.7</b><span>Card-free date worked out payday by payday</span></li><li><b>1.6</b><span>Fix: hours and pay now update as you type</span></li><li><b>1.5</b><span>Pay dates: each work week is paid 11 days after it ends</span></li><li><b>1.4</b><span>Hours worked, work week history and “Pay these on Wednesday”</span></li><li><b>1.3</b><span>Argos Card added; add your own cards</span></li><li><b>1.2</b><span>Pay set from £14.24 an hour</span></li><li><b>1.1</b><span>First version: pockets, cards, bills and savings goal</span></li></ul></details>
+  <details class="ver"><summary>Version 1.15</summary><ul><li><b>1.15</b><span>New Home Screen icon</span></li><li><b>1.14</b><span>Version number and change history</span></li><li><b>1.13</b><span>Layout adapts to phones, tablets and computers</span></li><li><b>1.12</b><span>Moved to GitHub with live updates; balance check reminder</span></li><li><b>1.11</b><span>Weekly savings come out of the balance on payday</span></li><li><b>1.10</b><span>Balance updates with paydays, bills and spending; bill days and statement dates</span></li><li><b>1.9</b><span>Bank balance section; number keypad on all amount fields</span></li><li><b>1.8</b><span>Standalone Home Screen app with backup export and import</span></li><li><b>1.7</b><span>Card-free date worked out payday by payday</span></li><li><b>1.6</b><span>Fix: hours and pay now update as you type</span></li><li><b>1.5</b><span>Pay dates: each work week is paid 11 days after it ends</span></li><li><b>1.4</b><span>Hours worked, work week history and “Pay these on Wednesday”</span></li><li><b>1.3</b><span>Argos Card added; add your own cards</span></li><li><b>1.2</b><span>Pay set from £14.24 an hour</span></li><li><b>1.1</b><span>First version: pockets, cards, bills and savings goal</span></li></ul></details>
 </div></div>
 
 <script>
