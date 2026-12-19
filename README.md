@@ -7,3 +7,7 @@ Everything you enter is saved only in your own browser. Nothing is sent anywhere
 **Use it:** open the GitHub Pages link in Safari, tap Share, then Add to Home Screen.
 
 **Moving devices:** use Export backup and Import backup under Pay & pocket settings.
+
+## Releasing an update
+
+Bump the version in three places so phones pick it up: `APP_VERSION` and the version label in `index.html`, `version.json`, and `CACHE` in `sw.js`. Add a line to `CHANGELOG.md` and to the in-app history.
