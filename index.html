@@ -14,7 +14,7 @@
 html{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
 /* VOICE work: personal money tool
    IDEA a precision gauge: every payday measured out against a scale
-   PICTURE the debt runway: each card a track ending on the week it's cleared
+   PICTURE the debt runway: each card a track ending on the month it's cleared
    COLOUR aluminium ground, black ink, orange pointer, green for cleared
    TYPE Geist 700 display + Geist text
    LAYOUT laptop: title row with next payday, runway, then 2 columns (pay these | hours; pockets | cards; goal | bills); phone: stacked */
@@ -127,7 +127,7 @@ input[type=number]{-moz-appearance:textfield}
 
 <div class="band"><div class="wrap">
   <div class="top">
-    <div><h1>Weekly money plan</h1><div class="status"><span id="status">Loading your plan…</span> · v1.20</div></div>
+    <div><h1>Weekly money plan</h1><div class="status"><span id="status">Loading your plan…</span> · v1.21</div></div>
     <div class="pay"><span>Next payday</span><b id="nextPay">Wed</b><span id="payAmt"></span></div>
   </div>
 
@@ -152,11 +152,10 @@ input[type=number]{-moz-appearance:textfield}
 
   <div class="grid">
     <section class="panel payit">
-      <h2 id="payTitle">Pay these on Wednesday</h2>
+      <h2>Card payments this month</h2>
       <div class="row" style="justify-content:space-between;align-items:baseline"><span class="status" id="payBasis"></span><span class="tot" id="payTot">£0</span></div>
       <div id="todo"></div>
-      <div class="row" style="margin-top:12px"><button type="button" id="markPaid">Mark all as paid</button></div>
-      <div class="note">The smallest balance gets everything after minimums, so a card disappears as fast as possible. Pay each card's monthly minimum by its due date.</div>
+      <div class="note">Pay each card in one go on its due date. Any money spare after minimums goes on the smallest balance, so a card disappears as fast as possible.</div>
     </section>
 
     <section class="panel">
@@ -192,9 +191,9 @@ input[type=number]{-moz-appearance:textfield}
       <details id="stmt" style="margin-top:14px"><summary>Update from a statement</summary>
         <div class="split" style="margin-top:10px">
           <label class="f">Card<select id="stCard"></select></label>
-          <label class="f">Statement PDF<span class="btn-file"><input id="stFile" type="file" accept="application/pdf,.pdf"><span>Choose PDF</span></span></label>
+          <label class="f">Statement<span class="btn-file"><input id="stFile" type="file" accept="application/pdf,.pdf,image/*"><span>Choose PDF or photo</span></span></label>
         </div>
-        <div class="note" id="stStatus">Pick a card, then choose its monthly statement. Or type the figures in yourself.</div>
+        <div class="note" id="stStatus">Pick a card, then choose its statement PDF, or a screenshot or photo of it. Or type the figures in yourself.</div>
         <div class="split" style="margin-top:10px">
           <label class="f">Balance £<input id="stBal" type="number" inputmode="decimal" step="0.01"></label>
           <label class="f">Minimum payment £<input id="stMin" type="number" inputmode="decimal" step="0.01"></label>
@@ -251,6 +250,7 @@ input[type=number]{-moz-appearance:textfield}
           <label class="f">Savings / week £<input id="sSave" type="number" inputmode="decimal" step="0.01"></label>
           <label class="f">Goal name<input id="sGoal"></label>
           <label class="f">Goal target £<input id="sTarget" type="number" inputmode="decimal" step="1"></label>
+          <label class="f">Extra to cards / month £<input id="sExtra" type="number" inputmode="decimal" step="1" placeholder="Auto"></label>
           <label class="f">Balance check reminder<select id="sRemind"><option value="4">Every 4 hours</option><option value="8">Every 8 hours</option><option value="12">Every 12 hours</option><option value="24">Once a day</option><option value="0">Off</option></select></label>
         </div>
         <div class="row" style="margin-top:10px"><button id="sApply" type="button">Save settings</button><button id="newWeek" type="button" class="ghost">Clear this week's spending</button></div>
@@ -260,13 +260,13 @@ input[type=number]{-moz-appearance:textfield}
       </details>
     </section>
   </div>
-  <details class="ver"><summary>Version 1.20</summary><ul><li><b>1.20</b><span>Update cards from a statement PDF (minimum, due date, balance); yearly subscriptions</span></li><li><b>1.19</b><span>Fix: updates skip the old saved copy of the page</span></li><li><b>1.18</b><span>Updates arrive on their own when you open the app; works offline</span></li><li><b>1.17</b><span>One Update button: the balance reminder now shows in the bank balance box; double-tap zoom turned off</span></li><li><b>1.16</b><span>Icon: a £ coin above each bar, stepping up in strength</span></li><li><b>1.15</b><span>New Home Screen icon</span></li><li><b>1.14</b><span>Version number and change history</span></li><li><b>1.13</b><span>Layout adapts to phones, tablets and computers</span></li><li><b>1.12</b><span>Moved to GitHub with live updates; balance check reminder</span></li><li><b>1.11</b><span>Weekly savings come out of the balance on payday</span></li><li><b>1.10</b><span>Balance updates with paydays, bills and spending; bill days and statement dates</span></li><li><b>1.9</b><span>Bank balance section; number keypad on all amount fields</span></li><li><b>1.8</b><span>Standalone Home Screen app with backup export and import</span></li><li><b>1.7</b><span>Card-free date worked out payday by payday</span></li><li><b>1.6</b><span>Fix: hours and pay now update as you type</span></li><li><b>1.5</b><span>Pay dates: each work week is paid 11 days after it ends</span></li><li><b>1.4</b><span>Hours worked, work week history and “Pay these on Wednesday”</span></li><li><b>1.3</b><span>Argos Card added; add your own cards</span></li><li><b>1.2</b><span>Pay set from £14.24 an hour</span></li><li><b>1.1</b><span>First version: pockets, cards, bills and savings goal</span></li></ul></details>
+  <details class="ver"><summary>Version 1.21</summary><ul><li><b>1.21</b><span>Card payments are monthly, on each card's due date; better statement reading, including scans and screenshots</span></li><li><b>1.20</b><span>Update cards from a statement PDF (minimum, due date, balance); yearly subscriptions</span></li><li><b>1.19</b><span>Fix: updates skip the old saved copy of the page</span></li><li><b>1.18</b><span>Updates arrive on their own when you open the app; works offline</span></li><li><b>1.17</b><span>One Update button: the balance reminder now shows in the bank balance box; double-tap zoom turned off</span></li><li><b>1.16</b><span>Icon: a £ coin above each bar, stepping up in strength</span></li><li><b>1.15</b><span>New Home Screen icon</span></li><li><b>1.14</b><span>Version number and change history</span></li><li><b>1.13</b><span>Layout adapts to phones, tablets and computers</span></li><li><b>1.12</b><span>Moved to GitHub with live updates; balance check reminder</span></li><li><b>1.11</b><span>Weekly savings come out of the balance on payday</span></li><li><b>1.10</b><span>Balance updates with paydays, bills and spending; bill days and statement dates</span></li><li><b>1.9</b><span>Bank balance section; number keypad on all amount fields</span></li><li><b>1.8</b><span>Standalone Home Screen app with backup export and import</span></li><li><b>1.7</b><span>Card-free date worked out payday by payday</span></li><li><b>1.6</b><span>Fix: hours and pay now update as you type</span></li><li><b>1.5</b><span>Pay dates: each work week is paid 11 days after it ends</span></li><li><b>1.4</b><span>Hours worked, work week history and “Pay these on Wednesday”</span></li><li><b>1.3</b><span>Argos Card added; add your own cards</span></li><li><b>1.2</b><span>Pay set from £14.24 an hour</span></li><li><b>1.1</b><span>First version: pockets, cards, bills and savings goal</span></li></ul></details>
 </div></div>
 
 <script>
 {
-const DEF={"rate": 0, "usual": 40, "allow": 241.73, "pen": 5, "food": 50, "fun": 30, "save": 40, "goal": "Savings goal", "remind": 4, "target": 1000, "saved": 0, "bills": [], "cards": [], "hours": {}, "paid": {}, "spends": [], "week": "", "bank": null, "bankAt": 0, "tx": [], "subs": []};
-const SEED={"rate": 0, "usual": 40, "allow": 241.73, "pen": 5, "food": 50, "fun": 30, "save": 40, "goal": "Savings goal", "remind": 4, "target": 1000, "saved": 0, "bills": [], "cards": [], "hours": {}, "paid": {}, "spends": [], "week": "", "bank": null, "bankAt": 0, "tx": [], "subs": []};
+const DEF={"rate": 0, "usual": 40, "allow": 241.73, "pen": 5, "food": 50, "fun": 30, "save": 40, "goal": "Savings goal", "remind": 4, "target": 1000, "saved": 0, "bills": [], "cards": [], "hours": {}, "paid": {}, "paidDue": {}, "spends": [], "week": "", "bank": null, "bankAt": 0, "tx": [], "subs": []};
+const SEED={"rate": 0, "usual": 40, "allow": 241.73, "pen": 5, "food": 50, "fun": 30, "save": 40, "goal": "Savings goal", "remind": 4, "target": 1000, "saved": 0, "bills": [], "cards": [], "hours": {}, "paid": {}, "paidDue": {}, "spends": [], "week": "", "bank": null, "bankAt": 0, "tx": [], "subs": []};
 let S=JSON.parse(JSON.stringify(DEF)),dbRef=null,canSave=false,timer=null,vk=null,queue=Promise.resolve();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -287,6 +287,16 @@ function wkHours(k){return (S.hours[k]||[]).reduce((t,h)=>t+(+h||0),0)}
 function net(h){const g=h*S.rate,pen=Math.max(0,g-120)*S.pen/100,tax=Math.max(0,g-pen-S.allow)*.2,ni=Math.max(0,g-S.allow)*.08;return{g,n:Math.max(0,g-pen-tax-ni)}}
 function billsWk(){return S.bills.reduce((t,b)=>t+ +b.a,0)/WK}
 const potFrom=pay=>Math.max(0,pay-billsWk()-S.food-S.fun-S.save);
+function monthIn(){return net(S.usual).n*WK}
+function monthOut(){return S.bills.reduce((t,b)=>t+(+b.a||0),0)+(S.food+S.fun+S.save)*WK+(S.subs||[]).reduce((t,x)=>t+(+x.a||0),0)/12}
+function minsTotal(bal){return S.cards.reduce((t,c,i)=>t+Math.min(+c.m||0,Math.max(0,bal?bal[i]:+c.b)),0)}
+function extraMonthly(){return S.extraOverride!=null&&S.extraOverride!==""?Math.max(0,+S.extraOverride):Math.max(0,monthIn()-monthOut()-minsTotal())}
+function allocMonth(bal,extra){const c=bal.map((b,i)=>({i,b:Math.max(0,b),min:0,extra:0}));
+ for(const x of c)if(x.b>0){x.min=Math.min(x.b,+S.cards[x.i].m||0);x.b-=x.min}
+ for(const x of [...c].filter(x=>x.b>0.005).sort((a,b)=>a.b-b.b)){if(extra<=0)break;const p=Math.min(x.b,extra);x.extra=p;x.b-=p;extra-=p}
+ return c}
+function nextDue(c){if(!+c.dd)return null;return monthDates(+c.dd,addD(today(),-1),addD(today(),63))[0]||null}
+const dueKey=(c,d)=>c.n+"|"+key(d);
 function plan(){
  const P=nextWed(),sun=addD(P,-17),sk=key(sun),h=wkHours(sk),done=today()>addD(sun,6);
  let hrs=h,basis;
@@ -302,44 +312,41 @@ function monthDates(day,from,to){if(!day)return[];const out=[];let m=new Date(fr
 function yearDates(md,from,to){if(!md)return[];const[mo,dy]=md.split("-").map(Number),out=[];for(let y=from.getFullYear();y<=to.getFullYear();y++){const last=new Date(y,mo,0).getDate(),x=new Date(y,mo-1,Math.min(dy,last));if(x>from&&x<=to)out.push(x)}return out}
 function nextYearDate(md){const t=today(),d=yearDates(md,addD(t,-1),addD(t,366));return d[0]||null}
 function autoEvents(from,to,withStatements){const ev=[];let p=addD(from,(3-from.getDay()+7)%7||7);
- while(p<=to){const h=hrsFor(addD(p,-17)),pay=net(h).n;ev.push({d:p,n:"Pay",a:pay});if(S.save>0)ev.push({d:p,n:"To savings",a:-S.save});if(withStatements&&!S.paid[key(p)]&&S.cards.some(c=>+c.b>0))ev.push({d:p,n:"Card payments",a:-Math.min(potFrom(pay),S.cards.reduce((t,c)=>t+Math.max(0,+c.b),0))});p=addD(p,7)}
+ while(p<=to){const h=hrsFor(addD(p,-17)),pay=net(h).n;ev.push({d:p,n:"Pay",a:pay});if(S.save>0)ev.push({d:p,n:"To savings",a:-S.save});p=addD(p,7)}
  for(const b of S.bills)for(const d of monthDates(+b.d,from,to))ev.push({d,n:b.n,a:-(+b.a||0)});
  for(const x of S.subs||[])for(const d of yearDates(x.md,from,to))ev.push({d,n:x.n+" (yearly)",a:-(+x.a||0)});
- if(withStatements)for(const c of S.cards)if(+c.b>0&&+c.dd>0)for(const d of monthDates(+c.dd,from,to))ev.push({d,n:c.n+" minimum "+gbp(Math.min(+c.m||0,+c.b))+" due",a:0});
+ if(withStatements){const al=allocMonth(S.cards.map(x=>+x.b),extraMonthly());for(const x of al){const c=S.cards[x.i];if(!(+c.dd>0))continue;const amt=x.min+x.extra;monthDates(+c.dd,from,to).forEach((d,k)=>{if((S.paidDue||{})[dueKey(c,d)])return;const a=k===0?amt:Math.min(+c.m||0,Math.max(0,x.b));if(a>0.004)ev.push({d,n:c.n+" payment",a:-a})})}}
  if(withStatements){const st={};for(const c of S.cards)if(+c.b>0)for(const d of monthDates(+c.sd,from,to))(st[+d]=st[+d]||[]).push(c.n);for(const t in st)ev.push({d:new Date(+t),n:(st[t].length>1?"Statements: ":"Statement: ")+st[t].join(", "),a:0})}
  return ev.sort((a,b)=>a.d-b.d||b.a-a.a)}
 function bankNow(){if(S.bank==null)return null;const a=dayOf(S.bankAt);
  return r2(S.bank+autoEvents(a,today()).reduce((t,e)=>t+e.a,0)+S.tx.filter(t=>t.ts>S.bankAt).reduce((t,x)=>t+x.a,0))}
 function applySavings(){const t=today();if(!S.saveDay){S.saveDay=key(t);return true}const from=unkey(S.saveDay);let p=addD(from,(3-from.getDay()+7)%7||7),n=0;while(p<=t){n++;p=addD(p,7)}const ch=S.saveDay!==key(t);if(n&&S.save>0)S.saved=r2(S.saved+n*S.save);S.saveDay=key(t);return ch}
 function addTx(n,a,extra){S.tx.push(Object.assign({ts:Date.now(),n,a:r2(a)},extra||{}))}
-function allocate(bal,pot){
- const c=bal.map((b,i)=>({i,b,mins:0,extra:0}));
- for(const x of c)if(x.b>0){const m=Math.min(x.b,S.cards[x.i].m/WK,pot);x.mins=m;x.b-=m;pot-=m}
- for(const x of [...c].filter(x=>x.b>0.005).sort((a,b)=>a.b-b.b)){if(pot<=0)break;const p=Math.min(x.b,pot);x.extra=p;x.b-=p;pot-=p}
- return c}
-function sim(){const P=nextWed();let bal=S.cards.map(x=>+x.b),w=bal.map(b=>b<=0?0:null),wk=0;
- while(w.some(x=>x===null)&&wk<520){const pot=potFrom(net(hrsFor(addD(P,7*wk-17))).n);wk++;if(pot<=0)break;const a=allocate(bal,pot);bal=a.map(x=>x.b);bal.forEach((b,i)=>{if(w[i]===null&&b<=0.005)w[i]=wk})}
+function sim(){let bal=S.cards.map(x=>Math.max(0,+x.b)),w=bal.map(b=>b<=0?0:null),mo=0;const ex=extraMonthly();
+ while(w.some(x=>x===null)&&mo<240){mo++;const a=allocMonth(bal,ex);if(a.every(x=>x.min+x.extra<=0))break;bal=a.map(x=>x.b);bal.forEach((b,i)=>{if(w[i]===null&&b<=0.005)w[i]=mo})}
  return w}
 function render(){
- const pl=plan(),pot=potFrom(pl.pay);
+ const pl=plan(),ex=extraMonthly(),pot=ex;
  $("nextPay").textContent=fmtD(pl.P);$("payAmt").textContent="about "+gbp(pl.pay)+" for "+pl.hrs+" hrs";
- const w=sim(),max=Math.max(1,...w.map(x=>x||0)),total=S.cards.reduce((t,x)=>t+ +x.b,0),end=addD(pl.P,7*(max-1));
- const tgt=S.cards.map((x,i)=>[x,i]).filter(([x])=>x.b>0).sort((a,b)=>a[0].b-b[0].b)[0];
- if(!S.cards.length){$("dfHead").textContent="Add your cards to see your card-free date";$("dfSub").textContent="Start with your hourly rate in Pay & pocket settings, then add bills and cards."}else if(total<=0){$("dfHead").textContent="Every card is cleared";$("dfSub").textContent="Send the debt pocket to savings now."}
- else if(w.some(x=>x===null)){$("dfHead").textContent="No money left for debt";$("dfSub").textContent="Lower food, fun or savings in settings."}
- else{$("dfHead").textContent="Card-free in "+max+" week"+(max>1?"s":"")+", around "+fmtS(end);$("dfSub").textContent=gbp(total)+" left across "+S.cards.filter(x=>x.b>0).length+" cards · "+gbp(pot)+" to debt this payday"}
- $("runway").innerHTML=S.cards.map((x,i)=>{const done=x.b<=0,pct=done?100:w[i]?w[i]/max*100:100,cls=done?"done":tgt&&tgt[1]===i?"next":"";
-  return `<div class="n">${esc(x.n)}</div><div class="trk"><i class="${cls}" style="width:${pct}%"></i></div><div class="v">${done?"Cleared":w[i]?"Wk "+w[i]:"—"}</div>`}).join("")+
-  `<div></div><div class="axis"><span>This payday</span><span>Week ${max}</span></div><div></div>`;
- const pk=key(pl.P),isPaid=!!S.paid[pk],a=allocate(S.cards.map(x=>+x.b),pot);
- $("payTitle").textContent="Pay these on "+fmtD(pl.P);$("payBasis").textContent=pl.basis;$("payTot").textContent=gbp(pot);
- const rows=a.filter(x=>x.mins+x.extra>0.004).sort((p,q)=>q.extra-p.extra||q.mins-p.mins);
- $("todo").innerHTML=isPaid?`<div class="todo"><span>Done for this payday</span><b class="cleared">Paid</b></div>`:rows.map((x,j)=>{const c=S.cards[x.i],t=x.mins+x.extra,clears=x.b<=0.005;
-  const why=x.extra>0?(clears?"Clears this card":"Target card: smallest balance")+(x.mins>0?` · includes ${gbp(x.mins)} toward its minimum`:""):"Set aside toward this month's minimum";
-  return `<div class="todo ${x.extra>0&&j===0?"first":""}"><span>${esc(c.n)}</span><b>${gbp(t)}</b><span class="why">${why}</span></div>`}).join("")||`<div class="todo"><span class="status">Nothing to pay.</span></div>`;
- $("markPaid").disabled=isPaid||!rows.length;$("markPaid").textContent=isPaid?"Marked as paid":"Mark all as paid";
+ const w=sim(),max=Math.max(1,...w.map(x=>x||0)),total=S.cards.reduce((t,x)=>t+Math.max(0,+x.b),0),endM=new Date(today().getFullYear(),today().getMonth()+max-1,1);
+ const tgt=S.cards.map((x,i)=>[x,i]).filter(([x])=>x.b>0).sort((a,b)=>(a[0].b-Math.min(+a[0].m||0,a[0].b))-(b[0].b-Math.min(+b[0].m||0,b[0].b)))[0];
+ const clr=i=>{if(!w[i])return null;const d=nextDue(S.cards[i]);return d?new Date(d.getFullYear(),d.getMonth()+w[i]-1,1):new Date(today().getFullYear(),today().getMonth()+w[i]-1,1)};
+ const cds=S.cards.map((c,i)=>clr(i)),lastD=cds.filter(Boolean).sort((a,b)=>b-a)[0]||endM;
+ const mlab=d=>d.toLocaleDateString("en-GB",{month:"short"});
+ if(!S.cards.length){$("dfHead").textContent="Add your cards to see your card-free date";$("dfSub").textContent="Start with your hourly rate in Pay & pocket settings, then add bills and cards."}else if(total<=0){$("dfHead").textContent="Every card is cleared";$("dfSub").textContent="Put the spare money into savings now."}
+ else if(w.some(x=>x===null)){$("dfHead").textContent="Payments don't cover the cards yet";$("dfSub").textContent="Add each card's minimum, or lower food, fun or savings in settings."}
+ else{$("dfHead").textContent="Card-free by "+lastD.toLocaleDateString("en-GB",{month:"long",year:"numeric"});$("dfSub").textContent=gbp(total)+" left across "+S.cards.filter(x=>x.b>0).length+" cards · minimums plus "+gbp(ex)+" extra a month"}
+ $("runway").innerHTML=S.cards.map((x,i)=>{const span=Math.max(1,(lastD.getFullYear()-today().getFullYear())*12+lastD.getMonth()-today().getMonth()+1),done=x.b<=0,pct=done?100:cds[i]?((cds[i].getFullYear()-today().getFullYear())*12+cds[i].getMonth()-today().getMonth()+1)/span*100:100,cls=done?"done":tgt&&tgt[1]===i?"next":"";
+  return `<div class="n">${esc(x.n)}</div><div class="trk"><i class="${cls}" style="width:${pct}%"></i></div><div class="v">${done?"Cleared":cds[i]?mlab(cds[i]):"—"}</div>`}).join("")+
+  `<div></div><div class="axis"><span>${mlab(today())}</span><span>${mlab(lastD)}</span></div><div></div>`;
+ const al=allocMonth(S.cards.map(x=>+x.b),ex);
+ const rows=al.map(x=>{const c=S.cards[x.i],d=nextDue(c);return{x,c,d,amt:r2(x.min+x.extra),paid:d?!!(S.paidDue||{})[dueKey(c,d)]:false}}).filter(r=>r.amt>0.004||r.paid).sort((a,b)=>(a.d?+a.d:9e15)-(b.d?+b.d:9e15));
+ $("payTot").textContent=gbp(rows.filter(r=>!r.paid).reduce((t,r)=>t+r.amt,0));$("payBasis").textContent=rows.length?"Still to pay":"";
+ $("todo").innerHTML=rows.map(r=>{const why=r.x.extra>0?`Minimum ${gbp(r.x.min)} + ${gbp(r.x.extra)} extra${r.x.b<=0.005?" · clears this card":" from spare money"}`:"Minimum payment";
+  const when=r.d?(r.paid?"Paid for "+fmtS(r.d):"Due "+fmtD(r.d)):"No due date yet: tap Edit on the card";
+  return `<div class="todo ${r.x.extra>0?"first":""}"><span>${esc(r.c.n)}<br><span class="status">${esc(when)}</span></span><b class="${r.paid?"cleared":""}">${r.paid?"Paid":gbp(r.amt)}</b><span class="why">${why}</span>${r.paid||!r.d?"":`<button type="button" class="ghost" data-pdue="${r.x.i}" data-amt="${r.amt}" style="grid-column:1/-1;margin-top:6px">Mark ${esc(gbp(r.amt))} paid</button>`}</div>`}).join("")||`<div class="todo"><span class="status">No card payments due.</span></div>`;
  const spent=k=>S.spends.filter(s=>s.p===k).reduce((t,s)=>t+ +s.a,0);
- const P=[["Bills set-aside",billsWk(),null],["Debt",pot,null],["Savings",S.save,null],["Food",S.food,"food"],["Fun",S.fun,"fun"],["Other spending",0,"other"]];
+ const P=[["Bills set-aside",billsWk(),null],["Savings",S.save,null],["Food",S.food,"food"],["Fun",S.fun,"fun"],["Other spending",0,"other"]];
  $("pockets").innerHTML=P.map(([n,amt,k])=>{if(!k)return `<div class="pocket"><span>${n}</span><span class="amt">${gbp(amt)}</span><div class="bar"><i style="width:100%;opacity:.25"></i></div></div>`;
   const s=spent(k);if(k==="other"&&!s)return"";const pct=amt?Math.min(100,s/amt*100):100;
   return `<div class="pocket"><span>${n}</span><span class="amt">${gbp(s)} <small>of ${gbp(amt)}</small></span><div class="bar"><i class="${s>amt?"over":""}" style="width:${pct}%"></i></div></div>`}).join("");
@@ -379,7 +386,7 @@ $("days").addEventListener("change",e=>{if(setDay(e))save()});
 $("wkPrev").onclick=()=>{vk=key(addD(unkey(vk),-7));renderDays();renderHist()};
 $("wkNext").onclick=()=>{vk=key(addD(unkey(vk),7));renderDays();renderHist()};
 $("hist").addEventListener("click",e=>{const li=e.target.closest("li[data-wk]");if(li){vk=li.dataset.wk;renderDays();renderHist()}});
-$("markPaid").onclick=()=>{const pl=plan(),a=allocate(S.cards.map(x=>+x.b),potFrom(pl.pay));a.forEach(x=>{const paid=x.mins+x.extra;if(paid>0.004)addTx(S.cards[x.i].n+" payment",-paid);S.cards[x.i].b=r2(Math.max(0,x.b))});S.paid[key(pl.P)]=true;save()};
+document.addEventListener("click",e=>{const t=e.target.closest("button[data-pdue]");if(!t)return;const i=+t.dataset.pdue,c=S.cards[i],d=nextDue(c),amt=+t.dataset.amt;if(!c||!d||!(amt>0))return;S.paidDue=S.paidDue||{};S.paidDue[dueKey(c,d)]=true;addTx(c.n+" payment",-amt);c.b=r2(Math.max(0,c.b-amt));save()});
 document.addEventListener("change",e=>{const i=e.target.dataset.bd;if(i===undefined)return;const v=Math.round(+e.target.value||0);S.bills[+i].d=v>=1&&v<=31?v:0;save()});
 $("bankForm").addEventListener("submit",e=>{e.preventDefault();const v=$("bankIn").value;if(v==="")return;S.bank=r2(+v);S.bankAt=Date.now();S.tx=[];$("bankIn").value="";$("bankIn").blur();save()});
 $("spendForm").addEventListener("submit",e=>{e.preventDefault();const a=+$("spAmt").value;if(!(a>0))return;rollWeek();const sid=uid(),t=$("spNote").value.trim();S.spends.push({a,p:$("spPocket").value,t,id:sid});addTx(t||$("spPocket").value,-a,{sid});if(S.spends.length>200)S.spends.shift();$("spAmt").value="";$("spNote").value="";save()});
@@ -396,7 +403,9 @@ $("gSub").onclick=()=>{const v=+$("gAmt").value;if(v>0){addTx("From savings",Mat
 function nudge(){const h=+S.remind||0,age=S.bankAt?(Date.now()-S.bankAt)/36e5:Infinity,due=h>=4&&(S.bank==null||age>=h),m=$("bankMeta");
  $("bankPanel").classList.toggle("due",due);m.classList.toggle("stale",due);
  if(due)m.textContent=S.bank==null?"Type what's in your account and tap Update":(age<24?`${Math.floor(age)} hours`:`${Math.floor(age/24)} day${age>=48?"s":""}`)+" since you checked. Open Revolut and tap Update.";
+ if(document.activeElement!==$("sExtra"))$("sExtra").value=S.extraOverride==null?"":S.extraOverride;
  if(document.activeElement!==$("sRemind"))$("sRemind").value=String([4,8,12,24,0].includes(+S.remind)?+S.remind:4)}
+$("sExtra").addEventListener("change",e=>{const v=e.target.value.trim();S.extraOverride=v===""?null:Math.max(0,+v);save()});
 $("sRemind").addEventListener("change",e=>{S.remind=Math.max(0,+e.target.value);if(S.remind&&S.remind<4)S.remind=4;save()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){applySavings();render();renderDays()}});
 setInterval(()=>{if(!document.hidden)nudge()},60000);
@@ -404,7 +413,7 @@ $("sApply").onclick=()=>{const n=id=>+$(id).value||0;S.rate=n("sRate");S.usual=n
 $("newWeek").onclick=()=>{S.spends=[];S.week=spendKey();save()};
 function load(o){if(o&&typeof o==="object"){S=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(JSON.stringify(o)));for(const k of["hours","paid"])if(!S[k]||typeof S[k]!=="object")S[k]={};delete S.pay;if(!Array.isArray(S.tx))S.tx=[];
  for(const b of S.bills)if(b.d==null)b.d=/sky/i.test(b.n)?15:0;
- for(const c of S.cards)if(c.sd==null)c.sd=/paypal/i.test(c.n)?4:25;if(!Array.isArray(S.subs))S.subs=[]}const svCh=applySavings();rollWeek();render();renderDays();if(svCh)doSave()}
+ for(const c of S.cards)if(c.sd==null)c.sd=/paypal/i.test(c.n)?4:25;if(!Array.isArray(S.subs))S.subs=[];if(!S.paidDue||typeof S.paidDue!=="object")S.paidDue={}}const svCh=applySavings();rollWeek();render();renderDays();if(svCh)doSave()}
 vk=key(sunOf(today()));
 let stored=null;try{stored=localStorage.getItem("money-plan")}catch(e){}
 try{load(stored?JSON.parse(stored):SEED)}catch(e){load(SEED)}
@@ -414,25 +423,49 @@ $("imp").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{c
 /* statements */
 let pdfLib=null;
 function loadPdf(){if(pdfLib)return Promise.resolve(pdfLib);return new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";sc.onload=()=>{const L=window.pdfjsLib;if(!L)return no(new Error("pdf"));L.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";pdfLib=L;ok(L)};sc.onerror=()=>no(new Error("load"));document.head.appendChild(sc)})}
-async function pdfText(file){const L=await loadPdf(),doc=await L.getDocument({data:await file.arrayBuffer()}).promise;let t="";for(let i=1;i<=Math.min(doc.numPages,4);i++){const c=await(await doc.getPage(i)).getTextContent();t+=c.items.map(x=>x.str).join(" ")+" "}return t.replace(/\s+/g," ")}
-const MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
-function pDate(s){let m=s.match(/(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9})\.?,?\s+(\d{4})/);if(m){const mo=MON[m[2].slice(0,3).toLowerCase()];if(mo!=null)return new Date(+m[3],mo,+m[1])}m=s.match(/(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/);if(m){let y=+m[3];if(y<100)y+=2000;return new Date(y,+m[2]-1,+m[1])}return null}
-const DRE="(\\d{1,2}(?:st|nd|rd|th)?\\s+[A-Za-z]{3,9}\\.?,?\\s+\\d{4}|\\d{1,2}[\\/.\\-]\\d{1,2}[\\/.\\-]\\d{2,4})",ARE="£?\\s*([\\d,]+\\.\\d{2})";
-function grab(t,res){for(const r of res){const m=t.match(new RegExp(r,"i"));if(m)return m[1]}return null}
-function parseStatement(t){const num=v=>v==null?null:+v.replace(/,/g,"");
- return{min:num(grab(t,["minimum (?:monthly )?(?:payment|amount|repayment)(?: due| to pay| required)?[^£\\d]{0,40}"+ARE])),
-  bal:num(grab(t,["(?:new|statement|closing|outstanding) balance[^£\\d]{0,40}"+ARE,"balance (?:owed|outstanding|due|on this statement)[^£\\d]{0,30}"+ARE,"total balance[^£\\d]{0,40}"+ARE])),
-  due:(d=>d&&pDate(d))(grab(t,["(?:payment due date|due date|pay(?:ment)? (?:due )?by|must reach us by|to reach us by|due on|due by)[^\\d]{0,40}"+DRE])),
-  sd:(d=>d&&pDate(d))(grab(t,["statement date[^\\d]{0,30}"+DRE,"date of (?:this )?statement[^\\d]{0,30}"+DRE,"statement period[^\\d]{0,40}"+DRE+"[^\\d]{1,12}"+DRE]))}}
+async function pdfLines(file){const L=await loadPdf(),doc=await L.getDocument({data:await file.arrayBuffer()}).promise,lines=[];let chars=0;
+ for(let i=1;i<=Math.min(doc.numPages,4);i++){const pg=await doc.getPage(i),c=await pg.getTextContent(),rows=[];
+  for(const it of c.items){const str=(it.str||"").trim();if(!str)continue;chars+=str.length;const y=it.transform[5],x=it.transform[4];let r=rows.find(r=>Math.abs(r.y-y)<3);if(!r){r={y,its:[]};rows.push(r)}r.its.push({x,str})}
+  rows.sort((a,b)=>b.y-a.y).forEach(r=>lines.push(r.its.sort((a,b)=>a.x-b.x).map(t=>t.str).join(" ")))}
+ if(chars<40){const pg=await doc.getPage(1),vp=pg.getViewport({scale:2.5}),cv=document.createElement("canvas");cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise;return ocrLines(cv)}
+ return lines}
+let tessLib=null;
+function loadTess(){if(tessLib)return Promise.resolve(tessLib);return new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";sc.onload=()=>window.Tesseract?ok(tessLib=window.Tesseract):no(new Error("ocr"));sc.onerror=()=>no(new Error("ocr"));document.head.appendChild(sc)})}
+async function ocrLines(img){$("stStatus").textContent="This one's a scan or picture, so reading it takes a little longer…";const T=await loadTess(),r=await T.recognize(img,"eng");return r.data.text.split(/\n+/).map(x=>x.trim()).filter(Boolean)}
+const MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,sept:8,oct:9,nov:10,dec:11};
+const mon=w=>{w=(w||"").toLowerCase();return MON[w.slice(0,4)]??MON[w.slice(0,3)]};
+const fy=y=>{y=+y;return y<100?2000+y:y};
+function pDate(s){let m=s.match(/(\d{1,2})(?:st|nd|rd|th)?[\s\-.]+([A-Za-z]{3,9})\.?,?[\s\-.]+(\d{4}|\d{2})\b/);if(m&&mon(m[2])!=null)return new Date(fy(m[3]),mon(m[2]),+m[1]);
+ m=s.match(/([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})/);if(m&&mon(m[1])!=null)return new Date(+m[3],mon(m[1]),+m[2]);
+ m=s.match(/(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4}|\d{2})\b/);if(m&&+m[2]>=1&&+m[2]<=12)return new Date(fy(m[3]),+m[2]-1,+m[1]);return null}
+const DRE=/(\d{1,2}(?:st|nd|rd|th)?[\s\-.]+[A-Za-z]{3,9}\.?,?[\s\-.]+(?:\d{4}|\d{2})\b|[A-Za-z]{3,9}\.?\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{4}|\d{1,2}[\/.\-]\d{1,2}[\/.\-](?:\d{4}|\d{2})\b)/g;
+const ARE=/£\s?(\d[\d,]*(?:\.\d{2})?)|(\d[\d,]*\.\d{2})/g;
+function datesIn(t){return [...t.matchAll(DRE)].map(m=>pDate(m[1])).filter(d=>d&&d.getFullYear()>2000&&d.getFullYear()<2100)}
+function amountsIn(t){return [...t.matchAll(ARE)].map(m=>+(m[1]||m[2]).replace(/,/g,"")).filter(v=>!isNaN(v))}
+function near(lines,labels,pick,opts){opts=opts||{};for(const lab of labels){const re=new RegExp(lab,"i");for(let i=0;i<lines.length;i++){const m=lines[i].match(re);if(!m)continue;if(opts.skip&&opts.skip.test(lines[i]))continue;
+  const after=lines[i].slice(m.index+m[0].length);let v=pick(after,true);if(v!=null)return v;
+  for(const j of [i+1,i+2,i-1]){if(j<0||j>=lines.length)continue;v=pick(lines[j],false);if(v!=null)return v}}}return null}
+const firstAmt=t=>{const a=amountsIn(t);return a.length?a[0]:null};
+const firstDate=t=>{const d=datesIn(t);return d.length?d[0]:null};
+const lastDate=t=>{const d=datesIn(t);return d.length?d[d.length-1]:null};
+function parseLines(lines){const flat=lines.join(" ");
+ const min=near(lines,["minimum (?:monthly )?(?:payment|amount|repayment)(?: due| to pay| required)?","min(?:imum)?\\.? (?:payment|pay't|pymt)","minimum to pay","minimum due"],firstAmt);
+ const bal=near(lines,["new balance","statement balance","closing balance","outstanding balance","balance on this statement","total balance","total amount owed","amount owed","current balance","balance owed","balance"],firstAmt,{skip:/previous|last statement|opening|brought forward|available/i});
+ let due=near(lines,["payment due date","payment due","due date","must reach us by","reach us by","pay(?:ment)? by","pay before","due by","due on","payment date"],firstDate);
+ if(!due)due=near(lines,["minimum (?:monthly )?(?:payment|amount|repayment)"],t=>{const d=datesIn(t);return d.length?d[0]:null});
+ let sd=near(lines,["statement date","date of (?:this )?statement","statement (?:produced|issued|closing date|dated)","this statement is dated","statement closing","closing date","statement as at","issue date","date issued"],firstDate);
+ if(!sd)sd=near(lines,["statement period","period covered","transactions from","from .{0,30} to "],lastDate);
+ if(sd&&due&&sd>due){const t=sd;sd=due;due=t}
+ return{min,bal,due,sd,flat}}
 function fillStmt(i){const c=S.cards[i];if(!c)return;$("stBal").value=c.b;$("stMin").value=c.m;$("stDue").value=c.due||"";$("stDate").value=c.stDate||""}
 $("stCard").addEventListener("change",e=>{fillStmt(+e.target.value);$("stStatus").textContent="Pick its monthly statement, or type the figures in yourself."});
 $("stFile").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const st=$("stStatus");st.className="note";st.textContent="Reading statement…";
- try{const t=await pdfText(f),r=parseStatement(t),low=t.toLowerCase();
+ try{const lines=/^image\//.test(f.type)?await ocrLines(f):await pdfLines(f),r=parseLines(lines),t=r.flat,low=t.toLowerCase();
   const mi=S.cards.findIndex(c=>{const w=c.n.toLowerCase().replace(/ card$/,"");return w&&low.includes(w)});if(mi>=0){$("stCard").value=String(mi);fillStmt(mi)}
   const got=[];if(r.bal!=null){$("stBal").value=r.bal;got.push("balance")}if(r.min!=null){$("stMin").value=r.min;got.push("minimum")}if(r.due){$("stDue").value=key(r.due);got.push("due date")}if(r.sd){$("stDate").value=key(r.sd);got.push("statement date")}
   if(got.length){st.className="note stfound";st.textContent=`Found ${got.join(", ")}${mi>=0?" for "+S.cards[mi].n:""}. Check them and tap Save to card.`}
-  else st.textContent=t.trim().length<40?"This PDF looks like a scan, so there's no text to read. Type the figures in instead.":"Couldn't spot the figures in this statement. Type them in instead."}
- catch(err){st.textContent="Couldn't open that PDF. Check you're online the first time, or type the figures in."}});
+  else st.textContent="Couldn't spot the figures in this statement. Type them in instead."}
+ catch(err){st.textContent="Couldn't read that file. Check you're online, or type the figures in."}});
 $("stSave").onclick=()=>{const i=+$("stCard").value,c=S.cards[i];if(!c)return;const v=id=>$(id).value;
  if(v("stBal")!=="")c.b=r2(+v("stBal"));if(v("stMin")!=="")c.m=r2(+v("stMin"));
  if(v("stDue")){c.due=v("stDue");c.dd=unkey(c.due).getDate()}if(v("stDate")){c.stDate=v("stDate");c.sd=unkey(c.stDate).getDate()}
@@ -442,7 +475,7 @@ $("subForm").addEventListener("submit",e=>{e.preventDefault();const a=+$("subAmt
 document.addEventListener("click",e=>{const t=e.target.closest("button[data-rsub]");if(!t)return;if(t.dataset.sure){S.subs.splice(+t.dataset.rsub,1);save()}else{t.dataset.sure="1";t.textContent="Remove?"}});
 
 /* updates: check GitHub on launch and whenever the app comes back to the front, and switch to a new version straight away */
-const APP_VERSION="1.20";
+const APP_VERSION="1.21";
 function checkUpdate(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===APP_VERSION)return;let k=null;try{k=sessionStorage.getItem("mp-reloaded")}catch(e){}if(k===j.v)return;try{sessionStorage.setItem("mp-reloaded",j.v)}catch(e){}location.replace(location.pathname+"?v="+encodeURIComponent(j.v))}).catch(()=>{})}
 if(location.protocol==="https:"){
  checkUpdate();
