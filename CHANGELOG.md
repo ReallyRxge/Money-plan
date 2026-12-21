@@ -1,5 +1,6 @@
 # Changelog
 
+- **1.20** Update cards from a statement PDF (minimum, due date, balance); yearly subscriptions
 - **1.19** Fix: updates skip the old saved copy of the page
 - **1.18** Updates arrive on their own when you open the app; works offline
 - **1.17** One Update button: the balance reminder now shows in the bank balance box; double-tap zoom turned off

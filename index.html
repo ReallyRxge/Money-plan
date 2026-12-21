@@ -62,6 +62,10 @@ button:hover{opacity:.88}button:focus-visible,input:focus-visible{outline:2px so
 .card .b{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .card .m{color:var(--mute);font-size:14px}
 .card .act{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.btn-file{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-weight:500;font-size:15px;cursor:pointer;overflow:hidden}
+.btn-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.stfound{color:var(--ok)}
+#stmt .split input,#stmt .split select{width:100%}
 .cleared{color:var(--ok)}
 .goal .fill{height:14px;background:var(--track);border-radius:7px;overflow:hidden;margin:10px 0}
 .goal .fill i{display:block;height:100%;background:var(--acc)}
@@ -123,7 +127,7 @@ input[type=number]{-moz-appearance:textfield}
 
 <div class="band"><div class="wrap">
   <div class="top">
-    <div><h1>Weekly money plan</h1><div class="status"><span id="status">Loading your plan…</span> · v1.19</div></div>
+    <div><h1>Weekly money plan</h1><div class="status"><span id="status">Loading your plan…</span> · v1.20</div></div>
     <div class="pay"><span>Next payday</span><b id="nextPay">Wed</b><span id="payAmt"></span></div>
   </div>
 
@@ -185,7 +189,34 @@ input[type=number]{-moz-appearance:textfield}
         <input id="cMin" type="number" inputmode="decimal" step="0.01" placeholder="Min £/mo" aria-label="Monthly minimum">
         <button class="ghost">Add card</button>
       </form>
+      <details id="stmt" style="margin-top:14px"><summary>Update from a statement</summary>
+        <div class="split" style="margin-top:10px">
+          <label class="f">Card<select id="stCard"></select></label>
+          <label class="f">Statement PDF<span class="btn-file"><input id="stFile" type="file" accept="application/pdf,.pdf"><span>Choose PDF</span></span></label>
+        </div>
+        <div class="note" id="stStatus">Pick a card, then choose its monthly statement. Or type the figures in yourself.</div>
+        <div class="split" style="margin-top:10px">
+          <label class="f">Balance £<input id="stBal" type="number" inputmode="decimal" step="0.01"></label>
+          <label class="f">Minimum payment £<input id="stMin" type="number" inputmode="decimal" step="0.01"></label>
+          <label class="f">Payment due date<input id="stDue" type="date"></label>
+          <label class="f">Statement date<input id="stDate" type="date"></label>
+        </div>
+        <div class="row" style="margin-top:10px"><button type="button" id="stSave">Save to card</button></div>
+        <div class="note">Your statement is read on this phone only. Nothing is uploaded.</div>
+      </details>
       <div class="note">Interest isn't included, so real dates may run a little later.</div>
+    </section>
+
+    <section class="panel">
+      <h2>Yearly subscriptions</h2>
+      <ul class="list" id="subs"></ul>
+      <form id="subForm" class="row" style="margin-top:10px" autocomplete="off">
+        <input id="subName" placeholder="Subscription" style="flex:1 1 8em" required aria-label="Subscription name">
+        <input id="subAmt" type="number" inputmode="decimal" step="0.01" placeholder="£/year" required aria-label="Yearly amount">
+        <input id="subDate" type="date" required aria-label="Next renewal date" style="flex:1 1 9em">
+        <button class="ghost">Add</button>
+      </form>
+      <div class="note">Each one comes off your balance in one payment on its renewal date.</div>
     </section>
 
     <section class="panel goal">
@@ -229,13 +260,13 @@ input[type=number]{-moz-appearance:textfield}
       </details>
     </section>
   </div>
-  <details class="ver"><summary>Version 1.19</summary><ul><li><b>1.19</b><span>Fix: updates skip the old saved copy of the page</span></li><li><b>1.18</b><span>Updates arrive on their own when you open the app; works offline</span></li><li><b>1.17</b><span>One Update button: the balance reminder now shows in the bank balance box; double-tap zoom turned off</span></li><li><b>1.16</b><span>Icon: a £ coin above each bar, stepping up in strength</span></li><li><b>1.15</b><span>New Home Screen icon</span></li><li><b>1.14</b><span>Version number and change history</span></li><li><b>1.13</b><span>Layout adapts to phones, tablets and computers</span></li><li><b>1.12</b><span>Moved to GitHub with live updates; balance check reminder</span></li><li><b>1.11</b><span>Weekly savings come out of the balance on payday</span></li><li><b>1.10</b><span>Balance updates with paydays, bills and spending; bill days and statement dates</span></li><li><b>1.9</b><span>Bank balance section; number keypad on all amount fields</span></li><li><b>1.8</b><span>Standalone Home Screen app with backup export and import</span></li><li><b>1.7</b><span>Card-free date worked out payday by payday</span></li><li><b>1.6</b><span>Fix: hours and pay now update as you type</span></li><li><b>1.5</b><span>Pay dates: each work week is paid 11 days after it ends</span></li><li><b>1.4</b><span>Hours worked, work week history and “Pay these on Wednesday”</span></li><li><b>1.3</b><span>Argos Card added; add your own cards</span></li><li><b>1.2</b><span>Pay set from £14.24 an hour</span></li><li><b>1.1</b><span>First version: pockets, cards, bills and savings goal</span></li></ul></details>
+  <details class="ver"><summary>Version 1.20</summary><ul><li><b>1.20</b><span>Update cards from a statement PDF (minimum, due date, balance); yearly subscriptions</span></li><li><b>1.19</b><span>Fix: updates skip the old saved copy of the page</span></li><li><b>1.18</b><span>Updates arrive on their own when you open the app; works offline</span></li><li><b>1.17</b><span>One Update button: the balance reminder now shows in the bank balance box; double-tap zoom turned off</span></li><li><b>1.16</b><span>Icon: a £ coin above each bar, stepping up in strength</span></li><li><b>1.15</b><span>New Home Screen icon</span></li><li><b>1.14</b><span>Version number and change history</span></li><li><b>1.13</b><span>Layout adapts to phones, tablets and computers</span></li><li><b>1.12</b><span>Moved to GitHub with live updates; balance check reminder</span></li><li><b>1.11</b><span>Weekly savings come out of the balance on payday</span></li><li><b>1.10</b><span>Balance updates with paydays, bills and spending; bill days and statement dates</span></li><li><b>1.9</b><span>Bank balance section; number keypad on all amount fields</span></li><li><b>1.8</b><span>Standalone Home Screen app with backup export and import</span></li><li><b>1.7</b><span>Card-free date worked out payday by payday</span></li><li><b>1.6</b><span>Fix: hours and pay now update as you type</span></li><li><b>1.5</b><span>Pay dates: each work week is paid 11 days after it ends</span></li><li><b>1.4</b><span>Hours worked, work week history and “Pay these on Wednesday”</span></li><li><b>1.3</b><span>Argos Card added; add your own cards</span></li><li><b>1.2</b><span>Pay set from £14.24 an hour</span></li><li><b>1.1</b><span>First version: pockets, cards, bills and savings goal</span></li></ul></details>
 </div></div>
 
 <script>
 {
-const DEF={"rate": 0, "usual": 40, "allow": 241.73, "pen": 5, "food": 50, "fun": 30, "save": 40, "goal": "Savings goal", "remind": 4, "target": 1000, "saved": 0, "bills": [], "cards": [], "hours": {}, "paid": {}, "spends": [], "week": "", "bank": null, "bankAt": 0, "tx": []};
-const SEED={"rate": 0, "usual": 40, "allow": 241.73, "pen": 5, "food": 50, "fun": 30, "save": 40, "goal": "Savings goal", "remind": 4, "target": 1000, "saved": 0, "bills": [], "cards": [], "hours": {}, "paid": {}, "spends": [], "week": "", "bank": null, "bankAt": 0, "tx": []};
+const DEF={"rate": 0, "usual": 40, "allow": 241.73, "pen": 5, "food": 50, "fun": 30, "save": 40, "goal": "Savings goal", "remind": 4, "target": 1000, "saved": 0, "bills": [], "cards": [], "hours": {}, "paid": {}, "spends": [], "week": "", "bank": null, "bankAt": 0, "tx": [], "subs": []};
+const SEED={"rate": 0, "usual": 40, "allow": 241.73, "pen": 5, "food": 50, "fun": 30, "save": 40, "goal": "Savings goal", "remind": 4, "target": 1000, "saved": 0, "bills": [], "cards": [], "hours": {}, "paid": {}, "spends": [], "week": "", "bank": null, "bankAt": 0, "tx": [], "subs": []};
 let S=JSON.parse(JSON.stringify(DEF)),dbRef=null,canSave=false,timer=null,vk=null,queue=Promise.resolve();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -268,9 +299,13 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const ord=n=>n+(n%100>10&&n%100<14?"th":["th","st","nd","rd"][n%10]||"th");
 function monthDates(day,from,to){if(!day)return[];const out=[];let m=new Date(from.getFullYear(),from.getMonth(),1);
  while(m<=to){const last=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),x=new Date(m.getFullYear(),m.getMonth(),Math.min(day,last));if(x>from&&x<=to)out.push(x);m=new Date(m.getFullYear(),m.getMonth()+1,1)}return out}
+function yearDates(md,from,to){if(!md)return[];const[mo,dy]=md.split("-").map(Number),out=[];for(let y=from.getFullYear();y<=to.getFullYear();y++){const last=new Date(y,mo,0).getDate(),x=new Date(y,mo-1,Math.min(dy,last));if(x>from&&x<=to)out.push(x)}return out}
+function nextYearDate(md){const t=today(),d=yearDates(md,addD(t,-1),addD(t,366));return d[0]||null}
 function autoEvents(from,to,withStatements){const ev=[];let p=addD(from,(3-from.getDay()+7)%7||7);
  while(p<=to){const h=hrsFor(addD(p,-17)),pay=net(h).n;ev.push({d:p,n:"Pay",a:pay});if(S.save>0)ev.push({d:p,n:"To savings",a:-S.save});if(withStatements&&!S.paid[key(p)]&&S.cards.some(c=>+c.b>0))ev.push({d:p,n:"Card payments",a:-Math.min(potFrom(pay),S.cards.reduce((t,c)=>t+Math.max(0,+c.b),0))});p=addD(p,7)}
  for(const b of S.bills)for(const d of monthDates(+b.d,from,to))ev.push({d,n:b.n,a:-(+b.a||0)});
+ for(const x of S.subs||[])for(const d of yearDates(x.md,from,to))ev.push({d,n:x.n+" (yearly)",a:-(+x.a||0)});
+ if(withStatements)for(const c of S.cards)if(+c.b>0&&+c.dd>0)for(const d of monthDates(+c.dd,from,to))ev.push({d,n:c.n+" minimum "+gbp(Math.min(+c.m||0,+c.b))+" due",a:0});
  if(withStatements){const st={};for(const c of S.cards)if(+c.b>0)for(const d of monthDates(+c.sd,from,to))(st[+d]=st[+d]||[]).push(c.n);for(const t in st)ev.push({d:new Date(+t),n:(st[t].length>1?"Statements: ":"Statement: ")+st[t].join(", "),a:0})}
  return ev.sort((a,b)=>a.d-b.d||b.a-a.a)}
 function bankNow(){if(S.bank==null)return null;const a=dayOf(S.bankAt);
@@ -309,8 +344,10 @@ function render(){
   const s=spent(k);if(k==="other"&&!s)return"";const pct=amt?Math.min(100,s/amt*100):100;
   return `<div class="pocket"><span>${n}</span><span class="amt">${gbp(s)} <small>of ${gbp(amt)}</small></span><div class="bar"><i class="${s>amt?"over":""}" style="width:${pct}%"></i></div></div>`}).join("");
  $("spends").innerHTML=S.spends.slice().reverse().map((s,ri)=>{const i=S.spends.length-1-ri;return `<li><span>${esc(s.t||s.p)}</span><span class="r">${gbp(s.a)}<button class="x" data-rs="${i}" aria-label="Remove">✕</button></span></li>`}).join("")||`<li><span class="status">Nothing spent this week yet.</span></li>`;
- $("cards").innerHTML=S.cards.map((x,i)=>`<div class="card"><div><b>${esc(x.n)}</b><div class="m">Monthly minimum ${gbp(x.m)}${x.sd?" · statement on the "+ord(+x.sd):""}</div></div><div class="b ${x.b<=0?"cleared":""}">${x.b<=0?"Cleared":gbp(x.b)}</div>
-  <div class="act"><input type="number" inputmode="decimal" step="0.01" placeholder="£" id="cp${i}" aria-label="Amount for ${esc(x.n)}"><button type="button" data-pay="${i}">Log payment</button><button type="button" class="ghost" data-set="${i}">Set balance</button><button type="button" class="x" data-rc="${i}" aria-label="Remove card">✕</button></div></div>`).join("");
+ $("cards").innerHTML=S.cards.map((x,i)=>`<div class="card"><div><b>${esc(x.n)}</b><div class="m">Minimum ${gbp(x.m)}${x.dd?" · due on the "+ord(+x.dd):""}${x.sd?" · statement on the "+ord(+x.sd):""}</div></div><div class="b ${x.b<=0?"cleared":""}">${x.b<=0?"Cleared":gbp(x.b)}</div>
+  <div class="act"><input type="number" inputmode="decimal" step="0.01" placeholder="£" id="cp${i}" aria-label="Amount for ${esc(x.n)}"><button type="button" data-pay="${i}">Log payment</button><button type="button" class="ghost" data-set="${i}">Set balance</button><button type="button" class="ghost" data-edit="${i}">Edit</button><button type="button" class="x" data-rc="${i}" aria-label="Remove card">✕</button></div></div>`).join("");
+ $("subs").innerHTML=(S.subs||[]).map((x,i)=>{const d=nextYearDate(x.md),days=d?Math.round((d-today())/864e5):null;return `<li><span>${esc(x.n)}<br><span class="status">${d?"Renews "+esc(d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}))+(days===0?" · today":" · in "+days+" day"+(days===1?"":"s")):""}</span></span><span class="r">${gbp(+x.a||0)}<button class="x" data-rsub="${i}" aria-label="Remove">✕</button></span></li>`}).join("")+((S.subs||[]).length?`<li><b>Total a year</b><span class="r"><b>${gbp(S.subs.reduce((t,x)=>t+(+x.a||0),0))}</b></span></li>`:`<li><span class="status">None yet. Add things like Amazon Prime or an annual app plan.</span></li>`);
+ {const sel=$("stCard"),cur=sel.value;sel.innerHTML=S.cards.map((c,i)=>`<option value="${i}">${esc(c.n)}</option>`).join("");if(cur!==""&&S.cards[+cur])sel.value=cur}
  $("bills").innerHTML=S.bills.map((b,i)=>`<li><span>${esc(b.n)}<br><span class="status">${b.d?"Comes out on the "+ord(+b.d):"Set the day it comes out"}</span></span><span class="r"><input type="number" inputmode="numeric" min="1" max="31" placeholder="Day" value="${b.d?esc(b.d):""}" data-bd="${i}" style="width:4.2em" aria-label="Day of month for ${esc(b.n)}">${gbp(b.a)}<button class="x" data-rb="${i}" aria-label="Remove">✕</button></span></li>`).join("")+`<li><b>Total</b><span class="r"><b>${gbp(S.bills.reduce((t,b)=>t+ +b.a,0))}</b></span></li>`;
  $("goalName").textContent=S.goal;$("goalSaved").textContent=gbp(S.saved);$("goalTarget").textContent="of "+gbp(S.target);
  $("goalFill").style.width=Math.min(100,S.target?S.saved/S.target*100:0)+"%";
@@ -367,15 +404,45 @@ $("sApply").onclick=()=>{const n=id=>+$(id).value||0;S.rate=n("sRate");S.usual=n
 $("newWeek").onclick=()=>{S.spends=[];S.week=spendKey();save()};
 function load(o){if(o&&typeof o==="object"){S=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(JSON.stringify(o)));for(const k of["hours","paid"])if(!S[k]||typeof S[k]!=="object")S[k]={};delete S.pay;if(!Array.isArray(S.tx))S.tx=[];
  for(const b of S.bills)if(b.d==null)b.d=/sky/i.test(b.n)?15:0;
- for(const c of S.cards)if(c.sd==null)c.sd=/paypal/i.test(c.n)?4:25}const svCh=applySavings();rollWeek();render();renderDays();if(svCh)doSave()}
+ for(const c of S.cards)if(c.sd==null)c.sd=/paypal/i.test(c.n)?4:25;if(!Array.isArray(S.subs))S.subs=[]}const svCh=applySavings();rollWeek();render();renderDays();if(svCh)doSave()}
 vk=key(sunOf(today()));
 let stored=null;try{stored=localStorage.getItem("money-plan")}catch(e){}
 try{load(stored?JSON.parse(stored):SEED)}catch(e){load(SEED)}
 if(!stored)doSave();else $("status").textContent="Saved on this phone";
 $("exp").onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="money-plan-backup-"+key(today())+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
 $("imp").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const o=JSON.parse(t);if(!o||!Array.isArray(o.cards))throw 0;load(o);save();$("status").textContent="Backup imported"}).catch(()=>{$("status").textContent="That file isn't a Money Plan backup"});e.target.value=""};
+/* statements */
+let pdfLib=null;
+function loadPdf(){if(pdfLib)return Promise.resolve(pdfLib);return new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";sc.onload=()=>{const L=window.pdfjsLib;if(!L)return no(new Error("pdf"));L.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";pdfLib=L;ok(L)};sc.onerror=()=>no(new Error("load"));document.head.appendChild(sc)})}
+async function pdfText(file){const L=await loadPdf(),doc=await L.getDocument({data:await file.arrayBuffer()}).promise;let t="";for(let i=1;i<=Math.min(doc.numPages,4);i++){const c=await(await doc.getPage(i)).getTextContent();t+=c.items.map(x=>x.str).join(" ")+" "}return t.replace(/\s+/g," ")}
+const MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+function pDate(s){let m=s.match(/(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9})\.?,?\s+(\d{4})/);if(m){const mo=MON[m[2].slice(0,3).toLowerCase()];if(mo!=null)return new Date(+m[3],mo,+m[1])}m=s.match(/(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/);if(m){let y=+m[3];if(y<100)y+=2000;return new Date(y,+m[2]-1,+m[1])}return null}
+const DRE="(\\d{1,2}(?:st|nd|rd|th)?\\s+[A-Za-z]{3,9}\\.?,?\\s+\\d{4}|\\d{1,2}[\\/.\\-]\\d{1,2}[\\/.\\-]\\d{2,4})",ARE="£?\\s*([\\d,]+\\.\\d{2})";
+function grab(t,res){for(const r of res){const m=t.match(new RegExp(r,"i"));if(m)return m[1]}return null}
+function parseStatement(t){const num=v=>v==null?null:+v.replace(/,/g,"");
+ return{min:num(grab(t,["minimum (?:monthly )?(?:payment|amount|repayment)(?: due| to pay| required)?[^£\\d]{0,40}"+ARE])),
+  bal:num(grab(t,["(?:new|statement|closing|outstanding) balance[^£\\d]{0,40}"+ARE,"balance (?:owed|outstanding|due|on this statement)[^£\\d]{0,30}"+ARE,"total balance[^£\\d]{0,40}"+ARE])),
+  due:(d=>d&&pDate(d))(grab(t,["(?:payment due date|due date|pay(?:ment)? (?:due )?by|must reach us by|to reach us by|due on|due by)[^\\d]{0,40}"+DRE])),
+  sd:(d=>d&&pDate(d))(grab(t,["statement date[^\\d]{0,30}"+DRE,"date of (?:this )?statement[^\\d]{0,30}"+DRE,"statement period[^\\d]{0,40}"+DRE+"[^\\d]{1,12}"+DRE]))}}
+function fillStmt(i){const c=S.cards[i];if(!c)return;$("stBal").value=c.b;$("stMin").value=c.m;$("stDue").value=c.due||"";$("stDate").value=c.stDate||""}
+$("stCard").addEventListener("change",e=>{fillStmt(+e.target.value);$("stStatus").textContent="Pick its monthly statement, or type the figures in yourself."});
+$("stFile").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const st=$("stStatus");st.className="note";st.textContent="Reading statement…";
+ try{const t=await pdfText(f),r=parseStatement(t),low=t.toLowerCase();
+  const mi=S.cards.findIndex(c=>{const w=c.n.toLowerCase().replace(/ card$/,"");return w&&low.includes(w)});if(mi>=0){$("stCard").value=String(mi);fillStmt(mi)}
+  const got=[];if(r.bal!=null){$("stBal").value=r.bal;got.push("balance")}if(r.min!=null){$("stMin").value=r.min;got.push("minimum")}if(r.due){$("stDue").value=key(r.due);got.push("due date")}if(r.sd){$("stDate").value=key(r.sd);got.push("statement date")}
+  if(got.length){st.className="note stfound";st.textContent=`Found ${got.join(", ")}${mi>=0?" for "+S.cards[mi].n:""}. Check them and tap Save to card.`}
+  else st.textContent=t.trim().length<40?"This PDF looks like a scan, so there's no text to read. Type the figures in instead.":"Couldn't spot the figures in this statement. Type them in instead."}
+ catch(err){st.textContent="Couldn't open that PDF. Check you're online the first time, or type the figures in."}});
+$("stSave").onclick=()=>{const i=+$("stCard").value,c=S.cards[i];if(!c)return;const v=id=>$(id).value;
+ if(v("stBal")!=="")c.b=r2(+v("stBal"));if(v("stMin")!=="")c.m=r2(+v("stMin"));
+ if(v("stDue")){c.due=v("stDue");c.dd=unkey(c.due).getDate()}if(v("stDate")){c.stDate=v("stDate");c.sd=unkey(c.stDate).getDate()}
+ $("stStatus").className="note stfound";$("stStatus").textContent="Saved to "+c.n+".";save()};
+document.addEventListener("click",e=>{const t=e.target.closest("button[data-edit]");if(!t)return;const i=+t.dataset.edit;$("stCard").value=String(i);fillStmt(i);$("stStatus").className="note";$("stStatus").textContent="Edit "+S.cards[i].n+" or choose its statement PDF.";$("stmt").open=true;$("stmt").scrollIntoView({behavior:"smooth",block:"start"})});
+$("subForm").addEventListener("submit",e=>{e.preventDefault();const a=+$("subAmt").value,d=$("subDate").value;if(!(a>0)||!d)return;S.subs=S.subs||[];S.subs.push({n:$("subName").value.trim()||"Subscription",a:r2(a),md:d.slice(5)});$("subName").value="";$("subAmt").value="";$("subDate").value="";save()});
+document.addEventListener("click",e=>{const t=e.target.closest("button[data-rsub]");if(!t)return;if(t.dataset.sure){S.subs.splice(+t.dataset.rsub,1);save()}else{t.dataset.sure="1";t.textContent="Remove?"}});
+
 /* updates: check GitHub on launch and whenever the app comes back to the front, and switch to a new version straight away */
-const APP_VERSION="1.19";
+const APP_VERSION="1.20";
 function checkUpdate(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===APP_VERSION)return;let k=null;try{k=sessionStorage.getItem("mp-reloaded")}catch(e){}if(k===j.v)return;try{sessionStorage.setItem("mp-reloaded",j.v)}catch(e){}location.replace(location.pathname+"?v="+encodeURIComponent(j.v))}).catch(()=>{})}
 if(location.protocol==="https:"){
  checkUpdate();
