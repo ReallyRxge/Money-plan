@@ -66,6 +66,27 @@ button:hover{opacity:.88}button:focus-visible,input:focus-visible{outline:2px so
 .btn-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .stfound{color:var(--ok)}
 .warnline{color:var(--acc)}
+.list .r.low{color:var(--acc)}
+.safe{margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--bg)}
+.safe b{display:block;font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.safe b.neg{color:var(--acc)}
+.nextcard{margin-top:10px;font-size:15px}
+.nextcard a{color:var(--acc);font-weight:500;text-decoration:none}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+body[data-view] [data-tab]{display:none}
+body[data-view=home] [data-tab=home],body[data-view=cards] [data-tab=cards],body[data-view=work] [data-tab=work],body[data-view=spend] [data-tab=spend],body[data-view=more] [data-tab=more]{display:block}
+body[data-view=home] .bank[data-tab=home]{display:grid}
+body:not([data-view=home]):not([data-view=work]) .top .pay{display:none}
+body:not([data-view=home]):not([data-view=work]) .top{margin-bottom:12px}
+body[data-view] .grid{margin-top:0}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-right,0px))}
+.tabbar button{position:relative;background:none;border:0;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;padding:4px 0;font:500 11px Geist,system-ui,sans-serif;border-radius:10px}
+.tabbar svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button[aria-current=page]{color:var(--acc)}
+.tabbar button[aria-current=page] svg{stroke-width:2.2}
+.tabbar .dot{position:absolute;top:6px;left:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:var(--acc);border:2px solid var(--card)}
+@media(min-width:900px){.tabbar{left:50%;right:auto;transform:translateX(-50%);bottom:16px;width:min(560px,90vw);border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 24px rgba(0,0,0,.08);padding:6px}}
+
 #stmt .split input,#stmt .split select{width:100%}
 .cleared{color:var(--ok)}
 .goal .fill{height:14px;background:var(--track);border-radius:7px;overflow:hidden;margin:10px 0}
@@ -128,11 +149,11 @@ input[type=number]{-moz-appearance:textfield}
 
 <div class="band"><div class="wrap">
   <div class="top">
-    <div><h1>Weekly money plan</h1><div class="status"><span id="status">Loading your plan…</span> · v1.22</div></div>
+    <div><h1 id="pageTitle">Weekly money plan</h1><div class="status"><span id="status">Loading your plan…</span> · v1.23</div></div>
     <div class="pay"><span>Next payday</span><b id="nextPay">Wed</b><span id="payAmt"></span></div>
   </div>
 
-  <section class="panel bank" id="bankPanel">
+  <section class="panel bank" id="bankPanel" data-tab="home">
     <div>
       <div class="status">Bank balance</div>
       <div class="now" id="bankNow">£0.00</div>
@@ -141,25 +162,27 @@ input[type=number]{-moz-appearance:textfield}
         <input id="bankIn" type="number" inputmode="decimal" step="0.01" placeholder="£ balance" aria-label="Current bank balance">
         <button>Update</button>
       </form>
+      <div class="safe" id="safeBox" hidden><div class="status" id="safeLab">Spare until payday</div><b id="safeAmt">£0</b><div class="meta" id="safeSub"></div></div>
+      <div class="nextcard" id="nextCard" hidden></div>
     </div>
     <div class="upw"><div class="status">Coming up</div><ul class="up" id="bankAfter"></ul></div>
   </section>
 
-  <section class="panel hero">
+  <section class="panel hero" data-tab="cards">
     <div class="big" id="dfHead">Card-free in — weeks</div>
     <div class="sub" id="dfSub"></div>
     <div class="run" id="runway"></div>
   </section>
 
   <div class="grid">
-    <section class="panel payit">
+    <section class="panel payit" data-tab="cards">
       <h2>Card payments this month</h2>
       <div class="row" style="justify-content:space-between;align-items:baseline"><span class="status" id="payBasis"></span><span class="tot" id="payTot">£0</span></div>
       <div id="todo"></div>
       <div class="note">Pay each card in one go on its due date. Extra goes on the smallest balance, but only as much as your account can spare without dropping below your safety buffer before later pays come in.</div>
     </section>
 
-    <section class="panel">
+    <section class="panel" data-tab="work">
       <h2>Hours worked</h2>
       <div class="wkhead"><button type="button" class="ghost" id="wkPrev" aria-label="Previous week">‹</button><b id="wkLabel"></b><button type="button" class="ghost" id="wkNext" aria-label="Next week">›</button></div>
       <div class="days" id="days"></div>
@@ -168,7 +191,7 @@ input[type=number]{-moz-appearance:textfield}
       <details style="margin-top:12px" open><summary>Work week history</summary><ul class="list hist" id="hist"></ul></details>
     </section>
 
-    <section class="panel">
+    <section class="panel" data-tab="spend">
       <h2>This week's pockets</h2>
       <div id="pockets"></div>
       <form id="spendForm" class="row" autocomplete="off">
@@ -178,9 +201,11 @@ input[type=number]{-moz-appearance:textfield}
         <button>Add spend</button>
       </form>
       <ul class="list" id="spends"></ul>
+      <h2 style="margin-top:20px">Past weeks</h2>
+      <ul class="list" id="spendHist"></ul>
     </section>
 
-    <section class="panel">
+    <section class="panel" data-tab="cards">
       <h2>Credit cards</h2>
       <div id="cards"></div>
       <form id="cardForm" class="row" style="margin-top:10px" autocomplete="off">
@@ -207,7 +232,7 @@ input[type=number]{-moz-appearance:textfield}
       <div class="note">Interest isn't included, so real dates may run a little later.</div>
     </section>
 
-    <section class="panel">
+    <section class="panel" data-tab="more">
       <h2>Yearly subscriptions</h2>
       <ul class="list" id="subs"></ul>
       <form id="subForm" class="row" style="margin-top:10px" autocomplete="off">
@@ -219,7 +244,7 @@ input[type=number]{-moz-appearance:textfield}
       <div class="note">Each one comes off your balance in one payment on its renewal date.</div>
     </section>
 
-    <section class="panel goal">
+    <section class="panel goal" data-tab="home">
       <h2 id="goalName">Savings goal</h2>
       <div class="row" style="justify-content:space-between"><b id="goalSaved" style="font-size:28px">£0</b><span id="goalTarget" class="status"></span></div>
       <div class="fill"><i id="goalFill" style="width:0"></i></div>
@@ -231,7 +256,7 @@ input[type=number]{-moz-appearance:textfield}
       <div class="note" id="goalNote"></div>
     </section>
 
-    <section class="panel">
+    <section class="panel" data-tab="more">
       <h2>Monthly bills</h2>
       <ul class="list" id="bills"></ul>
       <form id="billForm" class="row" style="margin-top:10px" autocomplete="off">
@@ -240,8 +265,12 @@ input[type=number]{-moz-appearance:textfield}
         <input id="bDay" type="number" inputmode="numeric" min="1" max="31" placeholder="Day" style="width:5em" aria-label="Day of month">
         <button class="ghost">Add</button>
       </form>
-      <details style="margin-top:14px" open><summary>Pay &amp; pocket settings</summary>
-        <div class="split" style="margin-top:10px">
+    </section>
+
+    <section class="panel" data-tab="more">
+      <h2>Settings</h2>
+      <div>
+        <div class="split">
           <label class="f">Hourly rate £<input id="sRate" type="number" inputmode="decimal" step="0.01"></label>
           <label class="f">Usual hours / week<input id="sHours" type="number" inputmode="decimal" step="0.5"></label>
           <label class="f">Tax-free per week £<input id="sAllow" type="number" inputmode="decimal" step="0.01"></label>
@@ -259,11 +288,12 @@ input[type=number]{-moz-appearance:textfield}
         <div class="row" style="margin-top:10px"><button id="exp" type="button" class="ghost">Export backup</button><label class="ghost" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-weight:500;font-size:15px">Import backup<input id="imp" type="file" accept=".json,application/json" hidden></label></div>
         <div class="note">Your data lives on this phone only. Export a backup now and then and keep it in Files or iCloud.</div>
         <div class="note">Take-home is an estimate: 20% tax above the tax-free amount (£241.73 a week on code 1257L), 8% National Insurance, and pension on pay above £120. Check it against your payslip.</div>
-      </details>
+      </div>
     </section>
   </div>
-  <details class="ver"><summary>Version 1.22</summary><ul><li><b>1.22</b><span>Card plan follows your real balance and pay dates, and never lets your account go below your safety buffer</span></li><li><b>1.21</b><span>Card payments are monthly, on each card's due date; better statement reading, including scans and screenshots</span></li><li><b>1.20</b><span>Update cards from a statement PDF (minimum, due date, balance); yearly subscriptions</span></li><li><b>1.19</b><span>Fix: updates skip the old saved copy of the page</span></li><li><b>1.18</b><span>Updates arrive on their own when you open the app; works offline</span></li><li><b>1.17</b><span>One Update button: the balance reminder now shows in the bank balance box; double-tap zoom turned off</span></li><li><b>1.16</b><span>Icon: a £ coin above each bar, stepping up in strength</span></li><li><b>1.15</b><span>New Home Screen icon</span></li><li><b>1.14</b><span>Version number and change history</span></li><li><b>1.13</b><span>Layout adapts to phones, tablets and computers</span></li><li><b>1.12</b><span>Moved to GitHub with live updates; balance check reminder</span></li><li><b>1.11</b><span>Weekly savings come out of the balance on payday</span></li><li><b>1.10</b><span>Balance updates with paydays, bills and spending; bill days and statement dates</span></li><li><b>1.9</b><span>Bank balance section; number keypad on all amount fields</span></li><li><b>1.8</b><span>Standalone Home Screen app with backup export and import</span></li><li><b>1.7</b><span>Card-free date worked out payday by payday</span></li><li><b>1.6</b><span>Fix: hours and pay now update as you type</span></li><li><b>1.5</b><span>Pay dates: each work week is paid 11 days after it ends</span></li><li><b>1.4</b><span>Hours worked, work week history and “Pay these on Wednesday”</span></li><li><b>1.3</b><span>Argos Card added; add your own cards</span></li><li><b>1.2</b><span>Pay set from £14.24 an hour</span></li><li><b>1.1</b><span>First version: pockets, cards, bills and savings goal</span></li></ul></details>
+  <details class="ver" data-tab="more"><summary>Version 1.23</summary><ul><li><b>1.23</b><span>Tabs: a navigation bar for Home, Cards, Work, Spending and More; “spare until payday” on Home; spending history by week</span></li><li><b>1.22</b><span>Card plan follows your real balance and pay dates, and never lets your account go below your safety buffer</span></li><li><b>1.21</b><span>Card payments are monthly, on each card's due date; better statement reading, including scans and screenshots</span></li><li><b>1.20</b><span>Update cards from a statement PDF (minimum, due date, balance); yearly subscriptions</span></li><li><b>1.19</b><span>Fix: updates skip the old saved copy of the page</span></li><li><b>1.18</b><span>Updates arrive on their own when you open the app; works offline</span></li><li><b>1.17</b><span>One Update button: the balance reminder now shows in the bank balance box; double-tap zoom turned off</span></li><li><b>1.16</b><span>Icon: a £ coin above each bar, stepping up in strength</span></li><li><b>1.15</b><span>New Home Screen icon</span></li><li><b>1.14</b><span>Version number and change history</span></li><li><b>1.13</b><span>Layout adapts to phones, tablets and computers</span></li><li><b>1.12</b><span>Moved to GitHub with live updates; balance check reminder</span></li><li><b>1.11</b><span>Weekly savings come out of the balance on payday</span></li><li><b>1.10</b><span>Balance updates with paydays, bills and spending; bill days and statement dates</span></li><li><b>1.9</b><span>Bank balance section; number keypad on all amount fields</span></li><li><b>1.8</b><span>Standalone Home Screen app with backup export and import</span></li><li><b>1.7</b><span>Card-free date worked out payday by payday</span></li><li><b>1.6</b><span>Fix: hours and pay now update as you type</span></li><li><b>1.5</b><span>Pay dates: each work week is paid 11 days after it ends</span></li><li><b>1.4</b><span>Hours worked, work week history and “Pay these on Wednesday”</span></li><li><b>1.3</b><span>Argos Card added; add your own cards</span></li><li><b>1.2</b><span>Pay set from £14.24 an hour</span></li><li><b>1.1</b><span>First version: pockets, cards, bills and savings goal</span></li></ul></details>
 </div></div>
+<nav class="tabbar" aria-label="Sections"><button type="button" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span><i class="dot" id="homeDot" hidden></i></button><button type="button" data-go="cards" aria-label="Cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg><span>Cards</span></button><button type="button" data-go="work" aria-label="Work"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Work</span></button><button type="button" data-go="spend" aria-label="Spending"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Spending</span></button><button type="button" data-go="more" aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg><span>More</span></button></nav>
 
 <script>
 {
@@ -374,6 +404,7 @@ function render(){
  $("pockets").innerHTML=P.map(([n,amt,k])=>{if(!k)return `<div class="pocket"><span>${n}</span><span class="amt">${gbp(amt)}</span><div class="bar"><i style="width:100%;opacity:.25"></i></div></div>`;
   const s=spent(k);if(k==="other"&&!s)return"";const pct=amt?Math.min(100,s/amt*100):100;
   return `<div class="pocket"><span>${n}</span><span class="amt">${gbp(s)} <small>of ${gbp(amt)}</small></span><div class="bar"><i class="${s>amt?"over":""}" style="width:${pct}%"></i></div></div>`}).join("");
+ {const H=(S.spendHist||[]).slice().reverse(),mx=Math.max(1,...H.map(h=>h.t),S.food+S.fun);$("spendHist").innerHTML=H.map(h=>{const d=unkey(h.w),over=h.t>S.food+S.fun;return `<li><span>Week from ${esc(fmtS(d))}<br><span class="status">Food ${gbp(h.food)} · fun ${gbp(h.fun)}${h.other?" · other "+gbp(h.other):""}</span></span><span class="r ${over?"low":""}">${gbp(h.t)}</span></li>`}).join("")+(H.length>1?`<li><b>Average a week</b><span class="r"><b>${gbp(H.reduce((t,h)=>t+h.t,0)/H.length)}</b></span></li>`:"")||`<li><span class="status">Each week's spending is saved here when a new week starts on Wednesday.</span></li>`}
  $("spends").innerHTML=S.spends.slice().reverse().map((s,ri)=>{const i=S.spends.length-1-ri;return `<li><span>${esc(s.t||s.p)}</span><span class="r">${gbp(s.a)}<button class="x" data-rs="${i}" aria-label="Remove">✕</button></span></li>`}).join("")||`<li><span class="status">Nothing spent this week yet.</span></li>`;
  $("cards").innerHTML=S.cards.map((x,i)=>`<div class="card"><div><b>${esc(x.n)}</b><div class="m">Minimum ${gbp(x.m)}${x.dd?" · due on the "+ord(+x.dd):""}${x.sd?" · statement on the "+ord(+x.sd):""}</div></div><div class="b ${x.b<=0?"cleared":""}">${x.b<=0?"Cleared":gbp(x.b)}</div>
   <div class="act"><input type="number" inputmode="decimal" step="0.01" placeholder="£" id="cp${i}" aria-label="Amount for ${esc(x.n)}"><button type="button" data-pay="${i}">Log payment</button><button type="button" class="ghost" data-set="${i}">Set balance</button><button type="button" class="ghost" data-edit="${i}">Edit</button><button type="button" class="x" data-rc="${i}" aria-label="Remove card">✕</button></div></div>`).join("");
@@ -384,6 +415,12 @@ function render(){
  $("goalFill").style.width=Math.min(100,S.target?S.saved/S.target*100:0)+"%";
  const left=Math.max(0,S.target-S.saved);$("goalNote").textContent=left<=0?"Goal reached.":S.save>0?`At ${gbp(S.save)} a week, added automatically each payday, about ${Math.ceil(left/S.save)} weeks to go. Once the cards are clear, the debt pocket can go here too.`:"Set a weekly savings amount in settings.";
  for(const[k,v]of[["sRate",S.rate],["sHours",S.usual],["sAllow",S.allow],["sPen",S.pen],["sFood",S.food],["sFun",S.fun],["sSave",S.save],["sGoal",S.goal],["sTarget",S.target]])if(document.activeElement!==$(k))$(k).value=v;
+ {const nw=bankNow(),t0=today(),np=addD(t0,(3-t0.getDay()+7)%7||7),buf=Math.max(0,+(S.buffer??50)||0);
+  if(nw==null){$("safeBox").hidden=true}else{const out=autoEvents(t0,addD(np,-1),true).filter(e=>e.a<0).reduce((t,e)=>t-e.a,0),spentK=k=>S.spends.filter(x=>x.p===k).reduce((t,x)=>t+ +x.a,0),left=Math.max(0,S.food-spentK("food"))+Math.max(0,S.fun-spentK("fun")),v=r2(nw-out-buf-left);
+   $("safeBox").hidden=false;$("safeLab").textContent="Spare until payday, "+fmtD(np);$("safeAmt").textContent=gbp(v);$("safeAmt").classList.toggle("neg",v<0);
+   $("safeSub").textContent=v<0?(v+buf>=0?`Into your ${gbp(buf)} buffer. Go easy until payday.`:"You're short. Hold off on spending and check the coming-up list."):`After ${gbp(out)} going out before then, ${gbp(left)} left in food and fun, and your ${gbp(buf)} buffer.`}
+  const nxt=PLAN&&PLAN.pays.find(p=>p.d>=t0&&!(S.paidDue||{})[dueKey(S.cards[p.ci],p.d)]);$("nextCard").hidden=!nxt;
+  if(nxt)$("nextCard").innerHTML=`Next card payment: <b>${esc(S.cards[nxt.ci].n)} ${esc(gbp(nxt.amt))}</b> on ${esc(fmtD(nxt.d))} · <a href="#cards">See plan</a>`}
  const bn=$("bankNow"),now=bankNow();bn.textContent=now==null?"Not set":gbp(now);bn.classList.toggle("neg",now<0);
  if(now==null){$("bankMeta").textContent="Type what's in your account and tap Update";$("bankAfter").innerHTML=""}
  else{const when=new Date(S.bankAt),a=dayOf(S.bankAt),n=autoEvents(a,today()).length+S.tx.filter(t=>t.ts>S.bankAt).length;
@@ -393,7 +430,7 @@ function render(){
  renderWeekSum();renderHist();if(typeof nudge==="function")nudge()}
 function renderDays(){const sun=unkey(vk),h=S.hours[vk]||[],tk=key(today());
  $("wkLabel").textContent=fmtS(sun)+" to "+fmtS(addD(sun,6));
- $("days").innerHTML=DAYS.map((d,i)=>{const dk=key(addD(sun,i));return `<label class="${dk===tk?"today":""}">${d} ${addD(sun,i).getDate()}<input type="number" inputmode="decimal" min="0" max="24" step="0.25" data-day="${i}" value="${h[i]?esc(h[i]):""}" aria-label="Hours on ${d}"></label>`}).join("");
+ $("days").innerHTML=DAYS.map((d,i)=>{const dk=key(addD(sun,i));return `<label class="${dk===tk?"today":""}">${d}<br>${addD(sun,i).getDate()}<input type="number" inputmode="decimal" min="0" max="24" step="0.25" data-day="${i}" value="${h[i]?esc(h[i]):""}" aria-label="Hours on ${d}"></label>`}).join("");
  renderWeekSum()}
 function renderWeekSum(){if(!vk)return;const h=wkHours(vk),r=net(h);$("wkH").textContent=h;$("wkG").textContent=gbp(r.g);$("wkN").textContent=gbp(r.n);
  const p=payFor(unkey(vk));$("wkPaid").textContent=(p<today()?"Paid on ":"Paid on ")+fmtD(p)+(p<today()?"":" (estimate)")}
@@ -402,7 +439,7 @@ function renderHist(){const ks=Object.keys(S.hours).filter(k=>wkHours(k)>0).sort
  if(ks.length>1){const tot=ks.reduce((t,k)=>t+net(wkHours(k)).n,0);$("hist").insertAdjacentHTML("beforeend",`<li><b>Average take-home</b><span class="r"><b>${gbp(tot/ks.length)}</b></span></li>`)}}
 function doSave(){try{localStorage.setItem("money-plan",JSON.stringify(S));$("status").textContent="Saved on this phone"}catch(e){$("status").textContent="Couldn't save on this phone"}return Promise.resolve()}
 function save(){render();queue=queue.then(doSave)}
-function rollWeek(){const k=spendKey();if(S.week!==k){S.week=k;S.spends=[]}}
+function rollWeek(){const k=spendKey();if(S.week!==k){if(S.week&&S.spends.length){const sum=p=>r2(S.spends.filter(x=>!p||x.p===p).reduce((t,x)=>t+ +x.a,0));S.spendHist=(S.spendHist||[]).filter(h=>h.w!==S.week);S.spendHist.push({w:S.week,t:sum(),food:sum("food"),fun:sum("fun"),other:sum("other")});S.spendHist=S.spendHist.slice(-12)}S.week=k;S.spends=[]}}
 function setDay(e){const i=e.target.dataset.day;if(i===undefined)return false;const v=Math.max(0,Math.min(24,+e.target.value||0));
  const hrs=Object.assign({},S.hours),arr=(hrs[vk]||[0,0,0,0,0,0,0]).slice();arr[+i]=v;if(arr.every(x=>!x))delete hrs[vk];else hrs[vk]=arr;S.hours=hrs;return true}
 $("days").addEventListener("input",e=>{if(setDay(e))render()});
@@ -425,7 +462,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
 $("gAdd").onclick=()=>{const v=+$("gAmt").value;if(v>0){S.saved=r2(S.saved+v);addTx("To savings",-v);$("gAmt").value="";save()}};
 $("gSub").onclick=()=>{const v=+$("gAmt").value;if(v>0){addTx("From savings",Math.min(v,S.saved));S.saved=r2(Math.max(0,S.saved-v));$("gAmt").value="";save()}};
 function nudge(){const h=+S.remind||0,age=S.bankAt?(Date.now()-S.bankAt)/36e5:Infinity,due=h>=4&&(S.bank==null||age>=h),m=$("bankMeta");
- $("bankPanel").classList.toggle("due",due);m.classList.toggle("stale",due);
+ $("bankPanel").classList.toggle("due",due);$("homeDot").hidden=!due;m.classList.toggle("stale",due);
  if(due)m.textContent=S.bank==null?"Type what's in your account and tap Update":(age<24?`${Math.floor(age)} hours`:`${Math.floor(age/24)} day${age>=48?"s":""}`)+" since you checked. Open Revolut and tap Update.";
  if(document.activeElement!==$("sBuf"))$("sBuf").value=S.buffer??50;
  if(document.activeElement!==$("sExtra"))$("sExtra").value=S.extraOverride==null?"":S.extraOverride;
@@ -500,8 +537,17 @@ document.addEventListener("click",e=>{const t=e.target.closest("button[data-edit
 $("subForm").addEventListener("submit",e=>{e.preventDefault();const a=+$("subAmt").value,d=$("subDate").value;if(!(a>0)||!d)return;S.subs=S.subs||[];S.subs.push({n:$("subName").value.trim()||"Subscription",a:r2(a),md:d.slice(5)});$("subName").value="";$("subAmt").value="";$("subDate").value="";save()});
 document.addEventListener("click",e=>{const t=e.target.closest("button[data-rsub]");if(!t)return;if(t.dataset.sure){S.subs.splice(+t.dataset.rsub,1);save()}else{t.dataset.sure="1";t.textContent="Remove?"}});
 
+/* tabs */
+const TABS={home:"Weekly money plan",cards:"Cards",work:"Work",spend:"Spending",more:"More"};
+function go(t,push){if(!TABS[t])t="home";document.body.dataset.view=t;$("pageTitle").textContent=TABS[t];
+ document.querySelectorAll(".tabbar button").forEach(b=>b.setAttribute("aria-current",b.dataset.go===t?"page":"false"));
+ try{localStorage.setItem("mp-tab",t)}catch(e){}if(push!==false&&location.hash!=="#"+t)history.replaceState(null,"","#"+t);window.scrollTo(0,0)}
+document.querySelector(".tabbar").addEventListener("click",e=>{const b=e.target.closest("button[data-go]");if(b)go(b.dataset.go)});
+window.addEventListener("hashchange",()=>go(location.hash.slice(1),false));
+{let t=location.hash.slice(1);if(!TABS[t]){try{t=localStorage.getItem("mp-tab")}catch(e){}}go(TABS[t]?t:"home",false)}
+
 /* updates: check GitHub on launch and whenever the app comes back to the front, and switch to a new version straight away */
-const APP_VERSION="1.22";
+const APP_VERSION="1.23";
 function checkUpdate(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===APP_VERSION)return;let k=null;try{k=sessionStorage.getItem("mp-reloaded")}catch(e){}if(k===j.v)return;try{sessionStorage.setItem("mp-reloaded",j.v)}catch(e){}location.replace(location.pathname+"?v="+encodeURIComponent(j.v))}).catch(()=>{})}
 if(location.protocol==="https:"){
  checkUpdate();

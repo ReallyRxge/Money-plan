@@ -1,5 +1,6 @@
 # Changelog
 
+- **1.23** Tabs: a navigation bar for Home, Cards, Work, Spending and More; “spare until payday” on Home; spending history by week
 - **1.22** Card plan follows your real balance and pay dates, and never lets your account go below your safety buffer
 - **1.21** Card payments are monthly, on each card's due date; better statement reading, including scans and screenshots
 - **1.20** Update cards from a statement PDF (minimum, due date, balance); yearly subscriptions
