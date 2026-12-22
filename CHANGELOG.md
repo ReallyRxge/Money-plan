@@ -1,5 +1,6 @@
 # Changelog
 
+- **1.22** Card plan follows your real balance and pay dates, and never lets your account go below your safety buffer
 - **1.21** Card payments are monthly, on each card's due date; better statement reading, including scans and screenshots
 - **1.20** Update cards from a statement PDF (minimum, due date, balance); yearly subscriptions
 - **1.19** Fix: updates skip the old saved copy of the page
