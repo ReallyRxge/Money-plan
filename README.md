@@ -11,3 +11,7 @@ Everything you enter is saved only in your own browser. Nothing is sent anywhere
 ## Releasing an update
 
 Bump the version in three places so phones pick it up: `APP_VERSION` and the version label in `index.html`, `version.json`, and `CACHE` in `sw.js`. Add a line to `CHANGELOG.md` and to the in-app history.
+
+## Assistant (optional)
+
+The Ask tab uses your own Claude API key, entered in the app. The key is stored only in your browser, is never included in backups, and requests go straight from your device to the Claude API.
