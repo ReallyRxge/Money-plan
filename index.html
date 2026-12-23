@@ -67,6 +67,9 @@ button:hover{opacity:.88}button:focus-visible,input:focus-visible{outline:2px so
 .stfound{color:var(--ok)}
 .warnline{color:var(--acc)}
 .ask .steps{margin:8px 0 14px;padding-left:20px;line-height:1.6}.ask .steps a,.ask .note a{color:var(--acc)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);border-radius:12px;padding:4px;margin:4px 0 6px}
+.seg button{background:none;border:0;color:var(--mute);min-height:40px;border-radius:9px;font-size:14px}
+.seg button[aria-checked=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chip{flex:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:999px;min-height:38px;padding:0 14px;font-size:14px}
 .log{display:flex;flex-direction:column;gap:10px;margin:14px 0;min-height:120px}
@@ -164,7 +167,7 @@ input[type=number]{-moz-appearance:textfield}
 
 <div class="band"><div class="wrap">
   <div class="top">
-    <div><h1 id="pageTitle">Weekly money plan</h1><div class="status"><span id="status">Loading your plan…</span> · v1.24</div></div>
+    <div><h1 id="pageTitle">Weekly money plan</h1><div class="status"><span id="status">Loading your plan…</span> · v1.25</div></div>
     <div class="pay"><span>Next payday</span><b id="nextPay">Wed</b><span id="payAmt"></span></div>
   </div>
 
@@ -297,12 +300,12 @@ input[type=number]{-moz-appearance:textfield}
           <label class="f">Goal target £<input id="sTarget" type="number" inputmode="decimal" step="1"></label>
           <label class="f">Keep at least in account £<input id="sBuf" type="number" inputmode="decimal" step="1" placeholder="50"></label>
           <label class="f">Max extra to cards / month £<input id="sExtra" type="number" inputmode="decimal" step="1" placeholder="No limit"></label>
-          <label class="f">Assistant model<select id="sModel"><option value="claude-haiku-5-5">Haiku: fast and cheapest</option><option value="claude-sonnet-5-5">Sonnet: smarter</option></select></label>
+          <label class="f">Claude model (if using Claude)<select id="sModel"><option value="claude-haiku-5-5">Haiku: fast and cheapest</option><option value="claude-sonnet-5-5">Sonnet: smarter</option></select></label>
           <label class="f">Balance check reminder<select id="sRemind"><option value="4">Every 4 hours</option><option value="8">Every 8 hours</option><option value="12">Every 12 hours</option><option value="24">Once a day</option><option value="0">Off</option></select></label>
         </div>
         <div class="row" style="margin-top:10px"><button id="sApply" type="button">Save settings</button><button id="newWeek" type="button" class="ghost">Clear this week's spending</button></div>
         <div class="row" style="margin-top:10px"><button id="exp" type="button" class="ghost">Export backup</button><label class="ghost" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-weight:500;font-size:15px">Import backup<input id="imp" type="file" accept=".json,application/json" hidden></label></div>
-        <div class="row" style="margin-top:10px"><button id="aiForget" type="button" class="ghost">Remove Claude API key</button></div>
+        <div class="row" style="margin-top:10px"><button id="aiForget" type="button" class="ghost">Change AI or remove key</button></div>
         <div class="note">Your data lives on this phone only. Export a backup now and then and keep it in Files or iCloud.</div>
         <div class="note">Take-home is an estimate: 20% tax above the tax-free amount (£241.73 a week on code 1257L), 8% National Insurance, and pension on pay above £120. Check it against your payslip.</div>
       </div>
@@ -310,10 +313,17 @@ input[type=number]{-moz-appearance:textfield}
   </div>
   <section class="panel ask" data-tab="ask">
     <div id="aiSetup" hidden>
-      <h2>Add your Claude API key</h2>
-      <p class="note" style="margin-top:0">The assistant runs on your own Claude API key. It's saved on this phone only, it's never in your backups, and your numbers go straight from this phone to Claude.</p>
-      <ol class="steps"><li>Go to <a href="https://console.anthropic.com/settings/keys">console.anthropic.com</a> and sign in.</li><li>Add a little credit under Billing, and set a monthly spend limit if you like.</li><li>Create a key under API keys, copy it and paste it here.</li></ol>
-      <form id="aiKeyForm" class="row" autocomplete="off"><input id="aiKeyIn" type="password" placeholder="sk-ant-…" style="flex:1 1 12em" aria-label="Claude API key"><button>Save key</button></form>
+      <h2>Set up the assistant</h2>
+      <div class="seg" role="radiogroup" aria-label="AI provider"><button type="button" data-prov="gemini" role="radio">Gemini (free)</button><button type="button" data-prov="claude" role="radio">Claude (paid)</button></div>
+      <div id="setupGemini">
+        <ol class="steps"><li>Go to <a href="https://aistudio.google.com/app/apikey">aistudio.google.com</a> and sign in with your Google account.</li><li>Tap <b>Create API key</b> and copy it. No card needed.</li><li>Paste it here.</li></ol>
+        <p class="note">Free up to daily limits you're very unlikely to hit.</p>
+      </div>
+      <div id="setupClaude" hidden>
+        <ol class="steps"><li>Go to <a href="https://console.anthropic.com/settings/keys">console.anthropic.com</a> and sign in.</li><li>Add a little credit under Billing, and set a monthly spend limit if you like.</li><li>Create a key under API keys, copy it and paste it here.</li></ol>
+      </div>
+      <form id="aiKeyForm" class="row" autocomplete="off"><input id="aiKeyIn" type="password" placeholder="Paste API key" style="flex:1 1 12em" aria-label="API key"><button>Save key</button></form>
+      <p class="note">Your key is saved on this phone only and never goes in your backups. Your figures go straight from this phone to the AI you pick.</p>
     </div>
     <div id="aiChat" hidden>
       <div class="chips" id="aiChips">
@@ -328,7 +338,7 @@ input[type=number]{-moz-appearance:textfield}
     </div>
   </section>
 
-  <details class="ver" data-tab="more"><summary>Version 1.24</summary><ul><li><b>1.24</b><span>Ask tab: AI assistant that knows your numbers, answers “can I afford it?”, does a weekly check-in and logs spending you type</span></li><li><b>1.23</b><span>Tabs: a navigation bar for Home, Cards, Work, Spending and More; “spare until payday” on Home; spending history by week</span></li><li><b>1.22</b><span>Card plan follows your real balance and pay dates, and never lets your account go below your safety buffer</span></li><li><b>1.21</b><span>Card payments are monthly, on each card's due date; better statement reading, including scans and screenshots</span></li><li><b>1.20</b><span>Update cards from a statement PDF (minimum, due date, balance); yearly subscriptions</span></li><li><b>1.19</b><span>Fix: updates skip the old saved copy of the page</span></li><li><b>1.18</b><span>Updates arrive on their own when you open the app; works offline</span></li><li><b>1.17</b><span>One Update button: the balance reminder now shows in the bank balance box; double-tap zoom turned off</span></li><li><b>1.16</b><span>Icon: a £ coin above each bar, stepping up in strength</span></li><li><b>1.15</b><span>New Home Screen icon</span></li><li><b>1.14</b><span>Version number and change history</span></li><li><b>1.13</b><span>Layout adapts to phones, tablets and computers</span></li><li><b>1.12</b><span>Moved to GitHub with live updates; balance check reminder</span></li><li><b>1.11</b><span>Weekly savings come out of the balance on payday</span></li><li><b>1.10</b><span>Balance updates with paydays, bills and spending; bill days and statement dates</span></li><li><b>1.9</b><span>Bank balance section; number keypad on all amount fields</span></li><li><b>1.8</b><span>Standalone Home Screen app with backup export and import</span></li><li><b>1.7</b><span>Card-free date worked out payday by payday</span></li><li><b>1.6</b><span>Fix: hours and pay now update as you type</span></li><li><b>1.5</b><span>Pay dates: each work week is paid 11 days after it ends</span></li><li><b>1.4</b><span>Hours worked, work week history and “Pay these on Wednesday”</span></li><li><b>1.3</b><span>Argos Card added; add your own cards</span></li><li><b>1.2</b><span>Pay set from £14.24 an hour</span></li><li><b>1.1</b><span>First version: pockets, cards, bills and savings goal</span></li></ul></details>
+  <details class="ver" data-tab="more"><summary>Version 1.25</summary><ul><li><b>1.25</b><span>Assistant can use Google Gemini's free tier (default) or your Claude API key</span></li><li><b>1.24</b><span>Ask tab: AI assistant that knows your numbers, answers “can I afford it?”, does a weekly check-in and logs spending you type</span></li><li><b>1.23</b><span>Tabs: a navigation bar for Home, Cards, Work, Spending and More; “spare until payday” on Home; spending history by week</span></li><li><b>1.22</b><span>Card plan follows your real balance and pay dates, and never lets your account go below your safety buffer</span></li><li><b>1.21</b><span>Card payments are monthly, on each card's due date; better statement reading, including scans and screenshots</span></li><li><b>1.20</b><span>Update cards from a statement PDF (minimum, due date, balance); yearly subscriptions</span></li><li><b>1.19</b><span>Fix: updates skip the old saved copy of the page</span></li><li><b>1.18</b><span>Updates arrive on their own when you open the app; works offline</span></li><li><b>1.17</b><span>One Update button: the balance reminder now shows in the bank balance box; double-tap zoom turned off</span></li><li><b>1.16</b><span>Icon: a £ coin above each bar, stepping up in strength</span></li><li><b>1.15</b><span>New Home Screen icon</span></li><li><b>1.14</b><span>Version number and change history</span></li><li><b>1.13</b><span>Layout adapts to phones, tablets and computers</span></li><li><b>1.12</b><span>Moved to GitHub with live updates; balance check reminder</span></li><li><b>1.11</b><span>Weekly savings come out of the balance on payday</span></li><li><b>1.10</b><span>Balance updates with paydays, bills and spending; bill days and statement dates</span></li><li><b>1.9</b><span>Bank balance section; number keypad on all amount fields</span></li><li><b>1.8</b><span>Standalone Home Screen app with backup export and import</span></li><li><b>1.7</b><span>Card-free date worked out payday by payday</span></li><li><b>1.6</b><span>Fix: hours and pay now update as you type</span></li><li><b>1.5</b><span>Pay dates: each work week is paid 11 days after it ends</span></li><li><b>1.4</b><span>Hours worked, work week history and “Pay these on Wednesday”</span></li><li><b>1.3</b><span>Argos Card added; add your own cards</span></li><li><b>1.2</b><span>Pay set from £14.24 an hour</span></li><li><b>1.1</b><span>First version: pockets, cards, bills and savings goal</span></li></ul></details>
 </div></div>
 <nav class="tabbar" aria-label="Sections"><button type="button" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span><i class="dot" id="homeDot" hidden></i></button><button type="button" data-go="cards" aria-label="Cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg><span>Cards</span></button><button type="button" data-go="work" aria-label="Work"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Work</span></button><button type="button" data-go="spend" aria-label="Spending"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Spending</span></button><button type="button" data-go="ask" aria-label="Ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg><span>Ask</span></button><button type="button" data-go="more" aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg><span>More</span></button></nav>
 
@@ -575,11 +585,14 @@ $("subForm").addEventListener("submit",e=>{e.preventDefault();const a=+$("subAmt
 document.addEventListener("click",e=>{const t=e.target.closest("button[data-rsub]");if(!t)return;if(t.dataset.sure){S.subs.splice(+t.dataset.rsub,1);save()}else{t.dataset.sure="1";t.textContent="Remove?"}});
 
 /* assistant */
-const AIK="mp-ai-key",AIM="mp-ai-model";
-const aiKey=()=>{try{return localStorage.getItem(AIK)||""}catch(e){return""}};
+const AIM="mp-ai-model",ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||"";if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return""}};
+let aiProv=ls("mp-ai-provider")||(ls("mp-ai-key")?"claude":"gemini");
+const keyName=p=>p==="claude"?"mp-ai-key":"mp-ai-key-gemini";
+const aiKey=()=>ls(keyName(aiProv));
+function setProv(p){aiProv=p;ls("mp-ai-provider",p);document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-checked",b.dataset.prov===p?"true":"false"));$("setupGemini").hidden=p!=="gemini";$("setupClaude").hidden=p!=="claude";$("aiKeyIn").placeholder=p==="claude"?"sk-ant-…":"AIza…"}
 const aiModel=()=>{try{return localStorage.getItem(AIM)||"claude-haiku-5-5"}catch(e){return"claude-haiku-5-5"}};
 let aiMsgs=[],aiBusy=false;
-function aiShow(){const k=!!aiKey();$("aiSetup").hidden=k;$("aiChat").hidden=!k;$("aiForget").hidden=!k;$("sModel").value=aiModel();if(k&&!$("aiLog").children.length)aiAdd("ai","Hi. I can see your balance, pay, bills, cards and spending. Ask me anything, or tell me what you spent and I'll log it.")}
+function aiShow(){setProv(aiProv);const k=!!aiKey();$("aiSetup").hidden=k;$("aiChat").hidden=!k;$("aiForget").hidden=!k;$("sModel").value=aiModel();if(k&&!$("aiLog").children.length)aiAdd("ai",(aiProv==="gemini"?"Using Gemini. ":"Using Claude. ")+"Hi. I can see your balance, pay, bills, cards and spending. Ask me anything, or tell me what you spent and I'll log it.")}
 function aiAdd(cls,text){const d=document.createElement("div");d.className="msg "+cls;d.textContent=text;$("aiLog").appendChild(d);d.scrollIntoView({block:"nearest",behavior:"smooth"});return d}
 function aiContext(){const t=today(),nw=bankNow(),np=addD(t,(3-t.getDay()+7)%7||7),buf=Math.max(0,+(S.buffer??50)||0);
  const spentK=k=>r2(S.spends.filter(x=>x.p===k).reduce((a,x)=>a+ +x.a,0));
@@ -603,18 +616,36 @@ If the bank balance is missing or was checked long ago, say the answer depends o
 const AI_TOOLS=[{name:"log_spend",description:"Log money the user has spent this week in the app's spending log. It is also taken off their bank balance.",input_schema:{type:"object",properties:{amount:{type:"number",description:"Amount in GBP, positive"},pocket:{type:"string",enum:["food","fun","other"]},note:{type:"string",description:"Short description, e.g. Tesco"}},required:["amount","pocket"]}}];
 function aiTool(name,inp){if(name!=="log_spend")return"Unknown tool";const a=r2(+inp.amount);if(!(a>0))return"Amount must be positive";const pk=["food","fun","other"].includes(inp.pocket)?inp.pocket:"other",n=String(inp.note||"").slice(0,60);
  rollWeek();const sid=uid();S.spends.push({a,p:pk,t:n,id:sid});addTx(n||pk,-a,{sid});save();aiAdd("sys","Logged "+gbp(a)+" "+(n?n+" ":"")+"("+pk+")");return"Logged "+gbp(a)+" to "+pk+". New bank balance estimate: "+(bankNow()==null?"unknown":gbp(bankNow()))}
+let gModel=null;
+async function gemPickModel(){if(gModel)return gModel;try{const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",{headers:{"x-goog-api-key":aiKey()}});const j=await r.json();
+  const ok=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent")).map(m=>m.name.replace(/^models\//,"")).filter(n=>/^gemini-[\d.]+-flash$/.test(n));
+  ok.sort((a,b)=>parseFloat(b.split("-")[1])-parseFloat(a.split("-")[1]));gModel=ok[0]||"gemini-flash-latest"}catch(e){gModel="gemini-flash-latest"}return gModel}
+let gMsgs=[];
+async function gemCall(){const m=await gemPickModel(),r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":aiKey()},
+  body:JSON.stringify({systemInstruction:{parts:[{text:AI_SYS+"\n\nThe user's current figures:\n"+JSON.stringify(aiContext())}]},contents:gMsgs,
+   tools:[{functionDeclarations:AI_TOOLS.map(t=>({name:t.name,description:t.description,parameters:t.input_schema}))}],generationConfig:{maxOutputTokens:2048}})});
+ const j=await r.json().catch(()=>null);if(!r.ok){const e=new Error(j?.error?.message||("HTTP "+r.status));e.status=r.status;if(r.status===404)gModel=null;throw e}return j}
 async function aiCall(){const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":aiKey(),"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
   body:JSON.stringify({model:aiModel(),max_tokens:700,system:AI_SYS+"\n\nThe user's current figures:\n"+JSON.stringify(aiContext()),tools:AI_TOOLS,messages:aiMsgs})});
  const j=await r.json().catch(()=>null);if(!r.ok){const m=j?.error?.message||("HTTP "+r.status);const e=new Error(m);e.status=r.status;throw e}return j}
-async function aiSend(text){if(aiBusy||!text.trim())return;aiBusy=true;$("aiSend").disabled=true;aiAdd("me",text);aiMsgs.push({role:"user",content:text});const w=aiAdd("ai wait","Thinking…");
- try{for(let n=0;n<4;n++){const j=await aiCall();aiMsgs.push({role:"assistant",content:j.content});const uses=j.content.filter(c=>c.type==="tool_use");
+async function aiSend(text){if(aiBusy||!text.trim())return;aiBusy=true;$("aiSend").disabled=true;aiAdd("me",text);const w=aiAdd("ai wait","Thinking…"),gem=aiProv==="gemini";
+ if(gem)gMsgs.push({role:"user",parts:[{text}]});else aiMsgs.push({role:"user",content:text});
+ try{for(let n=0;n<4;n++){
+   if(gem){const j=await gemCall(),c=j.candidates?.[0]?.content;if(!c){w.remove();aiAdd("err",j.promptFeedback?.blockReason?"Gemini declined to answer that one.":"No answer came back. Try again.");gMsgs.pop();break}
+    gMsgs.push({role:"model",parts:c.parts||[]});const calls=(c.parts||[]).filter(p=>p.functionCall);
+    if(calls.length){gMsgs.push({role:"user",parts:calls.map(p=>({functionResponse:{name:p.functionCall.name,response:{result:aiTool(p.functionCall.name,p.functionCall.args||{})}}}))});continue}
+    const txt=(c.parts||[]).filter(p=>p.text&&!p.thought).map(p=>p.text).join("\n").trim();w.remove();aiAdd("ai",txt||"Done.");break}
+   const j=await aiCall();aiMsgs.push({role:"assistant",content:j.content});const uses=j.content.filter(c=>c.type==="tool_use");
    if(j.stop_reason==="tool_use"&&uses.length){aiMsgs.push({role:"user",content:uses.map(u=>({type:"tool_result",tool_use_id:u.id,content:aiTool(u.name,u.input||{})}))});continue}
    const txt=j.content.filter(c=>c.type==="text").map(c=>c.text).join("\n").trim();w.remove();aiAdd("ai",txt||"Done.");break}
-  if(aiMsgs.length>30)aiMsgs=aiMsgs.slice(-20).filter((m,i,a)=>!(i===0&&m.role!=="user"));}
- catch(e){w.remove();aiMsgs.pop();aiAdd("err",e.status===401?"That API key didn't work. Check it in More, or remove it and paste it again.":e.status===429?"Too many requests just now. Try again in a minute.":/credit|billing|balance/i.test(e.message)?"Your Claude API account is out of credit. Top up in the Anthropic Console.":"Couldn't reach Claude: "+e.message)}
+  if(aiMsgs.length>30)aiMsgs=aiMsgs.slice(-20).filter((m,i)=>!(i===0&&(m.role!=="user"||typeof m.content!=="string")));
+  if(gMsgs.length>30)gMsgs=gMsgs.slice(-20).filter((m,i)=>!(i===0&&(m.role!=="user"||!m.parts?.[0]?.text)))}
+ catch(e){w.remove();if(gem)gMsgs.pop();else aiMsgs.pop();const m=e.message||"";
+  aiAdd("err",e.status===401||e.status===403||/api key/i.test(m)?"That API key didn't work. Tap More, then Change AI or remove key, and paste it again.":e.status===429?(gem?"You've hit Gemini's free limit for now. Try again later.":"Too many requests just now. Try again in a minute."):/credit|billing|balance/i.test(m)?"Your API account is out of credit.":"Couldn't reach the AI: "+m)}
  aiBusy=false;$("aiSend").disabled=false}
-$("aiKeyForm").addEventListener("submit",e=>{e.preventDefault();const k=$("aiKeyIn").value.trim();if(!k)return;try{localStorage.setItem(AIK,k)}catch(err){}$("aiKeyIn").value="";aiShow()});
-$("aiForget").onclick=()=>{try{localStorage.removeItem(AIK)}catch(e){}aiMsgs=[];$("aiLog").innerHTML="";aiShow()};
+$("aiKeyForm").addEventListener("submit",e=>{e.preventDefault();const k=$("aiKeyIn").value.trim();if(!k)return;if(/^sk-ant-/.test(k))setProv("claude");else if(/^AIza/.test(k))setProv("gemini");ls(keyName(aiProv),k);gModel=null;$("aiKeyIn").value="";aiShow()});
+document.querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("button[data-prov]");if(b)setProv(b.dataset.prov)});
+$("aiForget").onclick=()=>{ls(keyName(aiProv),null);aiMsgs=[];gMsgs=[];gModel=null;$("aiLog").innerHTML="";aiShow();go("ask")};
 $("sModel").addEventListener("change",e=>{try{localStorage.setItem(AIM,e.target.value)}catch(err){}});
 $("aiForm").addEventListener("submit",e=>{e.preventDefault();const v=$("aiIn").value;$("aiIn").value="";aiSend(v)});
 $("aiChips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.fill){$("aiIn").value=b.dataset.fill;$("aiIn").focus()}else aiSend(b.dataset.q)});
@@ -630,7 +661,7 @@ window.addEventListener("hashchange",()=>go(location.hash.slice(1),false));
 {let t=location.hash.slice(1);if(!TABS[t]){try{t=localStorage.getItem("mp-tab")}catch(e){}}go(TABS[t]?t:"home",false)}
 
 /* updates: check GitHub on launch and whenever the app comes back to the front, and switch to a new version straight away */
-const APP_VERSION="1.24";
+const APP_VERSION="1.25";
 function checkUpdate(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===APP_VERSION)return;let k=null;try{k=sessionStorage.getItem("mp-reloaded")}catch(e){}if(k===j.v)return;try{sessionStorage.setItem("mp-reloaded",j.v)}catch(e){}location.replace(location.pathname+"?v="+encodeURIComponent(j.v))}).catch(()=>{})}
 if(location.protocol==="https:"){
  checkUpdate();
