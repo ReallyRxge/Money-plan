@@ -1,5 +1,6 @@
 # Changelog
 
+- **1.26** Mark any card payment as paid, or all of them at once
 - **1.25** Assistant can use Google Gemini's free tier (default) or your Claude API key
 - **1.24** Ask tab: AI assistant that knows your numbers, answers “can I afford it?”, does a weekly check-in and logs spending you type
 - **1.23** Tabs: a navigation bar for Home, Cards, Work, Spending and More; “spare until payday” on Home; spending history by week

@@ -1,6 +1,6 @@
 // Keeps the app working offline. Files load from GitHub first so updates arrive straight away;
 // the saved copy is only used when there is no signal.
-const CACHE = 'money-plan-1.25';
+const CACHE = 'money-plan-1.26';
 const FILES = ['./', './index.html', './manifest.json', './icon.png', './icon-192.png', './icon-512.png', './favicon.png', './version.json'];
 
 self.addEventListener('install', e => {
