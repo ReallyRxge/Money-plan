@@ -81,6 +81,13 @@ button:hover{opacity:.88}button:focus-visible,input:focus-visible{outline:2px so
 .msg.wait{color:var(--mute)}
 .askbar{display:flex;gap:8px;position:sticky;bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--card);padding:8px 0}
 .askbar input{flex:1 1 auto;min-width:0}
+.iconbtn{flex:none;width:44px;padding:0;justify-content:center;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.iconbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.iconbtn[aria-pressed=false] .w{opacity:.15}.iconbtn[aria-pressed=false]{color:var(--mute)}
+.iconbtn.send{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.mic.on{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(prefers-reduced-motion:no-preference){.mic.on{animation:pulse 1.2s ease-in-out infinite}}
+@keyframes pulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--acc) 25%,transparent)}}
 @media(min-width:900px){.askbar{bottom:96px}}
 .tabbar button span{white-space:nowrap}
 
@@ -167,7 +174,7 @@ input[type=number]{-moz-appearance:textfield}
 
 <div class="band"><div class="wrap">
   <div class="top">
-    <div><h1 id="pageTitle">Weekly money plan</h1><div class="status"><span id="status">Loading your plan…</span> · v1.26</div></div>
+    <div><h1 id="pageTitle">Weekly money plan</h1><div class="status"><span id="status">Loading your plan…</span> · v1.27</div></div>
     <div class="pay"><span>Next payday</span><b id="nextPay">Wed</b><span id="payAmt"></span></div>
   </div>
 
@@ -334,12 +341,13 @@ input[type=number]{-moz-appearance:textfield}
         <button type="button" class="chip" data-fill="Spent £">Log a spend</button>
       </div>
       <div id="aiLog" class="log" aria-live="polite"></div>
-      <form id="aiForm" class="askbar" autocomplete="off"><input id="aiIn" placeholder="Ask, or type “spent £12 at Tesco”" aria-label="Message"><button id="aiSend">Send</button></form>
+      <div id="micHint" class="note" hidden></div>
+      <form id="aiForm" class="askbar" autocomplete="off"><button type="button" id="aiSpk" class="iconbtn" aria-label="Read answers aloud" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button><input id="aiIn" placeholder="Ask, or tap the mic and talk" aria-label="Message"><button type="button" id="aiMic" class="iconbtn mic" aria-label="Talk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><button id="aiSend" class="iconbtn send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>
       <div class="note">Answers use the figures in this app, so keep your balance up to date. Not financial advice.</div>
     </div>
   </section>
 
-  <details class="ver" data-tab="more"><summary>Version 1.26</summary><ul><li><b>1.26</b><span>Mark any card payment as paid, or all of them at once</span></li><li><b>1.25</b><span>Assistant can use Google Gemini's free tier (default) or your Claude API key</span></li><li><b>1.24</b><span>Ask tab: AI assistant that knows your numbers, answers “can I afford it?”, does a weekly check-in and logs spending you type</span></li><li><b>1.23</b><span>Tabs: a navigation bar for Home, Cards, Work, Spending and More; “spare until payday” on Home; spending history by week</span></li><li><b>1.22</b><span>Card plan follows your real balance and pay dates, and never lets your account go below your safety buffer</span></li><li><b>1.21</b><span>Card payments are monthly, on each card's due date; better statement reading, including scans and screenshots</span></li><li><b>1.20</b><span>Update cards from a statement PDF (minimum, due date, balance); yearly subscriptions</span></li><li><b>1.19</b><span>Fix: updates skip the old saved copy of the page</span></li><li><b>1.18</b><span>Updates arrive on their own when you open the app; works offline</span></li><li><b>1.17</b><span>One Update button: the balance reminder now shows in the bank balance box; double-tap zoom turned off</span></li><li><b>1.16</b><span>Icon: a £ coin above each bar, stepping up in strength</span></li><li><b>1.15</b><span>New Home Screen icon</span></li><li><b>1.14</b><span>Version number and change history</span></li><li><b>1.13</b><span>Layout adapts to phones, tablets and computers</span></li><li><b>1.12</b><span>Moved to GitHub with live updates; balance check reminder</span></li><li><b>1.11</b><span>Weekly savings come out of the balance on payday</span></li><li><b>1.10</b><span>Balance updates with paydays, bills and spending; bill days and statement dates</span></li><li><b>1.9</b><span>Bank balance section; number keypad on all amount fields</span></li><li><b>1.8</b><span>Standalone Home Screen app with backup export and import</span></li><li><b>1.7</b><span>Card-free date worked out payday by payday</span></li><li><b>1.6</b><span>Fix: hours and pay now update as you type</span></li><li><b>1.5</b><span>Pay dates: each work week is paid 11 days after it ends</span></li><li><b>1.4</b><span>Hours worked, work week history and “Pay these on Wednesday”</span></li><li><b>1.3</b><span>Argos Card added; add your own cards</span></li><li><b>1.2</b><span>Pay set from £14.24 an hour</span></li><li><b>1.1</b><span>First version: pockets, cards, bills and savings goal</span></li></ul></details>
+  <details class="ver" data-tab="more"><summary>Version 1.27</summary><ul><li><b>1.27</b><span>Talk to the assistant: tap the mic to speak, and it can read its answers out loud</span></li><li><b>1.26</b><span>Mark any card payment as paid, or all of them at once</span></li><li><b>1.25</b><span>Assistant can use Google Gemini's free tier (default) or your Claude API key</span></li><li><b>1.24</b><span>Ask tab: AI assistant that knows your numbers, answers “can I afford it?”, does a weekly check-in and logs spending you type</span></li><li><b>1.23</b><span>Tabs: a navigation bar for Home, Cards, Work, Spending and More; “spare until payday” on Home; spending history by week</span></li><li><b>1.22</b><span>Card plan follows your real balance and pay dates, and never lets your account go below your safety buffer</span></li><li><b>1.21</b><span>Card payments are monthly, on each card's due date; better statement reading, including scans and screenshots</span></li><li><b>1.20</b><span>Update cards from a statement PDF (minimum, due date, balance); yearly subscriptions</span></li><li><b>1.19</b><span>Fix: updates skip the old saved copy of the page</span></li><li><b>1.18</b><span>Updates arrive on their own when you open the app; works offline</span></li><li><b>1.17</b><span>One Update button: the balance reminder now shows in the bank balance box; double-tap zoom turned off</span></li><li><b>1.16</b><span>Icon: a £ coin above each bar, stepping up in strength</span></li><li><b>1.15</b><span>New Home Screen icon</span></li><li><b>1.14</b><span>Version number and change history</span></li><li><b>1.13</b><span>Layout adapts to phones, tablets and computers</span></li><li><b>1.12</b><span>Moved to GitHub with live updates; balance check reminder</span></li><li><b>1.11</b><span>Weekly savings come out of the balance on payday</span></li><li><b>1.10</b><span>Balance updates with paydays, bills and spending; bill days and statement dates</span></li><li><b>1.9</b><span>Bank balance section; number keypad on all amount fields</span></li><li><b>1.8</b><span>Standalone Home Screen app with backup export and import</span></li><li><b>1.7</b><span>Card-free date worked out payday by payday</span></li><li><b>1.6</b><span>Fix: hours and pay now update as you type</span></li><li><b>1.5</b><span>Pay dates: each work week is paid 11 days after it ends</span></li><li><b>1.4</b><span>Hours worked, work week history and “Pay these on Wednesday”</span></li><li><b>1.3</b><span>Argos Card added; add your own cards</span></li><li><b>1.2</b><span>Pay set from £14.24 an hour</span></li><li><b>1.1</b><span>First version: pockets, cards, bills and savings goal</span></li></ul></details>
 </div></div>
 <nav class="tabbar" aria-label="Sections"><button type="button" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span><i class="dot" id="homeDot" hidden></i></button><button type="button" data-go="cards" aria-label="Cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg><span>Cards</span></button><button type="button" data-go="work" aria-label="Work"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Work</span></button><button type="button" data-go="spend" aria-label="Spending"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Spending</span></button><button type="button" data-go="ask" aria-label="Ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg><span>Ask</span></button><button type="button" data-go="more" aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg><span>More</span></button></nav>
 
@@ -638,10 +646,10 @@ async function aiSend(text){if(aiBusy||!text.trim())return;aiBusy=true;$("aiSend
    if(gem){const j=await gemCall(),c=j.candidates?.[0]?.content;if(!c){w.remove();aiAdd("err",j.promptFeedback?.blockReason?"Gemini declined to answer that one.":"No answer came back. Try again.");gMsgs.pop();break}
     gMsgs.push({role:"model",parts:c.parts||[]});const calls=(c.parts||[]).filter(p=>p.functionCall);
     if(calls.length){gMsgs.push({role:"user",parts:calls.map(p=>({functionResponse:{name:p.functionCall.name,response:{result:aiTool(p.functionCall.name,p.functionCall.args||{})}}}))});continue}
-    const txt=(c.parts||[]).filter(p=>p.text&&!p.thought).map(p=>p.text).join("\n").trim();w.remove();aiAdd("ai",txt||"Done.");break}
+    const txt=(c.parts||[]).filter(p=>p.text&&!p.thought).map(p=>p.text).join("\n").trim();w.remove();aiReply(txt||"Done.");break}
    const j=await aiCall();aiMsgs.push({role:"assistant",content:j.content});const uses=j.content.filter(c=>c.type==="tool_use");
    if(j.stop_reason==="tool_use"&&uses.length){aiMsgs.push({role:"user",content:uses.map(u=>({type:"tool_result",tool_use_id:u.id,content:aiTool(u.name,u.input||{})}))});continue}
-   const txt=j.content.filter(c=>c.type==="text").map(c=>c.text).join("\n").trim();w.remove();aiAdd("ai",txt||"Done.");break}
+   const txt=j.content.filter(c=>c.type==="text").map(c=>c.text).join("\n").trim();w.remove();aiReply(txt||"Done.");break}
   if(aiMsgs.length>30)aiMsgs=aiMsgs.slice(-20).filter((m,i)=>!(i===0&&(m.role!=="user"||typeof m.content!=="string")));
   if(gMsgs.length>30)gMsgs=gMsgs.slice(-20).filter((m,i)=>!(i===0&&(m.role!=="user"||!m.parts?.[0]?.text)))}
  catch(e){w.remove();if(gem)gMsgs.pop();else aiMsgs.pop();const m=e.message||"";
@@ -653,6 +661,24 @@ $("aiForget").onclick=()=>{ls(keyName(aiProv),null);aiMsgs=[];gMsgs=[];gModel=nu
 $("sModel").addEventListener("change",e=>{try{localStorage.setItem(AIM,e.target.value)}catch(err){}});
 $("aiForm").addEventListener("submit",e=>{e.preventDefault();const v=$("aiIn").value;$("aiIn").value="";aiSend(v)});
 $("aiChips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.fill){$("aiIn").value=b.dataset.fill;$("aiIn").focus()}else aiSend(b.dataset.q)});
+/* voice */
+let speakOn=ls("mp-ai-speak")!=="off",rec=null,listening=false;
+function setSpeak(v){speakOn=v;ls("mp-ai-speak",v?"on":"off");$("aiSpk").setAttribute("aria-pressed",v?"true":"false");if(!v)try{speechSynthesis.cancel()}catch(e){}}
+function speak(t){if(!speakOn||!("speechSynthesis" in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/£(\d+)\.00\b/g,"£$1"));u.lang="en-GB";const v=speechSynthesis.getVoices().find(v=>v.lang==="en-GB"&&/premium|enhanced|natural/i.test(v.name))||speechSynthesis.getVoices().find(v=>v.lang==="en-GB");if(v)u.voice=v;u.rate=1.05;speechSynthesis.speak(u)}catch(e){}}
+function aiReply(t){aiAdd("ai",t);speak(t)}
+function micHint(t){const h=$("micHint");h.textContent=t;h.hidden=!t}
+function stopMic(){listening=false;$("aiMic").classList.remove("on");$("aiMic").setAttribute("aria-label","Talk")}
+$("aiSpk").onclick=()=>setSpeak(!speakOn);
+$("aiMic").onclick=()=>{try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(""))}catch(e){}
+ if(listening){try{rec&&rec.stop()}catch(e){}return}
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){micHint("Voice isn't available in this view. Tap the message box and use the microphone key on your keyboard instead.");$("aiIn").focus();return}
+ micHint("");rec=new SR();rec.lang="en-GB";rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;let fin="";
+ rec.onresult=e=>{let txt="";fin="";for(const r of e.results){txt+=r[0].transcript;if(r.isFinal)fin+=r[0].transcript}$("aiIn").value=txt};
+ rec.onerror=e=>{stopMic();if(e.error==="not-allowed"||e.error==="service-not-allowed")micHint("Microphone access was blocked. Allow it for this site in Settings, or use the microphone key on your keyboard.");else if(e.error!=="no-speech"&&e.error!=="aborted")micHint("Couldn't hear that. Try again, or use the microphone key on your keyboard.")};
+ rec.onend=()=>{stopMic();const t=(fin||$("aiIn").value).trim();if(t){$("aiIn").value="";aiSend(t)}};
+ try{rec.start();listening=true;$("aiMic").classList.add("on");$("aiMic").setAttribute("aria-label","Stop listening")}catch(e){stopMic();micHint("Couldn't start the microphone. Use the microphone key on your keyboard instead.")}};
+setSpeak(speakOn);
 aiShow();
 
 /* tabs */
@@ -665,7 +691,7 @@ window.addEventListener("hashchange",()=>go(location.hash.slice(1),false));
 {let t=location.hash.slice(1);if(!TABS[t]){try{t=localStorage.getItem("mp-tab")}catch(e){}}go(TABS[t]?t:"home",false)}
 
 /* updates: check GitHub on launch and whenever the app comes back to the front, and switch to a new version straight away */
-const APP_VERSION="1.26";
+const APP_VERSION="1.27";
 function checkUpdate(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===APP_VERSION)return;let k=null;try{k=sessionStorage.getItem("mp-reloaded")}catch(e){}if(k===j.v)return;try{sessionStorage.setItem("mp-reloaded",j.v)}catch(e){}location.replace(location.pathname+"?v="+encodeURIComponent(j.v))}).catch(()=>{})}
 if(location.protocol==="https:"){
  checkUpdate();
