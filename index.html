@@ -70,6 +70,14 @@ button:hover{opacity:.88}button:focus-visible,input:focus-visible{outline:2px so
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);border-radius:12px;padding:4px;margin:4px 0 6px}
 .seg button{background:none;border:0;color:var(--mute);min-height:40px;border-radius:9px;font-size:14px}
 .seg button[aria-checked=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.rsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.rsum div{background:var(--bg);border-radius:10px;padding:8px 10px}.rsum span{display:block;font-size:12px;color:var(--mute)}.rsum b{font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rgrp{font-size:13px;color:var(--mute);font-weight:500;margin:14px 0 2px}
+.ritem{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:2px 10px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer;align-items:baseline}
+.ritem b.v{font-variant-numeric:tabular-nums;white-space:nowrap}.ritem .m{color:var(--mute);font-size:14px}.ritem.done{opacity:.55}
+.rform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px;padding:12px;border-radius:12px;background:var(--bg)}
+.rform label{display:grid;gap:4px;font-size:13px;color:var(--mute)}.rform input,.rform select{width:100%;background:var(--card)}.rform .wide{grid-column:1/-1}
+.rform .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chip{flex:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:999px;min-height:38px;padding:0 14px;font-size:14px}
 .log{display:flex;flex-direction:column;gap:10px;margin:14px 0;min-height:120px}
@@ -90,6 +98,7 @@ button:hover{opacity:.88}button:focus-visible,input:focus-visible{outline:2px so
 @keyframes pulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--acc) 25%,transparent)}}
 @media(min-width:900px){.askbar{bottom:96px}}
 .tabbar button span{white-space:nowrap}
+@media(max-width:380px){.tabbar button{font-size:10px}.tabbar svg{width:23px;height:23px}}
 
 .list .r.low{color:var(--acc)}
 .safe{margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--bg)}
@@ -99,12 +108,12 @@ button:hover{opacity:.88}button:focus-visible,input:focus-visible{outline:2px so
 .nextcard a{color:var(--acc);font-weight:500;text-decoration:none}
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 body[data-view] [data-tab]{display:none}
-body[data-view=home] [data-tab=home],body[data-view=cards] [data-tab=cards],body[data-view=work] [data-tab=work],body[data-view=spend] [data-tab=spend],body[data-view=more] [data-tab=more],body[data-view=ask] [data-tab=ask]{display:block}
+body[data-view=home] [data-tab=home],body[data-view=cards] [data-tab=cards],body[data-view=work] [data-tab=work],body[data-view=spend] [data-tab=spend],body[data-view=more] [data-tab=more],body[data-view=bills] [data-tab=bills],body[data-view=ask] [data-tab=ask]{display:block}
 body[data-view=home] .bank[data-tab=home]{display:grid}
 body:not([data-view=home]):not([data-view=work]) .top .pay{display:none}
 body:not([data-view=home]):not([data-view=work]) .top{margin-bottom:12px}
 body[data-view] .grid{margin-top:0}
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-right,0px))}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-right,0px))}
 .tabbar button{position:relative;background:none;border:0;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;padding:4px 0;font:500 11px Geist,system-ui,sans-serif;border-radius:10px}
 .tabbar svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabbar button[aria-current=page]{color:var(--acc)}
@@ -174,7 +183,7 @@ input[type=number]{-moz-appearance:textfield}
 
 <div class="band"><div class="wrap">
   <div class="top">
-    <div><h1 id="pageTitle">Weekly money plan</h1><div class="status"><span id="status">Loading your plan…</span> · v1.27</div></div>
+    <div><h1 id="pageTitle">Weekly money plan</h1><div class="status"><span id="status">Loading your plan…</span> · v1.28</div></div>
     <div class="pay"><span>Next payday</span><b id="nextPay">Wed</b><span id="payAmt"></span></div>
   </div>
 
@@ -258,16 +267,21 @@ input[type=number]{-moz-appearance:textfield}
       <div class="note">Interest isn't included, so real dates may run a little later.</div>
     </section>
 
-    <section class="panel" data-tab="more">
-      <h2>Yearly subscriptions</h2>
-      <ul class="list" id="subs"></ul>
-      <form id="subForm" class="row" style="margin-top:10px" autocomplete="off">
-        <input id="subName" placeholder="Subscription" style="flex:1 1 8em" required aria-label="Subscription name">
-        <input id="subAmt" type="number" inputmode="decimal" step="0.01" placeholder="£/year" required aria-label="Yearly amount">
-        <input id="subDate" type="date" required aria-label="Next renewal date" style="flex:1 1 9em">
-        <button class="ghost">Add</button>
-      </form>
-      <div class="note">Each one comes off your balance in one payment on its renewal date.</div>
+    <section class="panel" data-tab="bills">
+      <h2>Subscriptions &amp; instalments</h2>
+      <div class="rsum" id="rSum"></div>
+      <div id="rList"></div>
+      <details id="rAdd" style="margin-top:12px"><summary>Add a payment</summary>
+        <div class="chips" id="rPresets" style="margin-top:10px">
+          <button type="button" class="chip" data-pre="Klarna|2w|bnpl|4">Klarna</button>
+          <button type="button" class="chip" data-pre="Clearpay|2w|bnpl|4">Clearpay</button>
+          <button type="button" class="chip" data-pre="PayPal Pay in 3|m|bnpl|3">PayPal Pay in 3</button>
+          <button type="button" class="chip" data-pre="Affirm (Amazon)|m|bnpl|">Affirm</button>
+          <button type="button" class="chip" data-pre="|m|sub|">Monthly subscription</button>
+          <button type="button" class="chip" data-pre="|y|sub|">Yearly subscription</button>
+        </div>
+        <div id="rFormWrap"></div>
+      </details>
     </section>
 
     <section class="panel goal" data-tab="home">
@@ -282,7 +296,7 @@ input[type=number]{-moz-appearance:textfield}
       <div class="note" id="goalNote"></div>
     </section>
 
-    <section class="panel" data-tab="more">
+    <section class="panel" data-tab="bills">
       <h2>Monthly bills</h2>
       <ul class="list" id="bills"></ul>
       <form id="billForm" class="row" style="margin-top:10px" autocomplete="off">
@@ -347,14 +361,14 @@ input[type=number]{-moz-appearance:textfield}
     </div>
   </section>
 
-  <details class="ver" data-tab="more"><summary>Version 1.27</summary><ul><li><b>1.27</b><span>Talk to the assistant: tap the mic to speak, and it can read its answers out loud</span></li><li><b>1.26</b><span>Mark any card payment as paid, or all of them at once</span></li><li><b>1.25</b><span>Assistant can use Google Gemini's free tier (default) or your Claude API key</span></li><li><b>1.24</b><span>Ask tab: AI assistant that knows your numbers, answers “can I afford it?”, does a weekly check-in and logs spending you type</span></li><li><b>1.23</b><span>Tabs: a navigation bar for Home, Cards, Work, Spending and More; “spare until payday” on Home; spending history by week</span></li><li><b>1.22</b><span>Card plan follows your real balance and pay dates, and never lets your account go below your safety buffer</span></li><li><b>1.21</b><span>Card payments are monthly, on each card's due date; better statement reading, including scans and screenshots</span></li><li><b>1.20</b><span>Update cards from a statement PDF (minimum, due date, balance); yearly subscriptions</span></li><li><b>1.19</b><span>Fix: updates skip the old saved copy of the page</span></li><li><b>1.18</b><span>Updates arrive on their own when you open the app; works offline</span></li><li><b>1.17</b><span>One Update button: the balance reminder now shows in the bank balance box; double-tap zoom turned off</span></li><li><b>1.16</b><span>Icon: a £ coin above each bar, stepping up in strength</span></li><li><b>1.15</b><span>New Home Screen icon</span></li><li><b>1.14</b><span>Version number and change history</span></li><li><b>1.13</b><span>Layout adapts to phones, tablets and computers</span></li><li><b>1.12</b><span>Moved to GitHub with live updates; balance check reminder</span></li><li><b>1.11</b><span>Weekly savings come out of the balance on payday</span></li><li><b>1.10</b><span>Balance updates with paydays, bills and spending; bill days and statement dates</span></li><li><b>1.9</b><span>Bank balance section; number keypad on all amount fields</span></li><li><b>1.8</b><span>Standalone Home Screen app with backup export and import</span></li><li><b>1.7</b><span>Card-free date worked out payday by payday</span></li><li><b>1.6</b><span>Fix: hours and pay now update as you type</span></li><li><b>1.5</b><span>Pay dates: each work week is paid 11 days after it ends</span></li><li><b>1.4</b><span>Hours worked, work week history and “Pay these on Wednesday”</span></li><li><b>1.3</b><span>Argos Card added; add your own cards</span></li><li><b>1.2</b><span>Pay set from £14.24 an hour</span></li><li><b>1.1</b><span>First version: pockets, cards, bills and savings goal</span></li></ul></details>
+  <details class="ver" data-tab="more"><summary>Version 1.28</summary><ul><li><b>1.28</b><span>New Bills tab: subscriptions and pay-later instalments (Klarna, Clearpay, PayPal Pay in 3, Affirm) at any frequency, with monthly bills</span></li><li><b>1.27</b><span>Talk to the assistant: tap the mic to speak, and it can read its answers out loud</span></li><li><b>1.26</b><span>Mark any card payment as paid, or all of them at once</span></li><li><b>1.25</b><span>Assistant can use Google Gemini's free tier (default) or your Claude API key</span></li><li><b>1.24</b><span>Ask tab: AI assistant that knows your numbers, answers “can I afford it?”, does a weekly check-in and logs spending you type</span></li><li><b>1.23</b><span>Tabs: a navigation bar for Home, Cards, Work, Spending and More; “spare until payday” on Home; spending history by week</span></li><li><b>1.22</b><span>Card plan follows your real balance and pay dates, and never lets your account go below your safety buffer</span></li><li><b>1.21</b><span>Card payments are monthly, on each card's due date; better statement reading, including scans and screenshots</span></li><li><b>1.20</b><span>Update cards from a statement PDF (minimum, due date, balance); yearly subscriptions</span></li><li><b>1.19</b><span>Fix: updates skip the old saved copy of the page</span></li><li><b>1.18</b><span>Updates arrive on their own when you open the app; works offline</span></li><li><b>1.17</b><span>One Update button: the balance reminder now shows in the bank balance box; double-tap zoom turned off</span></li><li><b>1.16</b><span>Icon: a £ coin above each bar, stepping up in strength</span></li><li><b>1.15</b><span>New Home Screen icon</span></li><li><b>1.14</b><span>Version number and change history</span></li><li><b>1.13</b><span>Layout adapts to phones, tablets and computers</span></li><li><b>1.12</b><span>Moved to GitHub with live updates; balance check reminder</span></li><li><b>1.11</b><span>Weekly savings come out of the balance on payday</span></li><li><b>1.10</b><span>Balance updates with paydays, bills and spending; bill days and statement dates</span></li><li><b>1.9</b><span>Bank balance section; number keypad on all amount fields</span></li><li><b>1.8</b><span>Standalone Home Screen app with backup export and import</span></li><li><b>1.7</b><span>Card-free date worked out payday by payday</span></li><li><b>1.6</b><span>Fix: hours and pay now update as you type</span></li><li><b>1.5</b><span>Pay dates: each work week is paid 11 days after it ends</span></li><li><b>1.4</b><span>Hours worked, work week history and “Pay these on Wednesday”</span></li><li><b>1.3</b><span>Argos Card added; add your own cards</span></li><li><b>1.2</b><span>Pay set from £14.24 an hour</span></li><li><b>1.1</b><span>First version: pockets, cards, bills and savings goal</span></li></ul></details>
 </div></div>
-<nav class="tabbar" aria-label="Sections"><button type="button" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span><i class="dot" id="homeDot" hidden></i></button><button type="button" data-go="cards" aria-label="Cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg><span>Cards</span></button><button type="button" data-go="work" aria-label="Work"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Work</span></button><button type="button" data-go="spend" aria-label="Spending"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Spending</span></button><button type="button" data-go="ask" aria-label="Ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg><span>Ask</span></button><button type="button" data-go="more" aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg><span>More</span></button></nav>
+<nav class="tabbar" aria-label="Sections"><button type="button" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span><i class="dot" id="homeDot" hidden></i></button><button type="button" data-go="cards" aria-label="Cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg><span>Cards</span></button><button type="button" data-go="bills" aria-label="Bills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4z"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg><span>Bills</span></button><button type="button" data-go="work" aria-label="Work"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Work</span></button><button type="button" data-go="spend" aria-label="Spending"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Spend</span></button><button type="button" data-go="ask" aria-label="Ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg><span>Ask</span></button><button type="button" data-go="more" aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg><span>More</span></button></nav>
 
 <script>
 {
-const DEF={"rate": 0, "usual": 40, "allow": 241.73, "pen": 5, "food": 50, "fun": 30, "save": 40, "goal": "Savings goal", "remind": 4, "target": 1000, "saved": 0, "bills": [], "cards": [], "hours": {}, "paid": {}, "paidDue": {}, "spends": [], "week": "", "bank": null, "bankAt": 0, "tx": [], "subs": []};
-const SEED={"rate": 0, "usual": 40, "allow": 241.73, "pen": 5, "food": 50, "fun": 30, "save": 40, "goal": "Savings goal", "remind": 4, "target": 1000, "saved": 0, "bills": [], "cards": [], "hours": {}, "paid": {}, "paidDue": {}, "spends": [], "week": "", "bank": null, "bankAt": 0, "tx": [], "subs": []};
+const DEF={"rate": 0, "usual": 40, "allow": 241.73, "pen": 5, "food": 50, "fun": 30, "save": 40, "goal": "Savings goal", "remind": 4, "target": 1000, "saved": 0, "bills": [], "cards": [], "hours": {}, "paid": {}, "paidDue": {}, "spends": [], "week": "", "bank": null, "bankAt": 0, "tx": [], "subs": [], "recur": []};
+const SEED={"rate": 0, "usual": 40, "allow": 241.73, "pen": 5, "food": 50, "fun": 30, "save": 40, "goal": "Savings goal", "remind": 4, "target": 1000, "saved": 0, "bills": [], "cards": [], "hours": {}, "paid": {}, "paidDue": {}, "spends": [], "week": "", "bank": null, "bankAt": 0, "tx": [], "subs": [], "recur": []};
 let S=JSON.parse(JSON.stringify(DEF)),dbRef=null,canSave=false,timer=null,vk=null,queue=Promise.resolve();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -376,7 +390,7 @@ function net(h){const g=h*S.rate,pen=Math.max(0,g-120)*S.pen/100,tax=Math.max(0,
 function billsWk(){return S.bills.reduce((t,b)=>t+ +b.a,0)/WK}
 const potFrom=pay=>Math.max(0,pay-billsWk()-S.food-S.fun-S.save);
 function monthIn(){return net(S.usual).n*WK}
-function monthOut(){return S.bills.reduce((t,b)=>t+(+b.a||0),0)+(S.food+S.fun+S.save)*WK+(S.subs||[]).reduce((t,x)=>t+(+x.a||0),0)/12}
+function monthOut(){return S.bills.reduce((t,b)=>t+(+b.a||0),0)+(S.food+S.fun+S.save)*WK+(S.recur||[]).filter(x=>rNext(x)).reduce((t,x)=>t+rMonthly(x),0)}
 function minsTotal(bal){return S.cards.reduce((t,c,i)=>t+Math.min(+c.m||0,Math.max(0,bal?bal[i]:+c.b)),0)}
 function extraMonthly(){return S.extraOverride!=null&&S.extraOverride!==""?Math.max(0,+S.extraOverride):Math.max(0,monthIn()-monthOut()-minsTotal())}
 function allocMonth(bal,extra){const c=bal.map((b,i)=>({i,b:Math.max(0,b),min:0,extra:0}));
@@ -385,7 +399,7 @@ function allocMonth(bal,extra){const c=bal.map((b,i)=>({i,b:Math.max(0,b),min:0,
  return c}
 function nextDue(c){if(!+c.dd)return null;return monthDates(+c.dd,addD(today(),-1),addD(today(),63))[0]||null}
 const dueKey=(c,d)=>c.n+"|"+key(d);
-let PLAN=null;
+let PLAN=null,rEdit=null,rPending=null;
 function buildPlan(){const t=today(),H=addD(t,730),buf=Math.max(0,+(S.buffer??50)||0),cap=S.extraOverride!=null&&S.extraOverride!==""?Math.max(0,+S.extraOverride):Infinity;
  const known=bankNow(),start=known==null?0:known,items=[];
  for(const e of autoEvents(t,H,false))items.push({d:e.d,a:e.a,n:e.n,k:e.a>=0?0:1});
@@ -419,12 +433,18 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const ord=n=>n+(n%100>10&&n%100<14?"th":["th","st","nd","rd"][n%10]||"th");
 function monthDates(day,from,to){if(!day)return[];const out=[];let m=new Date(from.getFullYear(),from.getMonth(),1);
  while(m<=to){const last=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),x=new Date(m.getFullYear(),m.getMonth(),Math.min(day,last));if(x>from&&x<=to)out.push(x);m=new Date(m.getFullYear(),m.getMonth()+1,1)}return out}
+const RF={w:["Weekly",7],"2w":["Every 2 weeks",14],"4w":["Every 4 weeks",28],m:["Monthly",0,1],"3m":["Every 3 months",0,3],"6m":["Every 6 months",0,6],y:["Yearly",0,12]};
+const RT={sub:"Subscription",bnpl:"Pay later",other:"Other"};
+function rOcc(x,k){const st=unkey(x.start),f=RF[x.f]||RF.m;if(f[1])return addD(st,k*f[1]);const day=st.getDate(),m=new Date(st.getFullYear(),st.getMonth()+k*f[2],1);m.setDate(Math.min(day,new Date(m.getFullYear(),m.getMonth()+1,0).getDate()));return m}
+function rDates(x,from,to){if(!x.start)return[];const out=[],cnt=+x.count>0?+x.count:Infinity;for(let k=0;k<cnt&&k<3000;k++){const d=rOcc(x,k);if(d>to)break;if(d>from)out.push(d)}return out}
+function rNext(x){const t=today(),cnt=+x.count>0?+x.count:Infinity;for(let k=0;k<cnt&&k<3000;k++){const d=rOcc(x,k);if(d>=t)return{d,k,left:cnt===Infinity?null:cnt-k}}return null}
+function rMonthly(x){const f=RF[x.f]||RF.m;return(+x.a||0)*(f[1]?365/12/f[1]:1/f[2])}
 function yearDates(md,from,to){if(!md)return[];const[mo,dy]=md.split("-").map(Number),out=[];for(let y=from.getFullYear();y<=to.getFullYear();y++){const last=new Date(y,mo,0).getDate(),x=new Date(y,mo-1,Math.min(dy,last));if(x>from&&x<=to)out.push(x)}return out}
 function nextYearDate(md){const t=today(),d=yearDates(md,addD(t,-1),addD(t,366));return d[0]||null}
 function autoEvents(from,to,withStatements){const ev=[];let p=addD(from,(3-from.getDay()+7)%7||7);
  while(p<=to){const h=hrsFor(addD(p,-17)),pay=net(h).n;ev.push({d:p,n:"Pay",a:pay});if(S.save>0)ev.push({d:p,n:"To savings",a:-S.save});p=addD(p,7)}
  for(const b of S.bills)for(const d of monthDates(+b.d,from,to))ev.push({d,n:b.n,a:-(+b.a||0)});
- for(const x of S.subs||[])for(const d of yearDates(x.md,from,to))ev.push({d,n:x.n+" (yearly)",a:-(+x.a||0)});
+ for(const x of S.recur||[])for(const d of rDates(x,from,to))ev.push({d,n:x.n,a:-(+x.a||0)});
  if(withStatements&&PLAN)for(const p of PLAN.pays)if(p.d>from&&p.d<=to)ev.push({d:p.d,n:S.cards[p.ci].n+" payment",a:-p.amt});
  if(withStatements){const st={};for(const c of S.cards)if(+c.b>0)for(const d of monthDates(+c.sd,from,to))(st[+d]=st[+d]||[]).push(c.n);for(const t in st)ev.push({d:new Date(+t),n:(st[t].length>1?"Statements: ":"Statement: ")+st[t].join(", "),a:0})}
  return ev.sort((a,b)=>a.d-b.d||b.a-a.a)}
@@ -465,7 +485,7 @@ function render(){
  $("spends").innerHTML=S.spends.slice().reverse().map((s,ri)=>{const i=S.spends.length-1-ri;return `<li><span>${esc(s.t||s.p)}</span><span class="r">${gbp(s.a)}<button class="x" data-rs="${i}" aria-label="Remove">✕</button></span></li>`}).join("")||`<li><span class="status">Nothing spent this week yet.</span></li>`;
  $("cards").innerHTML=S.cards.map((x,i)=>`<div class="card"><div><b>${esc(x.n)}</b><div class="m">Minimum ${gbp(x.m)}${x.dd?" · due on the "+ord(+x.dd):""}${x.sd?" · statement on the "+ord(+x.sd):""}</div></div><div class="b ${x.b<=0?"cleared":""}">${x.b<=0?"Cleared":gbp(x.b)}</div>
   <div class="act"><input type="number" inputmode="decimal" step="0.01" placeholder="£" id="cp${i}" aria-label="Amount for ${esc(x.n)}"><button type="button" data-pay="${i}">Log payment</button><button type="button" class="ghost" data-set="${i}">Set balance</button><button type="button" class="ghost" data-edit="${i}">Edit</button><button type="button" class="x" data-rc="${i}" aria-label="Remove card">✕</button></div></div>`).join("");
- $("subs").innerHTML=(S.subs||[]).map((x,i)=>{const d=nextYearDate(x.md),days=d?Math.round((d-today())/864e5):null;return `<li><span>${esc(x.n)}<br><span class="status">${d?"Renews "+esc(d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}))+(days===0?" · today":" · in "+days+" day"+(days===1?"":"s")):""}</span></span><span class="r">${gbp(+x.a||0)}<button class="x" data-rsub="${i}" aria-label="Remove">✕</button></span></li>`}).join("")+((S.subs||[]).length?`<li><b>Total a year</b><span class="r"><b>${gbp(S.subs.reduce((t,x)=>t+(+x.a||0),0))}</b></span></li>`:`<li><span class="status">None yet. Add things like Amazon Prime or an annual app plan.</span></li>`);
+ renderRecur();
  {const sel=$("stCard"),cur=sel.value;sel.innerHTML=S.cards.map((c,i)=>`<option value="${i}">${esc(c.n)}</option>`).join("");if(cur!==""&&S.cards[+cur])sel.value=cur}
  $("bills").innerHTML=S.bills.map((b,i)=>`<li><span>${esc(b.n)}<br><span class="status">${b.d?"Comes out on the "+ord(+b.d):"Set the day it comes out"}</span></span><span class="r"><input type="number" inputmode="numeric" min="1" max="31" placeholder="Day" value="${b.d?esc(b.d):""}" data-bd="${i}" style="width:4.2em" aria-label="Day of month for ${esc(b.n)}">${gbp(b.a)}<button class="x" data-rb="${i}" aria-label="Remove">✕</button></span></li>`).join("")+`<li><b>Total</b><span class="r"><b>${gbp(S.bills.reduce((t,b)=>t+ +b.a,0))}</b></span></li>`;
  $("goalName").textContent=S.goal;$("goalSaved").textContent=gbp(S.saved);$("goalTarget").textContent="of "+gbp(S.target);
@@ -535,7 +555,7 @@ $("sApply").onclick=()=>{const n=id=>+$(id).value||0;S.rate=n("sRate");S.usual=n
 $("newWeek").onclick=()=>{S.spends=[];S.week=spendKey();save()};
 function load(o){if(o&&typeof o==="object"){S=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(JSON.stringify(o)));for(const k of["hours","paid"])if(!S[k]||typeof S[k]!=="object")S[k]={};delete S.pay;if(!Array.isArray(S.tx))S.tx=[];
  for(const b of S.bills)if(b.d==null)b.d=/sky/i.test(b.n)?15:0;
- for(const c of S.cards)if(c.sd==null)c.sd=/paypal/i.test(c.n)?4:25;if(!Array.isArray(S.subs))S.subs=[];if(!S.paidDue||typeof S.paidDue!=="object")S.paidDue={}}const svCh=applySavings();rollWeek();render();renderDays();if(svCh)doSave()}
+ for(const c of S.cards)if(c.sd==null)c.sd=/paypal/i.test(c.n)?4:25;if(!Array.isArray(S.recur))S.recur=[];if(Array.isArray(S.subs)&&S.subs.length){for(const x of S.subs){const t=today();let y=t.getFullYear();const[mo,dy]=String(x.md||"01-01").split("-").map(Number);let d=new Date(y,mo-1,dy);if(d<t)d=new Date(y+1,mo-1,dy);S.recur.push({id:uid(),n:x.n,a:+x.a,f:"y",start:key(d),count:null,type:"sub"})}S.subs=[]}if(!Array.isArray(S.subs))S.subs=[];if(!S.paidDue||typeof S.paidDue!=="object")S.paidDue={}}const svCh=applySavings();rollWeek();render();renderDays();if(svCh)doSave()}
 vk=key(sunOf(today()));
 let stored=null;try{stored=localStorage.getItem("money-plan")}catch(e){}
 try{load(stored?JSON.parse(stored):SEED)}catch(e){load(SEED)}
@@ -593,8 +613,6 @@ $("stSave").onclick=()=>{const i=+$("stCard").value,c=S.cards[i];if(!c)return;co
  if(v("stDue")){c.due=v("stDue");c.dd=unkey(c.due).getDate()}if(v("stDate")){c.stDate=v("stDate");c.sd=unkey(c.stDate).getDate()}
  $("stStatus").className="note stfound";$("stStatus").textContent="Saved to "+c.n+".";save()};
 document.addEventListener("click",e=>{const t=e.target.closest("button[data-edit]");if(!t)return;const i=+t.dataset.edit;$("stCard").value=String(i);fillStmt(i);$("stStatus").className="note";$("stStatus").textContent="Edit "+S.cards[i].n+" or choose its statement PDF.";$("stmt").open=true;$("stmt").scrollIntoView({behavior:"smooth",block:"start"})});
-$("subForm").addEventListener("submit",e=>{e.preventDefault();const a=+$("subAmt").value,d=$("subDate").value;if(!(a>0)||!d)return;S.subs=S.subs||[];S.subs.push({n:$("subName").value.trim()||"Subscription",a:r2(a),md:d.slice(5)});$("subName").value="";$("subAmt").value="";$("subDate").value="";save()});
-document.addEventListener("click",e=>{const t=e.target.closest("button[data-rsub]");if(!t)return;if(t.dataset.sure){S.subs.splice(+t.dataset.rsub,1);save()}else{t.dataset.sure="1";t.textContent="Remove?"}});
 
 /* assistant */
 const AIM="mp-ai-model",ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||"";if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return""}};
@@ -614,7 +632,7 @@ function aiContext(){const t=today(),nw=bankNow(),np=addD(t,(3-t.getDay()+7)%7||
   spare_until_next_payday:nw==null?null:r2(nw-out-buf-left),next_payday:key(np),pay:{hourly_rate:S.rate,usual_hours_per_week:S.usual,estimated_weekly_take_home:r2(net(S.usual).n),paid_weekly_on:"Wednesday, for the Sun-Sat week that ended 11 days earlier"},
   recent_work_weeks:Object.keys(S.hours).filter(k=>wkHours(k)>0).sort().slice(-6).map(k=>({week_starting:k,hours:wkHours(k),take_home:r2(net(wkHours(k)).n),paid_on:key(payFor(unkey(k)))})),
   weekly_budget:{food:S.food,fun:S.fun,savings:S.save},this_week_spent:{food:spentK("food"),fun:spentK("fun"),other:spentK("other"),items:S.spends.slice(-30).map(x=>({amount:x.a,pocket:x.p,note:x.t||""}))},
-  past_weeks_spending:(S.spendHist||[]).slice(-8),monthly_bills:S.bills.map(b=>({name:b.n,amount:+b.a,day_of_month:+b.d||null})),yearly_subscriptions:(S.subs||[]).map(x=>({name:x.n,amount:+x.a,renews:x.md})),
+  past_weeks_spending:(S.spendHist||[]).slice(-8),monthly_bills:S.bills.map(b=>({name:b.n,amount:+b.a,day_of_month:+b.d||null})),recurring_payments:(S.recur||[]).map(x=>{const n=rNext(x);return{name:x.n,type:RT[x.type]||"Other",amount:+x.a,frequency:(RF[x.f]||RF.m)[0],next_date:n?key(n.d):null,payments_left:n?n.left:0}}),
   credit_cards:S.cards.map(c=>({name:c.n,balance:+c.b,monthly_minimum:+c.m,due_day:+c.dd||null,statement_day:+c.sd||null})),
   card_plan:{card_free_by:(()=>{const d=(PLAN?.clear||[]).filter(Boolean).sort((a,b)=>b-a)[0];return d?key(d):null})(),next_payments:(PLAN?.pays||[]).slice(0,12).map(p=>({date:key(p.d),card:S.cards[p.ci].n,minimum:p.min,extra:p.extra}))},
   savings_goal:{name:S.goal,saved:S.saved,target:S.target},upcoming_6_weeks:up}}
@@ -681,8 +699,37 @@ $("aiMic").onclick=()=>{try{speechSynthesis.cancel();speechSynthesis.speak(new S
 setSpeak(speakOn);
 aiShow();
 
+/* recurring payments */
+function rFormHTML(x,isNew){const fo=Object.entries(RF).map(([k,v])=>`<option value="${k}"${x.f===k?" selected":""}>${v[0]}</option>`).join(""),to=Object.entries(RT).map(([k,v])=>`<option value="${k}"${x.type===k?" selected":""}>${v}</option>`).join("");
+ return `<form class="rform" id="rForm" autocomplete="off"><label class="wide">Name<input id="rfN" value="${esc(x.n||"")}" placeholder="e.g. Netflix or Klarna – trainers" required></label>
+ <label>Amount each time £<input id="rfA" type="number" inputmode="decimal" step="0.01" value="${x.a?esc(x.a):""}" required></label>
+ <label>How often<select id="rfF">${fo}</select></label>
+ <label>Next payment<input id="rfD" type="date" value="${esc(x.next||"")}" required></label>
+ <label>Payments left<input id="rfC" type="number" inputmode="numeric" min="1" step="1" value="${x.left?esc(x.left):""}" placeholder="Ongoing"></label>
+ <label class="wide">Type<select id="rfT">${to}</select></label>
+ <div class="acts"><button>${isNew?"Add":"Save"}</button><button type="button" class="ghost" id="rfX">Cancel</button>${isNew?"":`<button type="button" class="ghost" id="rfDel">Delete</button>`}</div></form>`}
+function renderRecur(){const L=(S.recur||[]).map((x,i)=>({x,i,n:rNext(x)})),act=L.filter(r=>r.n),t=today(),m30=addD(t,30);
+ const due30=act.reduce((s,r)=>s+rDates(r.x,addD(t,-1),m30).length*(+r.x.a||0),0),monthly=act.reduce((s,r)=>s+rMonthly(r.x),0),owed=act.filter(r=>r.n.left!=null&&r.x.type==="bnpl").reduce((s,r)=>s+r.n.left*(+r.x.a||0),0);
+ $("rSum").innerHTML=`<div><span>Next 30 days</span><b>${gbp(due30)}</b></div><div><span>About a month</span><b>${gbp(monthly)}</b></div><div><span>Pay later owed</span><b>${gbp(owed)}</b></div>`;
+ const row=r=>{const f=(RF[r.x.f]||RF.m)[0],n=r.n;if(rEdit===r.i)return `<div>${rFormHTML({...r.x,next:n?key(n.d):r.x.start,left:n?n.left:r.x.count},false)}</div>`;
+  const days=n?Math.round((n.d-t)/864e5):0,when=n?(days===0?"today":days===1?"tomorrow":fmtD(n.d)):"Finished";
+  return `<div class="ritem ${n?"":"done"}" data-ri="${r.i}" role="button" tabindex="0"><span><b>${esc(r.x.n)}</b><br><span class="m">${esc(f)} · ${n?"next "+esc(when):"all paid"}${n&&n.left!=null?" · "+n.left+" left":""}</span></span><b class="v">${gbp(+r.x.a||0)}</b></div>`};
+ const grp=(k,lab)=>{const g=L.filter(r=>(r.x.type||"other")===k).sort((a,b)=>(a.n?+a.n.d:9e15)-(b.n?+b.n.d:9e15));return g.length?`<div class="rgrp">${lab}</div>`+g.map(row).join(""):""};
+ $("rList").innerHTML=(L.length?grp("bnpl","Pay later")+grp("sub","Subscriptions")+grp("other","Other"):`<p class="status">Nothing yet. Add Klarna, Clearpay, PayPal Pay in 3, Affirm or any subscription below.</p>`);
+ if(rEdit==="new"&&!$("rForm"))$("rFormWrap").innerHTML=rFormHTML(rPending||{f:"m",type:"sub"},true);else if(rEdit!=="new")$("rFormWrap").innerHTML=""}
+function rSaveForm(){const n=$("rfN").value.trim(),a=+$("rfA").value,d=$("rfD").value,c=Math.round(+$("rfC").value||0);if(!n||!(a>0)||!d)return;
+ const item={n,a:r2(a),f:$("rfF").value,start:d,count:c>0?c:null,type:$("rfT").value};
+ S.recur=S.recur||[];if(rEdit==="new")S.recur.push({id:uid(),...item});else Object.assign(S.recur[rEdit],item);rEdit=null;rPending=null;$("rAdd").open=false;save()}
+document.addEventListener("submit",e=>{if(e.target.id!=="rForm")return;e.preventDefault();rSaveForm()});
+document.addEventListener("click",e=>{const t=e.target;
+ if(t.closest("#rfX")){rEdit=null;rPending=null;$("rAdd").open=false;renderRecur();return}
+ if(t.closest("#rfDel")){const b=t.closest("#rfDel");if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Tap again to delete";return}S.recur.splice(rEdit,1);rEdit=null;save();return}
+ const pre=t.closest("#rPresets button");if(pre){const[n,f,ty,c]=pre.dataset.pre.split("|");rEdit="new";rPending={n,f,type:ty,left:c?+c:null,next:key(addD(today(),f==="2w"?14:30))};$("rFormWrap").innerHTML=rFormHTML(rPending,true);$("rfN").focus();return}
+ const it=t.closest(".ritem");if(it){rEdit=+it.dataset.ri;renderRecur()}});
+$("rAdd").addEventListener("toggle",()=>{if($("rAdd").open&&rEdit!=="new"){rEdit="new";rPending={f:"m",type:"sub",next:key(today())};$("rFormWrap").innerHTML=rFormHTML(rPending,true)}if(!$("rAdd").open&&rEdit==="new"){rEdit=null;$("rFormWrap").innerHTML=""}});
+
 /* tabs */
-const TABS={home:"Weekly money plan",cards:"Cards",work:"Work",spend:"Spending",ask:"Ask",more:"More"};
+const TABS={home:"Weekly money plan",cards:"Cards",bills:"Bills",work:"Work",spend:"Spending",ask:"Ask",more:"More"};
 function go(t,push){if(!TABS[t])t="home";document.body.dataset.view=t;$("pageTitle").textContent=TABS[t];
  document.querySelectorAll(".tabbar button").forEach(b=>b.setAttribute("aria-current",b.dataset.go===t?"page":"false"));
  try{localStorage.setItem("mp-tab",t)}catch(e){}if(push!==false&&location.hash!=="#"+t)history.replaceState(null,"","#"+t);window.scrollTo(0,0)}
@@ -691,7 +738,7 @@ window.addEventListener("hashchange",()=>go(location.hash.slice(1),false));
 {let t=location.hash.slice(1);if(!TABS[t]){try{t=localStorage.getItem("mp-tab")}catch(e){}}go(TABS[t]?t:"home",false)}
 
 /* updates: check GitHub on launch and whenever the app comes back to the front, and switch to a new version straight away */
-const APP_VERSION="1.27";
+const APP_VERSION="1.28";
 function checkUpdate(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===APP_VERSION)return;let k=null;try{k=sessionStorage.getItem("mp-reloaded")}catch(e){}if(k===j.v)return;try{sessionStorage.setItem("mp-reloaded",j.v)}catch(e){}location.replace(location.pathname+"?v="+encodeURIComponent(j.v))}).catch(()=>{})}
 if(location.protocol==="https:"){
  checkUpdate();
