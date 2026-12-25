@@ -87,6 +87,8 @@ button:hover{opacity:.88}button:focus-visible,input:focus-visible{outline:2px so
 .msg.sys{align-self:center;background:none;color:var(--ok);font-size:13px;padding:2px}
 .msg.err{align-self:flex-start;color:var(--acc);background:none;padding:2px}
 .msg.wait{color:var(--mute)}
+.msg.retry{align-self:flex-start;background:none;padding:2px;color:var(--mute)}
+.msg.retry button{margin-top:6px;min-height:38px;font-size:14px}
 .askbar{display:flex;gap:8px;position:sticky;bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--card);padding:8px 0}
 .askbar input{flex:1 1 auto;min-width:0}
 .iconbtn{flex:none;width:44px;padding:0;justify-content:center;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
@@ -183,7 +185,7 @@ input[type=number]{-moz-appearance:textfield}
 
 <div class="band"><div class="wrap">
   <div class="top">
-    <div><h1 id="pageTitle">Weekly money plan</h1><div class="status"><span id="status">Loading your plan…</span> · v1.29</div></div>
+    <div><h1 id="pageTitle">Weekly money plan</h1><div class="status"><span id="status">Loading your plan…</span> · v1.30</div></div>
     <div class="pay"><span>Next payday</span><b id="nextPay">Wed</b><span id="payAmt"></span></div>
   </div>
 
@@ -355,13 +357,14 @@ input[type=number]{-moz-appearance:textfield}
         <button type="button" class="chip" data-fill="Spent £">Log a spend</button>
       </div>
       <div id="aiLog" class="log" aria-live="polite"></div>
+      <div class="row" style="justify-content:flex-end;margin:-4px 0 4px"><button type="button" class="x" id="aiClear">Clear chat</button></div>
       <div id="micHint" class="note" hidden></div>
       <form id="aiForm" class="askbar" autocomplete="off"><button type="button" id="aiSpk" class="iconbtn" aria-label="Read answers aloud" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button><input id="aiIn" placeholder="Ask, or tap the mic and talk" aria-label="Message"><button type="button" id="aiMic" class="iconbtn mic" aria-label="Talk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><button id="aiSend" class="iconbtn send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>
       <div class="note">Answers use the figures in this app, so keep your balance up to date. Not financial advice.</div>
     </div>
   </section>
 
-  <details class="ver" data-tab="more"><summary>Version 1.29</summary><ul><li><b>1.29</b><span>Fix: the assistant now gives real answers instead of “Done”</span></li><li><b>1.28</b><span>New Bills tab: subscriptions and pay-later instalments (Klarna, Clearpay, PayPal Pay in 3, Affirm) at any frequency, with monthly bills</span></li><li><b>1.27</b><span>Talk to the assistant: tap the mic to speak, and it can read its answers out loud</span></li><li><b>1.26</b><span>Mark any card payment as paid, or all of them at once</span></li><li><b>1.25</b><span>Assistant can use Google Gemini's free tier (default) or your Claude API key</span></li><li><b>1.24</b><span>Ask tab: AI assistant that knows your numbers, answers “can I afford it?”, does a weekly check-in and logs spending you type</span></li><li><b>1.23</b><span>Tabs: a navigation bar for Home, Cards, Work, Spending and More; “spare until payday” on Home; spending history by week</span></li><li><b>1.22</b><span>Card plan follows your real balance and pay dates, and never lets your account go below your safety buffer</span></li><li><b>1.21</b><span>Card payments are monthly, on each card's due date; better statement reading, including scans and screenshots</span></li><li><b>1.20</b><span>Update cards from a statement PDF (minimum, due date, balance); yearly subscriptions</span></li><li><b>1.19</b><span>Fix: updates skip the old saved copy of the page</span></li><li><b>1.18</b><span>Updates arrive on their own when you open the app; works offline</span></li><li><b>1.17</b><span>One Update button: the balance reminder now shows in the bank balance box; double-tap zoom turned off</span></li><li><b>1.16</b><span>Icon: a £ coin above each bar, stepping up in strength</span></li><li><b>1.15</b><span>New Home Screen icon</span></li><li><b>1.14</b><span>Version number and change history</span></li><li><b>1.13</b><span>Layout adapts to phones, tablets and computers</span></li><li><b>1.12</b><span>Moved to GitHub with live updates; balance check reminder</span></li><li><b>1.11</b><span>Weekly savings come out of the balance on payday</span></li><li><b>1.10</b><span>Balance updates with paydays, bills and spending; bill days and statement dates</span></li><li><b>1.9</b><span>Bank balance section; number keypad on all amount fields</span></li><li><b>1.8</b><span>Standalone Home Screen app with backup export and import</span></li><li><b>1.7</b><span>Card-free date worked out payday by payday</span></li><li><b>1.6</b><span>Fix: hours and pay now update as you type</span></li><li><b>1.5</b><span>Pay dates: each work week is paid 11 days after it ends</span></li><li><b>1.4</b><span>Hours worked, work week history and “Pay these on Wednesday”</span></li><li><b>1.3</b><span>Argos Card added; add your own cards</span></li><li><b>1.2</b><span>Pay set from £14.24 an hour</span></li><li><b>1.1</b><span>First version: pockets, cards, bills and savings goal</span></li></ul></details>
+  <details class="ver" data-tab="more"><summary>Version 1.30</summary><ul><li><b>1.30</b><span>Assistant keeps your chat when you close the app, answers appear as they're written, and replies are quicker</span></li><li><b>1.29</b><span>Fix: the assistant now gives real answers instead of “Done”</span></li><li><b>1.28</b><span>New Bills tab: subscriptions and pay-later instalments (Klarna, Clearpay, PayPal Pay in 3, Affirm) at any frequency, with monthly bills</span></li><li><b>1.27</b><span>Talk to the assistant: tap the mic to speak, and it can read its answers out loud</span></li><li><b>1.26</b><span>Mark any card payment as paid, or all of them at once</span></li><li><b>1.25</b><span>Assistant can use Google Gemini's free tier (default) or your Claude API key</span></li><li><b>1.24</b><span>Ask tab: AI assistant that knows your numbers, answers “can I afford it?”, does a weekly check-in and logs spending you type</span></li><li><b>1.23</b><span>Tabs: a navigation bar for Home, Cards, Work, Spending and More; “spare until payday” on Home; spending history by week</span></li><li><b>1.22</b><span>Card plan follows your real balance and pay dates, and never lets your account go below your safety buffer</span></li><li><b>1.21</b><span>Card payments are monthly, on each card's due date; better statement reading, including scans and screenshots</span></li><li><b>1.20</b><span>Update cards from a statement PDF (minimum, due date, balance); yearly subscriptions</span></li><li><b>1.19</b><span>Fix: updates skip the old saved copy of the page</span></li><li><b>1.18</b><span>Updates arrive on their own when you open the app; works offline</span></li><li><b>1.17</b><span>One Update button: the balance reminder now shows in the bank balance box; double-tap zoom turned off</span></li><li><b>1.16</b><span>Icon: a £ coin above each bar, stepping up in strength</span></li><li><b>1.15</b><span>New Home Screen icon</span></li><li><b>1.14</b><span>Version number and change history</span></li><li><b>1.13</b><span>Layout adapts to phones, tablets and computers</span></li><li><b>1.12</b><span>Moved to GitHub with live updates; balance check reminder</span></li><li><b>1.11</b><span>Weekly savings come out of the balance on payday</span></li><li><b>1.10</b><span>Balance updates with paydays, bills and spending; bill days and statement dates</span></li><li><b>1.9</b><span>Bank balance section; number keypad on all amount fields</span></li><li><b>1.8</b><span>Standalone Home Screen app with backup export and import</span></li><li><b>1.7</b><span>Card-free date worked out payday by payday</span></li><li><b>1.6</b><span>Fix: hours and pay now update as you type</span></li><li><b>1.5</b><span>Pay dates: each work week is paid 11 days after it ends</span></li><li><b>1.4</b><span>Hours worked, work week history and “Pay these on Wednesday”</span></li><li><b>1.3</b><span>Argos Card added; add your own cards</span></li><li><b>1.2</b><span>Pay set from £14.24 an hour</span></li><li><b>1.1</b><span>First version: pockets, cards, bills and savings goal</span></li></ul></details>
 </div></div>
 <nav class="tabbar" aria-label="Sections"><button type="button" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span><i class="dot" id="homeDot" hidden></i></button><button type="button" data-go="cards" aria-label="Cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg><span>Cards</span></button><button type="button" data-go="bills" aria-label="Bills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4z"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg><span>Bills</span></button><button type="button" data-go="work" aria-label="Work"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Work</span></button><button type="button" data-go="spend" aria-label="Spending"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Spend</span></button><button type="button" data-go="ask" aria-label="Ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg><span>Ask</span></button><button type="button" data-go="more" aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg><span>More</span></button></nav>
 
@@ -621,9 +624,17 @@ const keyName=p=>p==="claude"?"mp-ai-key":"mp-ai-key-gemini";
 const aiKey=()=>ls(keyName(aiProv));
 function setProv(p){aiProv=p;ls("mp-ai-provider",p);document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-checked",b.dataset.prov===p?"true":"false"));$("setupGemini").hidden=p!=="gemini";$("setupClaude").hidden=p!=="claude";$("aiKeyIn").placeholder=p==="claude"?"sk-ant-…":"AIza…"}
 const aiModel=()=>{try{return localStorage.getItem(AIM)||"claude-haiku-5-5"}catch(e){return"claude-haiku-5-5"}};
-let aiMsgs=[],aiBusy=false;
+let aiMsgs=[],gMsgs=[],aiBusy=false,noEffort=false;
 function aiShow(){setProv(aiProv);const k=!!aiKey();$("aiSetup").hidden=k;$("aiChat").hidden=!k;$("aiForget").hidden=!k;$("sModel").value=aiModel();if(k&&!$("aiLog").children.length)aiAdd("ai",(aiProv==="gemini"?"Using Gemini. ":"Using Claude. ")+"Hi. I can see your balance, pay, bills, cards and spending. Ask me anything, or tell me what you spent and I'll log it.")}
-function aiAdd(cls,text){const d=document.createElement("div");d.className="msg "+cls;d.textContent=text;$("aiLog").appendChild(d);d.scrollIntoView({block:"nearest",behavior:"smooth"});return d}
+function aiAdd(cls,text){const d=document.createElement("div");d.className="msg "+cls;d.textContent=text;$("aiLog").appendChild(d);d.scrollIntoView({block:"nearest",behavior:"smooth"});if(!/wait|retry/.test(cls))aiSave();return d}
+function aiSave(){try{const log=[...$("aiLog").children].filter(d=>!/wait|retry/.test(d.className)).slice(-80).map(d=>[d.className.replace("msg ",""),d.textContent]);localStorage.setItem("mp-ai-chat",JSON.stringify({log,claude:aiMsgs,gem:gMsgs}))}catch(e){}}
+function aiRestore(){let o=null;try{o=JSON.parse(localStorage.getItem("mp-ai-chat")||"null")}catch(e){}if(!o)return;
+ aiMsgs=Array.isArray(o.claude)?o.claude:[];gMsgs=Array.isArray(o.gem)?o.gem:[];
+ for(const[c,t]of o.log||[]){const d=document.createElement("div");d.className="msg "+c;d.textContent=t;$("aiLog").appendChild(d)}
+ let q=null;const lc=aiMsgs[aiMsgs.length-1],lg=gMsgs[gMsgs.length-1];
+ if(lc&&lc.role==="user"&&typeof lc.content==="string"){q=lc.content;aiMsgs.pop()}
+ if(lg&&lg.role==="user"&&lg.parts?.[0]?.text){q=q||lg.parts[0].text;gMsgs.pop()}
+ if(q){const d=document.createElement("div");d.className="msg retry";d.textContent="The app closed before an answer came back.";const b=document.createElement("button");b.type="button";b.className="ghost";b.textContent="Ask again";b.onclick=()=>{d.remove();const last=[...$("aiLog").querySelectorAll(".msg.me")].pop();if(last&&last.textContent===q)last.remove();aiSend(q)};d.appendChild(document.createElement("br"));d.appendChild(b);$("aiLog").appendChild(d)}}
 function aiContext(){const t=today(),nw=bankNow(),np=addD(t,(3-t.getDay()+7)%7||7),buf=Math.max(0,+(S.buffer??50)||0);
  const spentK=k=>r2(S.spends.filter(x=>x.p===k).reduce((a,x)=>a+ +x.a,0));
  let run=nw??0;const up=autoEvents(t,addD(t,42),true).map(e=>{run+=e.a;return{date:key(e.d),what:e.n,amount:r2(e.a),balance_after:nw==null?null:r2(run)}});
@@ -650,32 +661,43 @@ let gModel=null;
 async function gemPickModel(){if(gModel)return gModel;try{const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",{headers:{"x-goog-api-key":aiKey()}});const j=await r.json();
   const ok=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent")).map(m=>m.name.replace(/^models\//,"")).filter(n=>/^gemini-[\d.]+-flash$/.test(n));
   ok.sort((a,b)=>parseFloat(b.split("-")[1])-parseFloat(a.split("-")[1]));gModel=ok[0]||"gemini-flash-latest"}catch(e){gModel="gemini-flash-latest"}return gModel}
-let gMsgs=[];
 async function gemCall(){const m=await gemPickModel(),r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":aiKey()},
   body:JSON.stringify({systemInstruction:{parts:[{text:AI_SYS+"\n\nThe user's current figures:\n"+JSON.stringify(aiContext())}]},contents:gMsgs,
    tools:[{functionDeclarations:AI_TOOLS.map(t=>({name:t.name,description:t.description,parameters:t.input_schema}))}],generationConfig:{maxOutputTokens:8192}})});
  const j=await r.json().catch(()=>null);if(!r.ok){const e=new Error(j?.error?.message||("HTTP "+r.status));e.status=r.status;if(r.status===404)gModel=null;throw e}return j}
-async function aiCall(){const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":aiKey(),"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
-  body:JSON.stringify({model:aiModel(),max_tokens:8000,system:AI_SYS+"\n\nThe user's current figures:\n"+JSON.stringify(aiContext()),tools:AI_TOOLS,messages:aiMsgs})});
- const j=await r.json().catch(()=>null);if(!r.ok){const m=j?.error?.message||("HTTP "+r.status);const e=new Error(m);e.status=r.status;throw e}return j}
+async function aiCall(onText){const body={model:aiModel(),max_tokens:8000,stream:true,system:AI_SYS+"\n\nThe user's current figures:\n"+JSON.stringify(aiContext()),tools:AI_TOOLS,messages:aiMsgs};if(!noEffort)body.output_config={effort:"low"};
+ const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":aiKey(),"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify(body)});
+ if(!r.ok){const j=await r.json().catch(()=>null),m=j?.error?.message||("HTTP "+r.status);if(r.status===400&&!noEffort&&/effort|output_config/i.test(m)){noEffort=true;return aiCall(onText)}const e=new Error(m);e.status=r.status;throw e}
+ if(!r.body||!/event-stream/.test(r.headers.get("content-type")||""))return r.json();
+ const rd=r.body.getReader(),dec=new TextDecoder(),content=[];let buf="",stop=null,txt="";
+ for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
+  while((i=buf.indexOf("\n\n"))>=0){const chunk=buf.slice(0,i);buf=buf.slice(i+2);const line=chunk.split("\n").find(l=>l.startsWith("data:"));if(!line)continue;let ev;try{ev=JSON.parse(line.slice(5))}catch(e){continue}
+   if(ev.type==="content_block_start"){const b=JSON.parse(JSON.stringify(ev.content_block));if(b.type==="tool_use")b._j="";content[ev.index]=b}
+   else if(ev.type==="content_block_delta"){const b=content[ev.index],d=ev.delta||{};if(!b)continue;
+    if(d.type==="text_delta"){b.text=(b.text||"")+d.text;txt+=d.text;onText&&onText(txt)}else if(d.type==="input_json_delta")b._j+=d.partial_json;else if(d.type==="thinking_delta")b.thinking=(b.thinking||"")+d.thinking;else if(d.type==="signature_delta")b.signature=(b.signature||"")+d.signature}
+   else if(ev.type==="content_block_stop"){const b=content[ev.index];if(b&&b.type==="tool_use"){try{b.input=b._j?JSON.parse(b._j):{}}catch(e){b.input={}}delete b._j}}
+   else if(ev.type==="message_delta"){if(ev.delta?.stop_reason)stop=ev.delta.stop_reason}
+   else if(ev.type==="error")throw new Error(ev.error?.message||"Stream error")}}
+ return{content:content.filter(Boolean),stop_reason:stop}}
 async function aiSend(text){if(aiBusy||!text.trim())return;aiBusy=true;$("aiSend").disabled=true;aiAdd("me",text);const w=aiAdd("ai wait","Thinking…"),gem=aiProv==="gemini";
- if(gem)gMsgs.push({role:"user",parts:[{text}]});else aiMsgs.push({role:"user",content:text});
+ if(gem)gMsgs.push({role:"user",parts:[{text}]});else aiMsgs.push({role:"user",content:text});aiSave();
  try{for(let n=0;n<4;n++){
    if(gem){const j=await gemCall(),c=j.candidates?.[0]?.content;if(!c){w.remove();aiAdd("err",j.promptFeedback?.blockReason?"Gemini declined to answer that one.":"No answer came back. Try again.");gMsgs.pop();break}
     gMsgs.push({role:"model",parts:c.parts||[]});const calls=(c.parts||[]).filter(p=>p.functionCall);
     if(calls.length){gMsgs.push({role:"user",parts:calls.map(p=>({functionResponse:{name:p.functionCall.name,response:{result:aiTool(p.functionCall.name,p.functionCall.args||{})}}}))});continue}
     const txt=(c.parts||[]).filter(p=>p.text&&!p.thought).map(p=>p.text).join("\n").trim();w.remove();if(txt)aiReply(txt);else{gMsgs.pop();gMsgs.pop();aiAdd("err","No answer came back. Try again.")}break}
-   const j=await aiCall();aiMsgs.push({role:"assistant",content:j.content});const uses=j.content.filter(c=>c.type==="tool_use");
+   const j=await aiCall(t=>{w.className="msg ai";w.textContent=t;w.scrollIntoView({block:"nearest"})});aiMsgs.push({role:"assistant",content:j.content});const uses=j.content.filter(c=>c.type==="tool_use");
    if(j.stop_reason==="tool_use"&&uses.length){aiMsgs.push({role:"user",content:uses.map(u=>({type:"tool_result",tool_use_id:u.id,content:aiTool(u.name,u.input||{})}))});continue}
    const txt=j.content.filter(c=>c.type==="text").map(c=>c.text).join("\n").trim();w.remove();if(txt)aiReply(txt);else{aiMsgs.pop();aiMsgs.pop();aiAdd("err",j.stop_reason==="max_tokens"?"That one ran out of room before answering. Try asking it more simply.":"No answer came back. Try again.")}break}
   if(aiMsgs.length>30)aiMsgs=aiMsgs.slice(-20).filter((m,i)=>!(i===0&&(m.role!=="user"||typeof m.content!=="string")));
   if(gMsgs.length>30)gMsgs=gMsgs.slice(-20).filter((m,i)=>!(i===0&&(m.role!=="user"||!m.parts?.[0]?.text)))}
  catch(e){w.remove();if(gem)gMsgs.pop();else aiMsgs.pop();const m=e.message||"";
   aiAdd("err",e.status===401||e.status===403||/api key/i.test(m)?"That API key didn't work. Tap More, then Change AI or remove key, and paste it again.":e.status===429?(gem?"You've hit Gemini's free limit for now. Try again later.":"Too many requests just now. Try again in a minute."):/credit|billing|balance/i.test(m)?"Your API account is out of credit.":"Couldn't reach the AI: "+m)}
- aiBusy=false;$("aiSend").disabled=false}
+ aiSave();aiBusy=false;$("aiSend").disabled=false}
 $("aiKeyForm").addEventListener("submit",e=>{e.preventDefault();const k=$("aiKeyIn").value.trim();if(!k)return;if(/^sk-ant-/.test(k))setProv("claude");else if(/^AIza/.test(k))setProv("gemini");ls(keyName(aiProv),k);gModel=null;$("aiKeyIn").value="";aiShow()});
 document.querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("button[data-prov]");if(b)setProv(b.dataset.prov)});
-$("aiForget").onclick=()=>{ls(keyName(aiProv),null);aiMsgs=[];gMsgs=[];gModel=null;$("aiLog").innerHTML="";aiShow();go("ask")};
+$("aiForget").onclick=()=>{ls(keyName(aiProv),null);aiMsgs=[];gMsgs=[];gModel=null;$("aiLog").innerHTML="";ls("mp-ai-chat",null);aiShow();go("ask")};
+$("aiClear").onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Tap again to clear";setTimeout(()=>{delete b.dataset.sure;b.textContent="Clear chat"},3000);return}delete b.dataset.sure;b.textContent="Clear chat";aiMsgs=[];gMsgs=[];$("aiLog").innerHTML="";ls("mp-ai-chat",null);aiShow()};
 $("sModel").addEventListener("change",e=>{try{localStorage.setItem(AIM,e.target.value)}catch(err){}});
 $("aiForm").addEventListener("submit",e=>{e.preventDefault();const v=$("aiIn").value;$("aiIn").value="";aiSend(v)});
 $("aiChips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.fill){$("aiIn").value=b.dataset.fill;$("aiIn").focus()}else aiSend(b.dataset.q)});
@@ -697,7 +719,7 @@ $("aiMic").onclick=()=>{try{speechSynthesis.cancel();speechSynthesis.speak(new S
  rec.onend=()=>{stopMic();const t=(fin||$("aiIn").value).trim();if(t){$("aiIn").value="";aiSend(t)}};
  try{rec.start();listening=true;$("aiMic").classList.add("on");$("aiMic").setAttribute("aria-label","Stop listening")}catch(e){stopMic();micHint("Couldn't start the microphone. Use the microphone key on your keyboard instead.")}};
 setSpeak(speakOn);
-aiShow();
+aiRestore();aiShow();
 
 /* recurring payments */
 function rFormHTML(x,isNew){const fo=Object.entries(RF).map(([k,v])=>`<option value="${k}"${x.f===k?" selected":""}>${v[0]}</option>`).join(""),to=Object.entries(RT).map(([k,v])=>`<option value="${k}"${x.type===k?" selected":""}>${v}</option>`).join("");
@@ -732,13 +754,13 @@ $("rAdd").addEventListener("toggle",()=>{if($("rAdd").open&&rEdit!=="new"){rEdit
 const TABS={home:"Weekly money plan",cards:"Cards",bills:"Bills",work:"Work",spend:"Spending",ask:"Ask",more:"More"};
 function go(t,push){if(!TABS[t])t="home";document.body.dataset.view=t;$("pageTitle").textContent=TABS[t];
  document.querySelectorAll(".tabbar button").forEach(b=>b.setAttribute("aria-current",b.dataset.go===t?"page":"false"));
- try{localStorage.setItem("mp-tab",t)}catch(e){}if(push!==false&&location.hash!=="#"+t)history.replaceState(null,"","#"+t);window.scrollTo(0,0)}
+ try{localStorage.setItem("mp-tab",t)}catch(e){}if(t==="ask")setTimeout(()=>{const l=$("aiLog").lastElementChild;if(l)l.scrollIntoView({block:"end"})},50);if(push!==false&&location.hash!=="#"+t)history.replaceState(null,"","#"+t);window.scrollTo(0,0)}
 document.querySelector(".tabbar").addEventListener("click",e=>{const b=e.target.closest("button[data-go]");if(b)go(b.dataset.go)});
 window.addEventListener("hashchange",()=>go(location.hash.slice(1),false));
 {let t=location.hash.slice(1);if(!TABS[t]){try{t=localStorage.getItem("mp-tab")}catch(e){}}go(TABS[t]?t:"home",false)}
 
 /* updates: check GitHub on launch and whenever the app comes back to the front, and switch to a new version straight away */
-const APP_VERSION="1.29";
+const APP_VERSION="1.30";
 function checkUpdate(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===APP_VERSION)return;let k=null;try{k=sessionStorage.getItem("mp-reloaded")}catch(e){}if(k===j.v)return;try{sessionStorage.setItem("mp-reloaded",j.v)}catch(e){}location.replace(location.pathname+"?v="+encodeURIComponent(j.v))}).catch(()=>{})}
 if(location.protocol==="https:"){
  checkUpdate();
