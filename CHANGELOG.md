@@ -1,5 +1,6 @@
 # Changelog
 
+- **1.31** Fix: the mic no longer freezes the app on iPhone; it uses your keyboard's dictation and sends when you stop talking
 - **1.30** Assistant keeps your chat when you close the app, answers appear as they're written, and replies are quicker
 - **1.29** Fix: the assistant now gives real answers instead of “Done”
 - **1.28** New Bills tab: subscriptions and pay-later instalments (Klarna, Clearpay, PayPal Pay in 3, Affirm) at any frequency, with monthly bills
