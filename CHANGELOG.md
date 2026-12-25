@@ -1,5 +1,6 @@
 # Changelog
 
+- **1.29** Fix: the assistant now gives real answers instead of “Done”
 - **1.28** New Bills tab: subscriptions and pay-later instalments (Klarna, Clearpay, PayPal Pay in 3, Affirm) at any frequency, with monthly bills
 - **1.27** Talk to the assistant: tap the mic to speak, and it can read its answers out loud
 - **1.26** Mark any card payment as paid, or all of them at once
