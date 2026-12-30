@@ -1,5 +1,6 @@
 # Changelog
 
+- **1.36** Assistant button now floats in the bottom right corner of every screen, instead of sitting under More
 - **1.35** More life: bouncy tab icons with a sliding highlight, smooth screen changes, press effects, numbers that count up and little confirmation pop-ups
 - **1.34** Fix: background now fills the whole screen on iPhone, with no dark bars at the top or bottom
 - **1.33** New layout: a day-by-day Today timeline, four tabs (Today, Payoff, Shifts, More), new icons and a + button for quick actions

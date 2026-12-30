@@ -14,4 +14,4 @@ Bump the version in three places so phones pick it up: `APP_VERSION` and the ver
 
 ## Assistant (optional)
 
-The Ask tab uses your own API key for Google Gemini (free tier) or Claude, entered in the app. The key is stored only in your browser, is never included in backups, and requests go straight from your device to the AI provider.
+The assistant (the round chat button in the bottom right corner) uses your own API key for Google Gemini (free tier) or Claude, entered in the app. The key is stored only in your browser, is never included in backups, and requests go straight from your device to the AI provider.
