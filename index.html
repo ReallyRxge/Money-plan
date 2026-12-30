@@ -348,11 +348,49 @@ body{background:transparent!important;min-height:100vh;min-height:100dvh}
 body::before{content:"";position:fixed;inset:-1px;z-index:-1;pointer-events:none;background:var(--bg)}
 @media(prefers-color-scheme:dark){body::before{background:radial-gradient(120vw 60vh at 10% -10%,rgba(255,91,58,.15),transparent 60%),radial-gradient(100vw 60vh at 100% 0%,rgba(139,108,255,.17),transparent 60%),var(--bg)}}
 .band{padding-top:calc(env(safe-area-inset-top,0px) + 14px)!important}
+
+/* v1.35 motion */
+.tabbar{isolation:isolate}
+.tabbar button{z-index:1}
+.tabbar .ind{position:absolute;left:0;top:6px;height:52px;width:60px;border-radius:15px;background:color-mix(in srgb,#ff3d8b 15%,transparent);z-index:0;pointer-events:none}
+.tabbar.hasind button[aria-current=page]::before{display:none}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:11px 18px 11px 14px;border-radius:999px;font-weight:600;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.3);z-index:20;pointer-events:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.toast i{width:22px;height:22px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:no-preference){
+ .tabbar .ind{transition:transform .42s cubic-bezier(.34,1.35,.64,1),width .3s}
+ .tabbar svg{transition:transform .3s}
+ .tabbar button.pop svg{animation:pop .5s cubic-bezier(.34,1.56,.64,1)}
+ @keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.3) translateY(-4px) rotate(-8deg)}70%{transform:scale(.95)}100%{transform:scale(1)}}
+ .tabbar button:active svg{transform:scale(.85)}
+ button,.menu button,.tl-ev,.ritem,.pill,.chip,.seg2 button{transition:transform .2s cubic-bezier(.2,.8,.2,1),background-color .2s,box-shadow .2s,color .2s}
+ button:active,.chip:active{transform:scale(.95)}
+ .menu button:active,.tl-ev:active,.ritem:active,.pill:active{transform:scale(.97)}
+ .plus{transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+ .sheet:not([hidden]){animation:sheet .32s cubic-bezier(.2,.8,.2,1)}
+ .sheet:not([hidden]) button{animation:rowin .4s cubic-bezier(.2,.8,.2,1) both}
+ .sheet button:nth-child(2){animation-delay:.04s}.sheet button:nth-child(3){animation-delay:.08s}.sheet button:nth-child(4){animation-delay:.12s}
+ @keyframes sheet{from{opacity:0;transform:translateY(-8px) scale(.97)}}
+ @keyframes rowin{from{opacity:0;transform:translateX(-12px)}}
+ body.switch .wrap>[data-tab]:not([hidden]),body.switch .grid>[data-tab]{animation:viewin .38s cubic-bezier(.2,.8,.2,1) both}
+ body.switch .grid>[data-tab]:nth-child(2){animation-delay:.05s}body.switch .grid>[data-tab]:nth-child(3){animation-delay:.1s}
+ body.switch .tl-ev,body.switch .menu button{animation:viewin .4s cubic-bezier(.2,.8,.2,1) both}
+ body.switch .menu button:nth-child(2),body.switch .tl-ev:nth-of-type(2){animation-delay:.04s}
+ body.switch .menu button:nth-child(3),body.switch .tl-ev:nth-of-type(3){animation-delay:.08s}
+ body.switch .menu button:nth-child(4){animation-delay:.12s}
+ @keyframes viewin{from{opacity:0;transform:translateY(12px)}}
+ .trk i,.pocket .bar i,.goal .fill i,.bar i{transition:width .8s cubic-bezier(.2,.8,.2,1)}
+ .toast{transition:opacity .25s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+ .pill.bump{animation:bump .5s cubic-bezier(.34,1.56,.64,1)}
+ @keyframes bump{40%{transform:scale(1.03)}}
+ .seg2 button[aria-pressed=true]{animation:segin .3s cubic-bezier(.34,1.56,.64,1)}
+ @keyframes segin{from{transform:scale(.92)}}
+}
 </style></head><body>
 
 <div class="band"><div class="wrap">
   <div class="top">
-    <div class="tt"><button type="button" class="back" id="backBtn" hidden aria-label="Back to More">‹ More</button><h1 id="pageTitle">Today</h1><div class="status"><span id="status">Loading your plan…</span> · v1.34</div></div>
+    <div class="tt"><button type="button" class="back" id="backBtn" hidden aria-label="Back to More">‹ More</button><h1 id="pageTitle">Today</h1><div class="status"><span id="status">Loading your plan…</span> · v1.35</div></div>
     <div class="pay" data-tab="work"><span>Next payday</span><b id="nextPay">Wed</b><span id="payAmt"></span></div>
   </div>
 
@@ -549,10 +587,10 @@ body::before{content:"";position:fixed;inset:-1px;z-index:-1;pointer-events:none
     </div>
   </section>
 
-  <details class="ver" data-tab="settings"><summary>Version 1.34</summary><ul><li><b>1.34</b><span>Fix: background now fills the whole screen on iPhone, with no dark bars at the top or bottom</span></li><li><b>1.33</b><span>New layout: a day-by-day Today timeline, four tabs (Today, Payoff, Shifts, More), new icons and a + button for quick actions</span></li><li><b>1.32</b><span>New look: brighter colours, a bank-card style balance, colour-coded tabs, and simpler card rows</span></li><li><b>1.31</b><span>Fix: the mic no longer freezes the app on iPhone; it uses your keyboard's dictation and sends when you stop talking</span></li><li><b>1.30</b><span>Assistant keeps your chat when you close the app, answers appear as they're written, and replies are quicker</span></li><li><b>1.29</b><span>Fix: the assistant now gives real answers instead of “Done”</span></li><li><b>1.28</b><span>New Bills tab: subscriptions and pay-later instalments (Klarna, Clearpay, PayPal Pay in 3, Affirm) at any frequency, with monthly bills</span></li><li><b>1.27</b><span>Talk to the assistant: tap the mic to speak, and it can read its answers out loud</span></li><li><b>1.26</b><span>Mark any card payment as paid, or all of them at once</span></li><li><b>1.25</b><span>Assistant can use Google Gemini's free tier (default) or your Claude API key</span></li><li><b>1.24</b><span>Ask tab: AI assistant that knows your numbers, answers “can I afford it?”, does a weekly check-in and logs spending you type</span></li><li><b>1.23</b><span>Tabs: a navigation bar for Home, Cards, Work, Spending and More; “spare until payday” on Home; spending history by week</span></li><li><b>1.22</b><span>Card plan follows your real balance and pay dates, and never lets your account go below your safety buffer</span></li><li><b>1.21</b><span>Card payments are monthly, on each card's due date; better statement reading, including scans and screenshots</span></li><li><b>1.20</b><span>Update cards from a statement PDF (minimum, due date, balance); yearly subscriptions</span></li><li><b>1.19</b><span>Fix: updates skip the old saved copy of the page</span></li><li><b>1.18</b><span>Updates arrive on their own when you open the app; works offline</span></li><li><b>1.17</b><span>One Update button: the balance reminder now shows in the bank balance box; double-tap zoom turned off</span></li><li><b>1.16</b><span>Icon: a £ coin above each bar, stepping up in strength</span></li><li><b>1.15</b><span>New Home Screen icon</span></li><li><b>1.14</b><span>Version number and change history</span></li><li><b>1.13</b><span>Layout adapts to phones, tablets and computers</span></li><li><b>1.12</b><span>Moved to GitHub with live updates; balance check reminder</span></li><li><b>1.11</b><span>Weekly savings come out of the balance on payday</span></li><li><b>1.10</b><span>Balance updates with paydays, bills and spending; bill days and statement dates</span></li><li><b>1.9</b><span>Bank balance section; number keypad on all amount fields</span></li><li><b>1.8</b><span>Standalone Home Screen app with backup export and import</span></li><li><b>1.7</b><span>Card-free date worked out payday by payday</span></li><li><b>1.6</b><span>Fix: hours and pay now update as you type</span></li><li><b>1.5</b><span>Pay dates: each work week is paid 11 days after it ends</span></li><li><b>1.4</b><span>Hours worked, work week history and “Pay these on Wednesday”</span></li><li><b>1.3</b><span>Argos Card added; add your own cards</span></li><li><b>1.2</b><span>Pay set from £14.24 an hour</span></li><li><b>1.1</b><span>First version: pockets, cards, bills and savings goal</span></li></ul></details>
+  <details class="ver" data-tab="settings"><summary>Version 1.35</summary><ul><li><b>1.35</b><span>More life: bouncy tab icons with a sliding highlight, smooth screen changes, press effects, numbers that count up and little confirmation pop-ups</span></li><li><b>1.34</b><span>Fix: background now fills the whole screen on iPhone, with no dark bars at the top or bottom</span></li><li><b>1.33</b><span>New layout: a day-by-day Today timeline, four tabs (Today, Payoff, Shifts, More), new icons and a + button for quick actions</span></li><li><b>1.32</b><span>New look: brighter colours, a bank-card style balance, colour-coded tabs, and simpler card rows</span></li><li><b>1.31</b><span>Fix: the mic no longer freezes the app on iPhone; it uses your keyboard's dictation and sends when you stop talking</span></li><li><b>1.30</b><span>Assistant keeps your chat when you close the app, answers appear as they're written, and replies are quicker</span></li><li><b>1.29</b><span>Fix: the assistant now gives real answers instead of “Done”</span></li><li><b>1.28</b><span>New Bills tab: subscriptions and pay-later instalments (Klarna, Clearpay, PayPal Pay in 3, Affirm) at any frequency, with monthly bills</span></li><li><b>1.27</b><span>Talk to the assistant: tap the mic to speak, and it can read its answers out loud</span></li><li><b>1.26</b><span>Mark any card payment as paid, or all of them at once</span></li><li><b>1.25</b><span>Assistant can use Google Gemini's free tier (default) or your Claude API key</span></li><li><b>1.24</b><span>Ask tab: AI assistant that knows your numbers, answers “can I afford it?”, does a weekly check-in and logs spending you type</span></li><li><b>1.23</b><span>Tabs: a navigation bar for Home, Cards, Work, Spending and More; “spare until payday” on Home; spending history by week</span></li><li><b>1.22</b><span>Card plan follows your real balance and pay dates, and never lets your account go below your safety buffer</span></li><li><b>1.21</b><span>Card payments are monthly, on each card's due date; better statement reading, including scans and screenshots</span></li><li><b>1.20</b><span>Update cards from a statement PDF (minimum, due date, balance); yearly subscriptions</span></li><li><b>1.19</b><span>Fix: updates skip the old saved copy of the page</span></li><li><b>1.18</b><span>Updates arrive on their own when you open the app; works offline</span></li><li><b>1.17</b><span>One Update button: the balance reminder now shows in the bank balance box; double-tap zoom turned off</span></li><li><b>1.16</b><span>Icon: a £ coin above each bar, stepping up in strength</span></li><li><b>1.15</b><span>New Home Screen icon</span></li><li><b>1.14</b><span>Version number and change history</span></li><li><b>1.13</b><span>Layout adapts to phones, tablets and computers</span></li><li><b>1.12</b><span>Moved to GitHub with live updates; balance check reminder</span></li><li><b>1.11</b><span>Weekly savings come out of the balance on payday</span></li><li><b>1.10</b><span>Balance updates with paydays, bills and spending; bill days and statement dates</span></li><li><b>1.9</b><span>Bank balance section; number keypad on all amount fields</span></li><li><b>1.8</b><span>Standalone Home Screen app with backup export and import</span></li><li><b>1.7</b><span>Card-free date worked out payday by payday</span></li><li><b>1.6</b><span>Fix: hours and pay now update as you type</span></li><li><b>1.5</b><span>Pay dates: each work week is paid 11 days after it ends</span></li><li><b>1.4</b><span>Hours worked, work week history and “Pay these on Wednesday”</span></li><li><b>1.3</b><span>Argos Card added; add your own cards</span></li><li><b>1.2</b><span>Pay set from £14.24 an hour</span></li><li><b>1.1</b><span>First version: pockets, cards, bills and savings goal</span></li></ul></details>
 </div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="tabgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6a3d"/><stop offset=".55" stop-color="#ff3d8b"/><stop offset="1" stop-color="#8b6cff"/></linearGradient></defs></svg>
-<nav class="tabbar" aria-label="Sections"><button type="button" data-go="home" aria-label="Today"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="2" class="dotf"/></svg><span>Today</span><i class="dot" id="homeDot" hidden></i></button><button type="button" data-go="cards" aria-label="Payoff"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="15" height="10.5" rx="2.5"/><path d="M2.5 9.5h15"/><circle cx="17.5" cy="16.5" r="4.5" class="f"/><path d="M15.4 16.6l1.4 1.4 2.8-2.9"/></svg><span>Payoff</span></button><button type="button" data-go="work" aria-label="Shifts"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4.2l2.8 1.8M9.5 3h5M12 3v2.5"/></svg><span>Shifts</span></button><button type="button" data-go="more" aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><circle cx="16.75" cy="16.75" r="3.25"/></svg><span>More</span></button></nav>
+<nav class="tabbar hasind" aria-label="Sections"><i class="ind" id="tabInd" aria-hidden="true"></i><button type="button" data-go="home" aria-label="Today"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="2" class="dotf"/></svg><span>Today</span><i class="dot" id="homeDot" hidden></i></button><button type="button" data-go="cards" aria-label="Payoff"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="15" height="10.5" rx="2.5"/><path d="M2.5 9.5h15"/><circle cx="17.5" cy="16.5" r="4.5" class="f"/><path d="M15.4 16.6l1.4 1.4 2.8-2.9"/></svg><span>Payoff</span></button><button type="button" data-go="work" aria-label="Shifts"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4.2l2.8 1.8M9.5 3h5M12 3v2.5"/></svg><span>Shifts</span></button><button type="button" data-go="more" aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><circle cx="16.75" cy="16.75" r="3.25"/></svg><span>More</span></button></nav>
 
 <script>
 {
@@ -693,7 +731,7 @@ function render(){
   $("bankMeta").textContent="Checked "+when.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+" at "+when.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})+(n?` · ${n} change${n>1?"s":""} since`:"");
   let run=now;const ev=autoEvents(today(),addD(today(),21),true);
   $("bankAfter").innerHTML=ev.map(e=>{run+=e.a;return `<li><span class="d">${esc(e.d.toLocaleDateString("en-GB",{day:"numeric",month:"short"}))}</span><span>${esc(e.n)}</span><span class="v ${e.a>0?"in":""}">${e.a?(e.a>0?"+":"")+gbp(e.a):""}</span><span class="r">${e.a?gbp(run):"reminder"}</span></li>`}).join("")}
- renderWeekSum();renderHist();if(typeof renderToday==="function")renderToday();if(typeof nudge==="function")nudge()}
+ renderWeekSum();renderHist();if(typeof renderToday==="function")renderToday();if(typeof nudge==="function")nudge();if(typeof animNums==="function")animNums()}
 function renderDays(){const sun=unkey(vk),h=S.hours[vk]||[],tk=key(today());
  $("wkLabel").textContent=fmtS(sun)+" to "+fmtS(addD(sun,6));
  $("days").innerHTML=DAYS.map((d,i)=>{const dk=key(addD(sun,i));return `<label class="${dk===tk?"today":""}">${d}<br>${addD(sun,i).getDate()}<input type="number" inputmode="decimal" min="0" max="24" step="0.25" data-day="${i}" value="${h[i]?esc(h[i]):""}" aria-label="Hours on ${d}"></label>`}).join("");
@@ -968,22 +1006,39 @@ $("sheet").addEventListener("click",e=>{const b=e.target.closest("button[data-qa
  else if(q==="ask")go("ask");
  else if(q==="bill"){go("cards");setSub("bills");$("rAdd").open=true;setTimeout(()=>$("rAdd").scrollIntoView({block:"center"}),80)}});
 function setSub(v){document.body.dataset.sub=v;document.querySelectorAll(".seg2 button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sub===v?"true":"false"));try{localStorage.setItem("mp-sub",v)}catch(e){}}
-document.querySelector(".seg2").addEventListener("click",e=>{const b=e.target.closest("button[data-sub]");if(b){setSub(b.dataset.sub);window.scrollTo(0,0)}});
+document.querySelector(".seg2").addEventListener("click",e=>{const b=e.target.closest("button[data-sub]");if(b){setSub(b.dataset.sub);window.scrollTo(0,0);if(typeof viewAnim==="function")viewAnim()}});
 {let v="cards";try{v=localStorage.getItem("mp-sub")||"cards"}catch(e){}setSub(v==="bills"?"bills":"cards")}
 document.querySelector(".menu").addEventListener("click",e=>{const b=e.target.closest("button[data-go2]");if(b)go(b.dataset.go2)});
 $("backBtn").onclick=()=>go("more");
+
+/* motion helpers */
+var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function moveInd(){const b=document.querySelector('.tabbar button[aria-current=page]'),ind=$("tabInd");if(!b||!ind)return;const w=Math.min(b.offsetWidth-12,76);ind.style.width=w+"px";ind.style.transform=`translateX(${b.offsetLeft+(b.offsetWidth-w)/2}px)`}
+addEventListener("resize",moveInd);
+function popTab(){const b=document.querySelector('.tabbar button[aria-current=page]');if(!b||RM)return;b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}
+function viewAnim(){if(RM)return;document.body.classList.remove("switch");void document.body.offsetWidth;document.body.classList.add("switch");clearTimeout(viewAnim.t);viewAnim.t=setTimeout(()=>document.body.classList.remove("switch"),700)}
+var toastT=null;function toast(msg){let t=$("toast");if(!t){t=document.createElement("div");t.id="toast";t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.innerHTML='<i>✓</i>';t.appendChild(document.createTextNode(msg));requestAnimationFrame(()=>t.classList.add("show"));clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2000)}
+function numOf(t){const m=String(t).replace(/,/g,"").match(/-?£?-?(\d+(?:\.\d+)?)/);if(!m)return null;return(/^-|-£|£-/.test(String(t).trim())?-1:1)*parseFloat(m[1])}
+function countUp(id){const el=$(id);if(!el)return;const v=numOf(el.textContent);if(v==null||!/£/.test(el.textContent)){el.dataset.v="";return}const prev=el.dataset.v===undefined||el.dataset.v===""?null:+el.dataset.v;el.dataset.v=v;if(prev==null||prev===v||RM)return;
+ const t0=performance.now(),dur=650;(function f(now){const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3),x=prev+(v-prev)*e;el.textContent=gbp(x);if(k<1)requestAnimationFrame(f);else el.textContent=gbp(v)})(t0)}
+function animNums(){["bankNow","safeAmt","payTot"].forEach(countUp)}
+setTimeout(moveInd,60);document.fonts&&document.fonts.ready.then(moveInd);addEventListener("load",moveInd);
+$("bankForm").addEventListener("submit",()=>{toast("Balance updated");const p=$("pill");p.classList.remove("bump");void p.offsetWidth;p.classList.add("bump")});
+$("spendForm").addEventListener("submit",()=>toast("Spend logged"));
+$("gAdd").addEventListener("click",()=>toast("Added to savings"));
+document.addEventListener("click",e=>{if(e.target.closest("#todo button[data-pdue]"))toast("Marked as paid")});
 
 /* tabs */
 const TABS={home:"Today",cards:"Payoff",work:"Shifts",more:"More",spend:"Spending",ask:"Assistant",goal:"Savings",settings:"Settings"},SUBV={spend:1,ask:1,goal:1,settings:1};
 function go(t,push){if(t==="bills"){t="cards";setTimeout(()=>setSub("bills"))}if(!TABS[t])t="home";$("backBtn").hidden=!SUBV[t];if(typeof sheet==="function")sheet(false);document.body.dataset.view=t;$("pageTitle").textContent=TABS[t];
  document.querySelectorAll(".tabbar button").forEach(b=>b.setAttribute("aria-current",(b.dataset.go===t||(SUBV[t]&&b.dataset.go==="more"))?"page":"false"));
- try{localStorage.setItem("mp-tab",t)}catch(e){}if(t==="ask")setTimeout(()=>{const l=$("aiLog").lastElementChild;if(l)l.scrollIntoView({block:"end"})},50);if(push!==false&&location.hash!=="#"+t)history.replaceState(null,"","#"+t);window.scrollTo(0,0)}
+ try{localStorage.setItem("mp-tab",t)}catch(e){}if(typeof moveInd==="function"){moveInd();if(push!==false){popTab();viewAnim()}}if(t==="ask")setTimeout(()=>{const l=$("aiLog").lastElementChild;if(l)l.scrollIntoView({block:"end"})},50);if(push!==false&&location.hash!=="#"+t)history.replaceState(null,"","#"+t);window.scrollTo(0,0)}
 document.querySelector(".tabbar").addEventListener("click",e=>{const b=e.target.closest("button[data-go]");if(b)go(b.dataset.go)});
 window.addEventListener("hashchange",()=>go(location.hash.slice(1),false));
 {let t=location.hash.slice(1);if(!TABS[t]){try{t=localStorage.getItem("mp-tab")}catch(e){}}go(TABS[t]?t:"home",false)}
 
 /* updates: check GitHub on launch and whenever the app comes back to the front, and switch to a new version straight away */
-const APP_VERSION="1.34";
+const APP_VERSION="1.35";
 function checkUpdate(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===APP_VERSION)return;let k=null;try{k=sessionStorage.getItem("mp-reloaded")}catch(e){}if(k===j.v)return;try{sessionStorage.setItem("mp-reloaded",j.v)}catch(e){}location.replace(location.pathname+"?v="+encodeURIComponent(j.v))}).catch(()=>{})}
 if(location.protocol==="https:"){
  checkUpdate();
