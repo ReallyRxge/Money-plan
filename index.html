@@ -110,7 +110,7 @@ button:hover{opacity:.88}button:focus-visible,input:focus-visible{outline:2px so
 .nextcard a{color:var(--acc);font-weight:500;text-decoration:none}
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 body[data-view] [data-tab]{display:none}
-body[data-view=home] [data-tab=home],body[data-view=cards] [data-tab=cards],body[data-view=work] [data-tab=work],body[data-view=spend] [data-tab=spend],body[data-view=more] [data-tab=more],body[data-view=bills] [data-tab=bills],body[data-view=ask] [data-tab=ask]{display:block}
+body[data-view=goal] [data-tab=goal],body[data-view=settings] [data-tab=settings],body[data-view=home] [data-tab=home],body[data-view=cards] [data-tab=cards],body[data-view=work] [data-tab=work],body[data-view=spend] [data-tab=spend],body[data-view=more] [data-tab=more],body[data-view=bills] [data-tab=bills],body[data-view=ask] [data-tab=ask]{display:block}
 body[data-view=home] .bank[data-tab=home]{display:grid}
 body:not([data-view=home]):not([data-view=work]) .top .pay{display:none}
 body:not([data-view=home]):not([data-view=work]) .top{margin-bottom:12px}
@@ -286,37 +286,102 @@ details.manage .act{margin-top:6px}
 .tabbar button[aria-current=page]::before{content:"";position:absolute;inset:4px 10%;border-radius:14px;background:color-mix(in srgb,#ff3d8b 13%,transparent);z-index:-1}
 .ver{opacity:.8}
 @media(prefers-reduced-motion:no-preference){.panel,.bank>div{animation:rise .35s ease both}@keyframes rise{from{opacity:0;transform:translateY(6px)}}}
+
+/* ===== v1.33 layout B ===== */
+.tabbar{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.tabbar button{font-size:11.5px}.tabbar svg{width:26px;height:26px}
+.tabbar svg .f{fill:var(--card)}.tabbar svg .dotf{fill:currentColor;stroke:none}
+.tabbar button[aria-current=page] svg .dotf{fill:#ff3d8b}
+.tt h1{font-size:clamp(26px,7vw,32px)}
+body[data-view=home] .top{display:none}
+.top .pay{display:none}body[data-view=work] .top .pay{display:block}
+.back{background:none;color:var(--acc);padding:0;min-height:32px;font-weight:600;font-size:15px}
+.today{display:block}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:2px 0 14px}
+.hdr .hi{font-size:13px;color:var(--mute)}.hdr .h{font-size:28px;font-weight:700;letter-spacing:-.025em;line-height:1.15}
+.plus{flex:none;width:46px;height:46px;min-height:0;padding:0;border-radius:15px;background:var(--card2);color:#ff5a8f;font-size:28px;font-weight:400;border:1px solid var(--line);display:grid;place-items:center}
+.plus[aria-expanded=true]{transform:rotate(45deg)}
+.sheet{display:grid;gap:8px;margin:-4px 0 14px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.sheet[hidden]{display:none}
+.sheet button{display:flex;align-items:center;gap:12px;background:var(--card2);color:var(--ink);justify-content:flex-start;font-weight:600;border-radius:14px;min-height:50px;padding:0 14px}
+.sheet i{width:12px;height:12px;border-radius:5px}
+.pill{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;background:var(--grad);color:#fff;border-radius:24px;padding:18px;position:relative;overflow:hidden;cursor:pointer;box-shadow:0 14px 34px rgba(255,61,139,.3)}
+.pill::after{content:"";position:absolute;right:-40px;top:-50px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.12)}
+.pill>div{position:relative;z-index:1;min-width:0}
+.pill span{display:block;font-size:12.5px;opacity:.88}
+.pill b{display:block;font-size:clamp(30px,9vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.pill .pr{text-align:right}.pill .pr b{font-size:clamp(20px,6vw,26px)}.pill .pr b.neg{color:#ffe08a}
+.bank.due .pill,.today.due .pill{box-shadow:0 0 0 3px #ffb020,0 14px 34px rgba(255,61,139,.3)}
+.today .meta{font-size:13px;color:var(--mute);margin:8px 4px 0}.today .meta.stale{color:var(--amber);font-weight:600}
+.bankform{display:flex;gap:8px;margin-top:10px}.bankform[hidden]{display:none}.bankform input{flex:1 1 auto;min-width:0;width:auto}
+.safesub{font-size:13px;color:var(--mute);margin:4px 4px 0}
+.today .nextcard{display:none!important}
+.timeline{margin-top:10px}
+.tl-day{font-size:12.5px;font-weight:600;color:var(--mute);margin:16px 4px 6px}
+.tl-ev{display:grid;grid-template-columns:10px minmax(0,1fr) max-content;gap:12px;align-items:center;background:var(--card);border:1px solid light-dark(transparent,var(--line));box-shadow:var(--shadow);border-radius:16px;padding:11px 14px;margin-bottom:6px}
+.tl-ev i{width:10px;height:10px;border-radius:50%}
+.tl-ev small{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-ev .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl-ev .v small{font-weight:400;text-align:right}
+.tl-ev .in{color:var(--ok)}
+.tl-ev.rem{background:transparent;box-shadow:none;border:1px dashed var(--line);padding:8px 14px}
+.tl-empty{color:var(--mute);font-size:14px;margin:14px 4px}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card2);border-radius:14px;padding:4px;margin-bottom:14px}
+.seg2 button{background:none;color:var(--mute);min-height:40px;border-radius:11px;font-weight:600}
+.seg2 button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+body[data-sub=bills] [data-sub=cards]:not(button),body[data-sub=cards] [data-sub=bills]:not(button){display:none!important}
+body[data-view=cards] .grid{grid-template-columns:minmax(0,1fr)}
+.menu{display:grid;gap:10px}
+.menu button{display:flex;align-items:center;gap:14px;background:var(--card);color:var(--ink);border:1px solid light-dark(transparent,var(--line));box-shadow:var(--shadow);border-radius:20px;padding:14px 16px;min-height:72px;text-align:left;justify-content:flex-start}
+.menu i{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center}
+.menu svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.menu b{display:block;font-size:16px}.menu small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.menu button::after{content:"›";margin-left:auto;color:var(--mute);font-size:22px}
+body[data-view] .grid{display:grid}
+body[data-view=more] .menu{display:grid}
+body[data-view=cards] .seg2{display:grid}
+@media(min-width:900px){.today{max-width:640px}}
 </style></head><body>
 
 <div class="band"><div class="wrap">
   <div class="top">
-    <div><h1 id="pageTitle">Weekly money plan</h1><div class="status"><span id="status">Loading your plan…</span> · v1.32</div></div>
-    <div class="pay"><span>Next payday</span><b id="nextPay">Wed</b><span id="payAmt"></span></div>
+    <div class="tt"><button type="button" class="back" id="backBtn" hidden aria-label="Back to More">‹ More</button><h1 id="pageTitle">Today</h1><div class="status"><span id="status">Loading your plan…</span> · v1.33</div></div>
+    <div class="pay" data-tab="work"><span>Next payday</span><b id="nextPay">Wed</b><span id="payAmt"></span></div>
   </div>
 
-  <section class="panel bank" id="bankPanel" data-tab="home">
-    <div>
-      <div class="status">Bank balance</div>
-      <div class="now" id="bankNow">£0.00</div>
-      <div class="meta" id="bankMeta">Not set yet</div>
-      <form id="bankForm" autocomplete="off">
-        <input id="bankIn" type="number" inputmode="decimal" step="0.01" placeholder="£ balance" aria-label="Current bank balance">
-        <button>Update</button>
-      </form>
-      <div class="safe" id="safeBox" hidden><div class="status" id="safeLab">Spare until payday</div><b id="safeAmt">£0</b><div class="meta" id="safeSub"></div></div>
-      <div class="nextcard" id="nextCard" hidden></div>
+  <section class="today" id="bankPanel" data-tab="home">
+    <div class="hdr"><div><div class="hi" id="todayDate"></div><div class="h" id="hello">Hey there</div></div><button type="button" class="plus" id="plusBtn" aria-label="Quick actions" aria-expanded="false">+</button></div>
+    <div class="sheet" id="sheet" hidden>
+      <button type="button" data-qa="spend"><i style="background:var(--pink)"></i>Log a spend</button>
+      <button type="button" data-qa="bank"><i style="background:var(--blue)"></i>Update my balance</button>
+      <button type="button" data-qa="bill"><i style="background:var(--amber)"></i>Add a bill or subscription</button>
+      <button type="button" data-qa="ask"><i style="background:var(--violet)"></i>Ask the assistant</button>
     </div>
-    <div class="upw"><div class="status">Coming up</div><ul class="up" id="bankAfter"></ul></div>
+    <div class="pill" id="pill" role="button" tabindex="0" aria-label="Update your bank balance">
+      <div><span>In the bank</span><b class="num" id="bankNow">£0.00</b></div>
+      <div class="pr" id="safeBox" hidden><span id="safeLab">Spare till payday</span><b class="num" id="safeAmt">£0</b></div>
+    </div>
+    <div class="meta" id="bankMeta">Not set yet</div>
+    <form id="bankForm" class="bankform" autocomplete="off" hidden>
+      <input id="bankIn" type="number" inputmode="decimal" step="0.01" placeholder="What's in your account? £" aria-label="Current bank balance">
+      <button>Update</button>
+    </form>
+    <div class="safesub" id="safeSub"></div>
+    <div class="nextcard" id="nextCard" hidden></div>
+    <div id="timeline" class="timeline"></div>
+    <ul class="up" id="bankAfter" hidden></ul>
   </section>
 
-  <section class="panel hero" data-tab="cards">
+  <div class="seg2" data-tab="cards"><button type="button" data-sub="cards" aria-pressed="true">Cards</button><button type="button" data-sub="bills" aria-pressed="false">Bills &amp; subs</button></div>
+
+  <section class="panel hero" data-tab="cards" data-sub="cards">
     <div class="big" id="dfHead">Card-free in — weeks</div>
     <div class="sub" id="dfSub"></div>
     <div class="run" id="runway"></div>
   </section>
 
   <div class="grid">
-    <section class="panel payit" data-tab="cards">
+    <section class="panel payit" data-tab="cards" data-sub="cards">
       <h2>Card payments this month</h2>
       <div class="row" style="justify-content:space-between;align-items:baseline"><span class="status" id="payBasis"></span><span class="tot" id="payTot">£0</span></div>
       <div id="todo"></div>
@@ -347,7 +412,7 @@ details.manage .act{margin-top:6px}
       <ul class="list" id="spendHist"></ul>
     </section>
 
-    <section class="panel" data-tab="cards">
+    <section class="panel" data-tab="cards" data-sub="cards">
       <h2>Credit cards</h2>
       <div id="cards"></div>
       <form id="cardForm" class="row" style="margin-top:10px" autocomplete="off">
@@ -374,7 +439,7 @@ details.manage .act{margin-top:6px}
       <div class="note">Interest isn't included, so real dates may run a little later.</div>
     </section>
 
-    <section class="panel" data-tab="bills">
+    <section class="panel" data-tab="cards" data-sub="bills">
       <h2>Subscriptions &amp; instalments</h2>
       <div class="rsum" id="rSum"></div>
       <div id="rList"></div>
@@ -391,7 +456,7 @@ details.manage .act{margin-top:6px}
       </details>
     </section>
 
-    <section class="panel goal" data-tab="home">
+    <section class="panel goal" data-tab="goal">
       <h2 id="goalName">Savings goal</h2>
       <div class="row" style="justify-content:space-between"><b id="goalSaved" style="font-size:28px">£0</b><span id="goalTarget" class="status"></span></div>
       <div class="fill"><i id="goalFill" style="width:0"></i></div>
@@ -403,7 +468,7 @@ details.manage .act{margin-top:6px}
       <div class="note" id="goalNote"></div>
     </section>
 
-    <section class="panel" data-tab="bills">
+    <section class="panel" data-tab="cards" data-sub="bills">
       <h2>Monthly bills</h2>
       <ul class="list" id="bills"></ul>
       <form id="billForm" class="row" style="margin-top:10px" autocomplete="off">
@@ -414,7 +479,7 @@ details.manage .act{margin-top:6px}
       </form>
     </section>
 
-    <section class="panel" data-tab="more">
+    <section class="panel" data-tab="settings">
       <h2>Settings</h2>
       <div>
         <div class="split">
@@ -425,6 +490,7 @@ details.manage .act{margin-top:6px}
           <label class="f">Food / week £<input id="sFood" type="number" inputmode="decimal" step="0.01"></label>
           <label class="f">Fun / week £<input id="sFun" type="number" inputmode="decimal" step="0.01"></label>
           <label class="f">Savings / week £<input id="sSave" type="number" inputmode="decimal" step="0.01"></label>
+          <label class="f">Your first name<input id="sName" autocomplete="given-name"></label>
           <label class="f">Goal name<input id="sGoal"></label>
           <label class="f">Goal target £<input id="sTarget" type="number" inputmode="decimal" step="1"></label>
           <label class="f">Keep at least in account £<input id="sBuf" type="number" inputmode="decimal" step="1" placeholder="50"></label>
@@ -440,6 +506,13 @@ details.manage .act{margin-top:6px}
       </div>
     </section>
   </div>
+  <section class="menu" data-tab="more">
+    <button type="button" data-go2="spend"><i style="background:var(--pink)"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></i><span><b>Spending</b><small id="mSpend">This week's food and fun</small></span></button>
+    <button type="button" data-go2="ask"><i style="background:var(--violet)"><svg viewBox="0 0 24 24"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/></svg></i><span><b>Assistant</b><small>Ask anything about your money</small></span></button>
+    <button type="button" data-go2="goal"><i style="background:var(--teal)"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 14 0 7 7 0 1 0-14 0"/><path d="M9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg></i><span><b>Savings</b><small id="mGoal">Your savings goal</small></span></button>
+    <button type="button" data-go2="settings"><i style="background:var(--blue)"><svg viewBox="0 0 24 24"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2-1.2L14.2 3h-4.4l-.4 2.6a7 7 0 0 0-2 1.2l-2.3-.9-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2 1.2l.4 2.6h4.4l.4-2.6a7 7 0 0 0 2-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg></i><span><b>Settings &amp; backup</b><small>Pay, buffer, reminders, AI and backups</small></span></button>
+  </section>
+
   <section class="panel ask" data-tab="ask">
     <div id="aiSetup" hidden>
       <h2>Set up the assistant</h2>
@@ -469,15 +542,15 @@ details.manage .act{margin-top:6px}
     </div>
   </section>
 
-  <details class="ver" data-tab="more"><summary>Version 1.32</summary><ul><li><b>1.32</b><span>New look: brighter colours, a bank-card style balance, colour-coded tabs, and simpler card rows</span></li><li><b>1.31</b><span>Fix: the mic no longer freezes the app on iPhone; it uses your keyboard's dictation and sends when you stop talking</span></li><li><b>1.30</b><span>Assistant keeps your chat when you close the app, answers appear as they're written, and replies are quicker</span></li><li><b>1.29</b><span>Fix: the assistant now gives real answers instead of “Done”</span></li><li><b>1.28</b><span>New Bills tab: subscriptions and pay-later instalments (Klarna, Clearpay, PayPal Pay in 3, Affirm) at any frequency, with monthly bills</span></li><li><b>1.27</b><span>Talk to the assistant: tap the mic to speak, and it can read its answers out loud</span></li><li><b>1.26</b><span>Mark any card payment as paid, or all of them at once</span></li><li><b>1.25</b><span>Assistant can use Google Gemini's free tier (default) or your Claude API key</span></li><li><b>1.24</b><span>Ask tab: AI assistant that knows your numbers, answers “can I afford it?”, does a weekly check-in and logs spending you type</span></li><li><b>1.23</b><span>Tabs: a navigation bar for Home, Cards, Work, Spending and More; “spare until payday” on Home; spending history by week</span></li><li><b>1.22</b><span>Card plan follows your real balance and pay dates, and never lets your account go below your safety buffer</span></li><li><b>1.21</b><span>Card payments are monthly, on each card's due date; better statement reading, including scans and screenshots</span></li><li><b>1.20</b><span>Update cards from a statement PDF (minimum, due date, balance); yearly subscriptions</span></li><li><b>1.19</b><span>Fix: updates skip the old saved copy of the page</span></li><li><b>1.18</b><span>Updates arrive on their own when you open the app; works offline</span></li><li><b>1.17</b><span>One Update button: the balance reminder now shows in the bank balance box; double-tap zoom turned off</span></li><li><b>1.16</b><span>Icon: a £ coin above each bar, stepping up in strength</span></li><li><b>1.15</b><span>New Home Screen icon</span></li><li><b>1.14</b><span>Version number and change history</span></li><li><b>1.13</b><span>Layout adapts to phones, tablets and computers</span></li><li><b>1.12</b><span>Moved to GitHub with live updates; balance check reminder</span></li><li><b>1.11</b><span>Weekly savings come out of the balance on payday</span></li><li><b>1.10</b><span>Balance updates with paydays, bills and spending; bill days and statement dates</span></li><li><b>1.9</b><span>Bank balance section; number keypad on all amount fields</span></li><li><b>1.8</b><span>Standalone Home Screen app with backup export and import</span></li><li><b>1.7</b><span>Card-free date worked out payday by payday</span></li><li><b>1.6</b><span>Fix: hours and pay now update as you type</span></li><li><b>1.5</b><span>Pay dates: each work week is paid 11 days after it ends</span></li><li><b>1.4</b><span>Hours worked, work week history and “Pay these on Wednesday”</span></li><li><b>1.3</b><span>Argos Card added; add your own cards</span></li><li><b>1.2</b><span>Pay set from £14.24 an hour</span></li><li><b>1.1</b><span>First version: pockets, cards, bills and savings goal</span></li></ul></details>
+  <details class="ver" data-tab="settings"><summary>Version 1.33</summary><ul><li><b>1.33</b><span>New layout: a day-by-day Today timeline, four tabs (Today, Payoff, Shifts, More), new icons and a + button for quick actions</span></li><li><b>1.32</b><span>New look: brighter colours, a bank-card style balance, colour-coded tabs, and simpler card rows</span></li><li><b>1.31</b><span>Fix: the mic no longer freezes the app on iPhone; it uses your keyboard's dictation and sends when you stop talking</span></li><li><b>1.30</b><span>Assistant keeps your chat when you close the app, answers appear as they're written, and replies are quicker</span></li><li><b>1.29</b><span>Fix: the assistant now gives real answers instead of “Done”</span></li><li><b>1.28</b><span>New Bills tab: subscriptions and pay-later instalments (Klarna, Clearpay, PayPal Pay in 3, Affirm) at any frequency, with monthly bills</span></li><li><b>1.27</b><span>Talk to the assistant: tap the mic to speak, and it can read its answers out loud</span></li><li><b>1.26</b><span>Mark any card payment as paid, or all of them at once</span></li><li><b>1.25</b><span>Assistant can use Google Gemini's free tier (default) or your Claude API key</span></li><li><b>1.24</b><span>Ask tab: AI assistant that knows your numbers, answers “can I afford it?”, does a weekly check-in and logs spending you type</span></li><li><b>1.23</b><span>Tabs: a navigation bar for Home, Cards, Work, Spending and More; “spare until payday” on Home; spending history by week</span></li><li><b>1.22</b><span>Card plan follows your real balance and pay dates, and never lets your account go below your safety buffer</span></li><li><b>1.21</b><span>Card payments are monthly, on each card's due date; better statement reading, including scans and screenshots</span></li><li><b>1.20</b><span>Update cards from a statement PDF (minimum, due date, balance); yearly subscriptions</span></li><li><b>1.19</b><span>Fix: updates skip the old saved copy of the page</span></li><li><b>1.18</b><span>Updates arrive on their own when you open the app; works offline</span></li><li><b>1.17</b><span>One Update button: the balance reminder now shows in the bank balance box; double-tap zoom turned off</span></li><li><b>1.16</b><span>Icon: a £ coin above each bar, stepping up in strength</span></li><li><b>1.15</b><span>New Home Screen icon</span></li><li><b>1.14</b><span>Version number and change history</span></li><li><b>1.13</b><span>Layout adapts to phones, tablets and computers</span></li><li><b>1.12</b><span>Moved to GitHub with live updates; balance check reminder</span></li><li><b>1.11</b><span>Weekly savings come out of the balance on payday</span></li><li><b>1.10</b><span>Balance updates with paydays, bills and spending; bill days and statement dates</span></li><li><b>1.9</b><span>Bank balance section; number keypad on all amount fields</span></li><li><b>1.8</b><span>Standalone Home Screen app with backup export and import</span></li><li><b>1.7</b><span>Card-free date worked out payday by payday</span></li><li><b>1.6</b><span>Fix: hours and pay now update as you type</span></li><li><b>1.5</b><span>Pay dates: each work week is paid 11 days after it ends</span></li><li><b>1.4</b><span>Hours worked, work week history and “Pay these on Wednesday”</span></li><li><b>1.3</b><span>Argos Card added; add your own cards</span></li><li><b>1.2</b><span>Pay set from £14.24 an hour</span></li><li><b>1.1</b><span>First version: pockets, cards, bills and savings goal</span></li></ul></details>
 </div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="tabgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6a3d"/><stop offset=".55" stop-color="#ff3d8b"/><stop offset="1" stop-color="#8b6cff"/></linearGradient></defs></svg>
-<nav class="tabbar" aria-label="Sections"><button type="button" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span><i class="dot" id="homeDot" hidden></i></button><button type="button" data-go="cards" aria-label="Cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg><span>Cards</span></button><button type="button" data-go="bills" aria-label="Bills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4z"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg><span>Bills</span></button><button type="button" data-go="work" aria-label="Work"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Work</span></button><button type="button" data-go="spend" aria-label="Spending"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Spend</span></button><button type="button" data-go="ask" aria-label="Ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg><span>Ask</span></button><button type="button" data-go="more" aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg><span>More</span></button></nav>
+<nav class="tabbar" aria-label="Sections"><button type="button" data-go="home" aria-label="Today"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="2" class="dotf"/></svg><span>Today</span><i class="dot" id="homeDot" hidden></i></button><button type="button" data-go="cards" aria-label="Payoff"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="15" height="10.5" rx="2.5"/><path d="M2.5 9.5h15"/><circle cx="17.5" cy="16.5" r="4.5" class="f"/><path d="M15.4 16.6l1.4 1.4 2.8-2.9"/></svg><span>Payoff</span></button><button type="button" data-go="work" aria-label="Shifts"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4.2l2.8 1.8M9.5 3h5M12 3v2.5"/></svg><span>Shifts</span></button><button type="button" data-go="more" aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><circle cx="16.75" cy="16.75" r="3.25"/></svg><span>More</span></button></nav>
 
 <script>
 {
-const DEF={"rate": 0, "usual": 40, "allow": 241.73, "pen": 5, "food": 50, "fun": 30, "save": 40, "goal": "Savings goal", "remind": 4, "target": 1000, "saved": 0, "bills": [], "cards": [], "hours": {}, "paid": {}, "paidDue": {}, "spends": [], "week": "", "bank": null, "bankAt": 0, "tx": [], "subs": [], "recur": []};
-const SEED={"rate": 0, "usual": 40, "allow": 241.73, "pen": 5, "food": 50, "fun": 30, "save": 40, "goal": "Savings goal", "remind": 4, "target": 1000, "saved": 0, "bills": [], "cards": [], "hours": {}, "paid": {}, "paidDue": {}, "spends": [], "week": "", "bank": null, "bankAt": 0, "tx": [], "subs": [], "recur": []};
+const DEF={"rate": 0, "usual": 40, "allow": 241.73, "pen": 5, "food": 50, "fun": 30, "save": 40, "goal": "Savings goal", "remind": 4, "target": 1000, "saved": 0, "bills": [], "cards": [], "hours": {}, "paid": {}, "paidDue": {}, "spends": [], "week": "", "bank": null, "bankAt": 0, "tx": [], "subs": [], "recur": [], "name": ""};
+const SEED={"rate": 0, "usual": 40, "allow": 241.73, "pen": 5, "food": 50, "fun": 30, "save": 40, "goal": "Savings goal", "remind": 4, "target": 1000, "saved": 0, "bills": [], "cards": [], "hours": {}, "paid": {}, "paidDue": {}, "spends": [], "week": "", "bank": null, "bankAt": 0, "tx": [], "subs": [], "recur": [], "name": ""};
 let S=JSON.parse(JSON.stringify(DEF)),dbRef=null,canSave=false,timer=null,vk=null,queue=Promise.resolve();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -603,7 +676,7 @@ function render(){
  for(const[k,v]of[["sRate",S.rate],["sHours",S.usual],["sAllow",S.allow],["sPen",S.pen],["sFood",S.food],["sFun",S.fun],["sSave",S.save],["sGoal",S.goal],["sTarget",S.target]])if(document.activeElement!==$(k))$(k).value=v;
  {const nw=bankNow(),t0=today(),np=addD(t0,(3-t0.getDay()+7)%7||7),buf=Math.max(0,+(S.buffer??50)||0);
   if(nw==null){$("safeBox").hidden=true}else{const out=autoEvents(t0,addD(np,-1),true).filter(e=>e.a<0).reduce((t,e)=>t-e.a,0),spentK=k=>S.spends.filter(x=>x.p===k).reduce((t,x)=>t+ +x.a,0),left=Math.max(0,S.food-spentK("food"))+Math.max(0,S.fun-spentK("fun")),v=r2(nw-out-buf-left);
-   $("safeBox").hidden=false;$("safeLab").textContent="Spare until payday, "+fmtD(np);$("safeAmt").textContent=gbp(v);$("safeAmt").classList.toggle("neg",v<0);
+   $("safeBox").hidden=false;$("safeLab").textContent="Spare till "+np.toLocaleDateString("en-GB",{weekday:"short"});$("safeAmt").textContent=gbp(v);$("safeAmt").classList.toggle("neg",v<0);
    $("safeSub").textContent=v<0?(v+buf>=0?`Into your ${gbp(buf)} buffer. Go easy until payday.`:"You're short. Hold off on spending and check the coming-up list."):`After ${gbp(out)} going out before then, ${gbp(left)} left in food and fun, and your ${gbp(buf)} buffer.`}
   const nxt=PLAN&&PLAN.pays.find(p=>p.d>=t0&&!(S.paidDue||{})[dueKey(S.cards[p.ci],p.d)]);$("nextCard").hidden=!nxt;
   if(nxt)$("nextCard").innerHTML=`Next card payment: <b>${esc(S.cards[nxt.ci].n)} ${esc(gbp(nxt.amt))}</b> on ${esc(fmtD(nxt.d))} · <a href="#cards">See plan</a>`}
@@ -613,7 +686,7 @@ function render(){
   $("bankMeta").textContent="Checked "+when.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+" at "+when.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})+(n?` · ${n} change${n>1?"s":""} since`:"");
   let run=now;const ev=autoEvents(today(),addD(today(),21),true);
   $("bankAfter").innerHTML=ev.map(e=>{run+=e.a;return `<li><span class="d">${esc(e.d.toLocaleDateString("en-GB",{day:"numeric",month:"short"}))}</span><span>${esc(e.n)}</span><span class="v ${e.a>0?"in":""}">${e.a?(e.a>0?"+":"")+gbp(e.a):""}</span><span class="r">${e.a?gbp(run):"reminder"}</span></li>`}).join("")}
- renderWeekSum();renderHist();if(typeof nudge==="function")nudge()}
+ renderWeekSum();renderHist();if(typeof renderToday==="function")renderToday();if(typeof nudge==="function")nudge()}
 function renderDays(){const sun=unkey(vk),h=S.hours[vk]||[],tk=key(today());
  $("wkLabel").textContent=fmtS(sun)+" to "+fmtS(addD(sun,6));
  $("days").innerHTML=DAYS.map((d,i)=>{const dk=key(addD(sun,i));return `<label class="${dk===tk?"today":""}">${d}<br>${addD(sun,i).getDate()}<input type="number" inputmode="decimal" min="0" max="24" step="0.25" data-day="${i}" value="${h[i]?esc(h[i]):""}" aria-label="Hours on ${d}"></label>`}).join("");
@@ -637,7 +710,7 @@ $("payAll").onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.su
  S.paidDue=S.paidDue||{};document.querySelectorAll("#todo button[data-pdue]").forEach(t=>{const c=S.cards[+t.dataset.pdue],amt=+t.dataset.amt;if(!c||!(amt>0))return;const k=c.n+"|"+t.dataset.dk;if(S.paidDue[k])return;S.paidDue[k]=true;addTx(c.n+" payment",-amt);c.b=r2(Math.max(0,c.b-amt))});save()};
 document.addEventListener("click",e=>{const t=e.target.closest("button[data-pdue]");if(!t)return;const c=S.cards[+t.dataset.pdue],amt=+t.dataset.amt;if(!c||!(amt>0))return;S.paidDue=S.paidDue||{};S.paidDue[c.n+"|"+t.dataset.dk]=true;addTx(c.n+" payment",-amt);c.b=r2(Math.max(0,c.b-amt));save()});
 document.addEventListener("change",e=>{const i=e.target.dataset.bd;if(i===undefined)return;const v=Math.round(+e.target.value||0);S.bills[+i].d=v>=1&&v<=31?v:0;save()});
-$("bankForm").addEventListener("submit",e=>{e.preventDefault();const v=$("bankIn").value;if(v==="")return;S.bank=r2(+v);S.bankAt=Date.now();S.tx=[];$("bankIn").value="";$("bankIn").blur();save()});
+$("bankForm").addEventListener("submit",e=>{e.preventDefault();const v=$("bankIn").value;if(v==="")return;S.bank=r2(+v);S.bankAt=Date.now();S.tx=[];$("bankIn").value="";$("bankIn").blur();$("bankForm").hidden=true;save()});
 $("spendForm").addEventListener("submit",e=>{e.preventDefault();const a=+$("spAmt").value;if(!(a>0))return;rollWeek();const sid=uid(),t=$("spNote").value.trim();S.spends.push({a,p:$("spPocket").value,t,id:sid});addTx(t||$("spPocket").value,-a,{sid});if(S.spends.length>200)S.spends.shift();$("spAmt").value="";$("spNote").value="";save()});
 $("cardForm").addEventListener("submit",e=>{e.preventDefault();const b=+$("cBal").value;if(!(b>=0))return;S.cards.push({n:$("cName").value.trim()||"Card",b,m:+$("cMin").value||25,sd:25});$("cName").value="";$("cBal").value="";$("cMin").value="";save()});
 $("billForm").addEventListener("submit",e=>{e.preventDefault();const a=+$("bAmt").value;if(!(a>=0))return;S.bills.push({n:$("bName").value.trim()||"Bill",a,d:Math.min(31,Math.max(0,Math.round(+$("bDay").value||0)))||0});$("bName").value="";$("bDay").value="";$("bAmt").value="";save()});
@@ -650,8 +723,8 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
 $("gAdd").onclick=()=>{const v=+$("gAmt").value;if(v>0){S.saved=r2(S.saved+v);addTx("To savings",-v);$("gAmt").value="";save()}};
 $("gSub").onclick=()=>{const v=+$("gAmt").value;if(v>0){addTx("From savings",Math.min(v,S.saved));S.saved=r2(Math.max(0,S.saved-v));$("gAmt").value="";save()}};
 function nudge(){const h=+S.remind||0,age=S.bankAt?(Date.now()-S.bankAt)/36e5:Infinity,due=h>=4&&(S.bank==null||age>=h),m=$("bankMeta");
- $("bankPanel").classList.toggle("due",due);$("homeDot").hidden=!due;m.classList.toggle("stale",due);
- if(due)m.textContent=S.bank==null?"Type what's in your account and tap Update":(age<24?`${Math.floor(age)} hours`:`${Math.floor(age/24)} day${age>=48?"s":""}`)+" since you checked. Open Revolut and tap Update.";
+ $("bankPanel").classList.toggle("due",due);if(due&&S.bank==null)$("bankForm").hidden=false;$("homeDot").hidden=!due;m.classList.toggle("stale",due);
+ if(due)m.textContent=S.bank==null?"Tap the card to add what's in your account":(age<24?`${Math.floor(age)} hours`:`${Math.floor(age/24)} day${age>=48?"s":""}`)+" since you checked. Tap the card to update.";
  if(document.activeElement!==$("sBuf"))$("sBuf").value=S.buffer??50;
  if(document.activeElement!==$("sExtra"))$("sExtra").value=S.extraOverride==null?"":S.extraOverride;
  if(document.activeElement!==$("sRemind"))$("sRemind").value=String([4,8,12,24,0].includes(+S.remind)?+S.remind:4)}
@@ -866,17 +939,44 @@ document.addEventListener("click",e=>{const t=e.target;
  const it=t.closest(".ritem");if(it){rEdit=+it.dataset.ri;renderRecur()}});
 $("rAdd").addEventListener("toggle",()=>{if($("rAdd").open&&rEdit!=="new"){rEdit="new";rPending={f:"m",type:"sub",next:key(today())};$("rFormWrap").innerHTML=rFormHTML(rPending,true)}if(!$("rAdd").open&&rEdit==="new"){rEdit=null;$("rFormWrap").innerHTML=""}});
 
+/* today timeline + quick actions */
+function evKind(e){if(e.a>0)return["in","var(--ok)","Wages"];if(e.a===0)return["rem","var(--mute)","Reminder"];if(e.n==="To savings")return["sav","var(--teal)","Savings"];if(/ payment$/.test(e.n))return["card","var(--violet)","Card payment"];
+ if(S.bills.some(b=>b.n===e.n))return["bill","var(--blue)","Bill"];const r=(S.recur||[]).find(x=>x.n===e.n);return["sub","var(--amber)",r?(r.type==="bnpl"?"Pay later":"Subscription"):"Payment"]}
+function renderToday(){const t=today();$("todayDate").textContent=t.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});$("hello").textContent=S.name?"Hey "+S.name:"Hey there";
+ const now=bankNow(),ev=autoEvents(t,addD(t,28),true);let run=now??0;const groups=[];
+ for(const e of ev){run+=e.a;const k=key(e.d);let g=groups[groups.length-1];if(!g||g.k!==k){g={k,d:e.d,items:[]};groups.push(g)}g.items.push({e,run})}
+ const lab=d=>{const n=Math.round((d-t)/864e5);return n===1?"Tomorrow":fmtD(d)};
+ $("timeline").innerHTML=groups.map(g=>`<div class="tl-day">${esc(lab(g.d))}</div>`+g.items.map(({e,run})=>{const[c,col,sub]=evKind(e);
+  return `<div class="tl-ev ${c==="rem"?"rem":""}"><i style="background:${col}"></i><span>${esc(e.n)}<small>${esc(sub)}</small></span><span class="v ${e.a>0?"in":""}">${e.a?(e.a>0?"+":"")+esc(gbp(Math.abs(e.a))):""}${e.a&&now!=null?`<small>${esc(gbp(run))} left</small>`:""}</span></div>`}).join("")).join("")||`<p class="tl-empty">Nothing coming up in the next four weeks.</p>`;
+ const sp=S.spends.reduce((a,x)=>a+ +x.a,0);$("mSpend").textContent=gbp(sp)+" spent this week of "+gbp(S.food+S.fun);$("mGoal").textContent=(S.goal||"Savings")+": "+gbp(S.saved)+" of "+gbp(S.target);
+ if(document.activeElement!==$("sName"))$("sName").value=S.name||""}
+$("sName").addEventListener("change",e=>{S.name=e.target.value.trim().slice(0,30);save()});
+function toggleBankForm(open){const f=$("bankForm");f.hidden=open===undefined?!f.hidden:!open;if(!f.hidden)setTimeout(()=>$("bankIn").focus(),50)}
+$("pill").addEventListener("click",()=>toggleBankForm());$("pill").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleBankForm()}});
+function sheet(open){const sh=$("sheet");sh.hidden=!open;$("plusBtn").setAttribute("aria-expanded",open?"true":"false")}
+$("plusBtn").onclick=()=>sheet($("sheet").hidden);
+$("sheet").addEventListener("click",e=>{const b=e.target.closest("button[data-qa]");if(!b)return;sheet(false);const q=b.dataset.qa;
+ if(q==="bank")toggleBankForm(true);
+ else if(q==="spend"){go("spend");setTimeout(()=>$("spAmt").focus(),80)}
+ else if(q==="ask")go("ask");
+ else if(q==="bill"){go("cards");setSub("bills");$("rAdd").open=true;setTimeout(()=>$("rAdd").scrollIntoView({block:"center"}),80)}});
+function setSub(v){document.body.dataset.sub=v;document.querySelectorAll(".seg2 button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sub===v?"true":"false"));try{localStorage.setItem("mp-sub",v)}catch(e){}}
+document.querySelector(".seg2").addEventListener("click",e=>{const b=e.target.closest("button[data-sub]");if(b){setSub(b.dataset.sub);window.scrollTo(0,0)}});
+{let v="cards";try{v=localStorage.getItem("mp-sub")||"cards"}catch(e){}setSub(v==="bills"?"bills":"cards")}
+document.querySelector(".menu").addEventListener("click",e=>{const b=e.target.closest("button[data-go2]");if(b)go(b.dataset.go2)});
+$("backBtn").onclick=()=>go("more");
+
 /* tabs */
-const TABS={home:"Weekly money plan",cards:"Cards",bills:"Bills",work:"Work",spend:"Spending",ask:"Ask",more:"More"};
-function go(t,push){if(!TABS[t])t="home";document.body.dataset.view=t;$("pageTitle").textContent=TABS[t];
- document.querySelectorAll(".tabbar button").forEach(b=>b.setAttribute("aria-current",b.dataset.go===t?"page":"false"));
+const TABS={home:"Today",cards:"Payoff",work:"Shifts",more:"More",spend:"Spending",ask:"Assistant",goal:"Savings",settings:"Settings"},SUBV={spend:1,ask:1,goal:1,settings:1};
+function go(t,push){if(t==="bills"){t="cards";setTimeout(()=>setSub("bills"))}if(!TABS[t])t="home";$("backBtn").hidden=!SUBV[t];if(typeof sheet==="function")sheet(false);document.body.dataset.view=t;$("pageTitle").textContent=TABS[t];
+ document.querySelectorAll(".tabbar button").forEach(b=>b.setAttribute("aria-current",(b.dataset.go===t||(SUBV[t]&&b.dataset.go==="more"))?"page":"false"));
  try{localStorage.setItem("mp-tab",t)}catch(e){}if(t==="ask")setTimeout(()=>{const l=$("aiLog").lastElementChild;if(l)l.scrollIntoView({block:"end"})},50);if(push!==false&&location.hash!=="#"+t)history.replaceState(null,"","#"+t);window.scrollTo(0,0)}
 document.querySelector(".tabbar").addEventListener("click",e=>{const b=e.target.closest("button[data-go]");if(b)go(b.dataset.go)});
 window.addEventListener("hashchange",()=>go(location.hash.slice(1),false));
 {let t=location.hash.slice(1);if(!TABS[t]){try{t=localStorage.getItem("mp-tab")}catch(e){}}go(TABS[t]?t:"home",false)}
 
 /* updates: check GitHub on launch and whenever the app comes back to the front, and switch to a new version straight away */
-const APP_VERSION="1.32";
+const APP_VERSION="1.33";
 function checkUpdate(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===APP_VERSION)return;let k=null;try{k=sessionStorage.getItem("mp-reloaded")}catch(e){}if(k===j.v)return;try{sessionStorage.setItem("mp-reloaded",j.v)}catch(e){}location.replace(location.pathname+"?v="+encodeURIComponent(j.v))}).catch(()=>{})}
 if(location.protocol==="https:"){
  checkUpdate();
