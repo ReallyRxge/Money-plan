@@ -1,5 +1,6 @@
 # Changelog
 
+- **1.34** Fix: background now fills the whole screen on iPhone, with no dark bars at the top or bottom
 - **1.33** New layout: a day-by-day Today timeline, four tabs (Today, Payoff, Shifts, More), new icons and a + button for quick actions
 - **1.32** New look: brighter colours, a bank-card style balance, colour-coded tabs, and simpler card rows
 - **1.31** Fix: the mic no longer freezes the app on iPhone; it uses your keyboard's dictation and sends when you stop talking
